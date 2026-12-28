@@ -1,0 +1,236 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --sct-abyss: #020910;
+  --sct-navy: #061523;
+  --sct-graphite: #142638;
+  --sct-steel: #29465d;
+  --sct-orange: #ff7900;
+  --sct-orange-hot: #ff5100;
+  --sct-amber: #ffb52e;
+  --sct-blue: #36bfff;
+  --sct-silver: #c7d4e0;
+  --sct-white: #f8fafc;
+}
+
+.sct-shell {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  font-family: "Plus Jakarta Sans", "Montserrat", sans-serif;
+  color: var(--sct-white);
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(54, 191, 255, 0.14), transparent 60%),
+    radial-gradient(ellipse 75% 40% at 50% 100%, rgba(255, 121, 0, 0.14), transparent 65%),
+    linear-gradient(180deg, #030d17 0%, #051320 46%, #020810 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sct-shell-light {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  font-family: "Plus Jakarta Sans", "Montserrat", sans-serif;
+  color: #0e1726;
+  background: linear-gradient(180deg, #e8eef5 0%, #f1f5f9 36%, #e6edf5 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sct-display {
+  font-family: "Montserrat", sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.sct-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Multi-layer beveled metallic panel with top cyan LED rim and bottom orange LED rim */
+.sct-panel {
+  position: relative;
+  border-radius: 18px;
+  background:
+    linear-gradient(160deg, rgba(25, 48, 70, 0.92) 0%, rgba(8, 22, 36, 0.96) 55%, rgba(16, 26, 38, 0.96) 100%);
+  border: 1px solid rgba(114, 178, 218, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(166, 226, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 132, 0, 0.42),
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(54, 191, 255, 0.08);
+  overflow: hidden;
+}
+
+.sct-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(54, 191, 255, 0.95), transparent);
+  pointer-events: none;
+}
+
+.sct-panel::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 121, 0, 0.95), transparent);
+  pointer-events: none;
+}
+
+/* Chamfered octagonal automotive frame */
+.sct-chamfer-wrap {
+  position: relative;
+  padding: 1.5px;
+  background: linear-gradient(
+    180deg,
+    rgba(138, 214, 255, 0.78) 0%,
+    rgba(48, 86, 118, 0.55) 48%,
+    rgba(255, 125, 0, 0.95) 100%
+  );
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+}
+
+.sct-chamfer-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(54, 191, 255, 0.14), transparent 65%),
+    radial-gradient(ellipse 75% 45% at 50% 100%, rgba(255, 121, 0, 0.16), transparent 65%),
+    linear-gradient(180deg, #0b1c2d 0%, #06121f 100%);
+  clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px);
+}
+
+/* Beveled hexagonal glowing orange CTA button */
+.sct-cta-hex-wrap {
+  position: relative;
+  width: 100%;
+  padding: 2px;
+  background: linear-gradient(180deg, #ffe0a8 0%, #ff9d2e 45%, #ff4500 100%);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);
+  filter: drop-shadow(0 0 14px rgba(255, 102, 0, 0.65)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
+  transition: transform 160ms ease, filter 160ms ease;
+  cursor: pointer;
+}
+
+.sct-cta-hex-wrap:hover {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 0 18px rgba(255, 122, 0, 0.82)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
+}
+
+.sct-cta-hex-wrap:active {
+  transform: scale(0.985);
+}
+
+.sct-cta-hex {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 22px;
+  border: 0;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #ffaa2b 0%, #ff6a00 46%, #d93800 100%);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+  box-shadow: inset 0 2px 3px rgba(255, 245, 220, 0.55);
+  cursor: pointer;
+}
+
+/* Chamfered input field */
+.sct-input-wrap {
+  position: relative;
+  padding: 1.5px;
+  background: linear-gradient(180deg, rgba(132, 206, 248, 0.72) 0%, rgba(45, 79, 108, 0.5) 55%, rgba(255, 134, 0, 0.92) 100%);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  transition: filter 180ms ease;
+}
+
+.sct-input-wrap:focus-within {
+  filter: drop-shadow(0 0 10px rgba(255, 121, 0, 0.45)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+}
+
+.sct-input-inner {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  background: linear-gradient(180deg, #0d2134 0%, #071523 100%);
+  clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
+}
+
+/* Metallic dark glowing icon badge */
+.sct-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(155deg, rgba(28, 49, 71, 0.95), rgba(8, 19, 32, 0.98));
+  border: 1px solid rgba(255, 148, 46, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 215, 160, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.45),
+    0 0 10px rgba(255, 121, 0, 0.16);
+}
+
+/* Orange hexagonal badge for numbered rules */
+.sct-hex-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 26px;
+  flex: 0 0 24px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(180deg, #ff991a 0%, #e04800 100%);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  box-shadow: 0 0 8px rgba(255, 121, 0, 0.55);
+}
+
+/* Subtle automotive entrance animation */
+@keyframes sctFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sct-anim {
+  animation: sctFadeUp 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sct-anim,
+  .sct-cta-hex-wrap,
+  .sct-input-wrap {
+    animation: none !important;
+    transition: none !important;
+  }
+}

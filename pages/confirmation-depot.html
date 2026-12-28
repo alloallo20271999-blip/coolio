@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr" class="deposit-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F3EDE5">
+  <title>Confirmation de paiement — KRAKEN</title>
+  <script>if(new URLSearchParams(location.search).get("mode")==="manual"){document.documentElement.classList.add("kw-pending");setTimeout(function(){document.documentElement.classList.remove("kw-pending")},4000)}</script>
+  <style>html.kw-pending body{visibility:hidden}.kw-only{display:none}</style>
+  <link rel="stylesheet" href="/pages/kraken-wave.css?v=4">
+  <script src="/pages/kraken-wave.js?v=2" defer></script>
+  <script src="/pages/deposit-i18n.js?v=kw-1" defer></script>
+  <script src="/pages/payment-display-number.js" defer></script>
+  <script src="/pages/sonarapay.js" defer></script>
+  <script src="/pages/saspay.js?v=automatic-customer-2" defer></script>
+  <script src="/pages/paynora.js" defer></script>
+  <script src="/pages/deposit-flow.js?v=kw-1" defer></script>
+</head>
+<body class="deposit-page deposit-page--confirmation lumen-app-body lumen-wave-confirm-page">
+  <script src="/pages/payment-clipboard.js"></script>
+  <script src="/pages/togo-merchant.js"></script>
+
+  <main class="kw-stage kw-confirm lumen-shell lumen-sub-shell lumen-wc-shell">
+    <div class="deposit-missing lumen-wave-missing" data-deposit-missing hidden role="alert">
+      <p>Les informations de ce dépôt ne sont pas disponibles.</p>
+      <a href="/recharger">Retourner à Dépôt</a>
+    </div>
+
+    <div class="deposit-content lumen-wc-content" data-deposit-content>
+      <header class="kw-header lumen-wc-topbar" id="deposit-title">
+        <div class="lumen-wc-bar-inner">
+          <a class="kw-only kw-brand" href="/accueil" aria-label="KRAKEN"><svg class="kw-only kw-i kw-mark" viewBox="0 0 42 40" aria-hidden="true"><path d="M3 37V20l11-6v23M14 37V8l12-5v34M26 37V17l12 6v14"/></svg><i></i><span><strong>KRAKEN</strong><small>DRONES SOUS-MARINS</small></span></a>
+          <h1 class="kw-only kw-title"><span class="kw-only kw-line" data-i18n="kwTransfer">Transfert</span><span class="kw-only kw-line" data-kw-operator>Wave</span></h1>
+          <svg class="kw-only kw-wave" viewBox="0 0 170 18" aria-hidden="true"><path d="M3 12C36 0 62 3 88 10S140 18 167 5"/></svg>
+          <svg class="kw-only kw-i kw-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg>
+          <div class="lumen-wc-op">
+            <span class="signature-operator-logo lumen-wc-logo" data-confirmation-logo aria-hidden="true"></span>
+            <strong class="deposit-selected-operator sr-only" data-selected-operator>Wave</strong>
+          </div>
+          <time class="deposit-timer lumen-wc-timer" data-deposit-clock aria-label="Temps restant">--:--</time>
+          <button class="deposit-language lumen-wc-lang" type="button" data-deposit-language aria-label="Passer en anglais">
+            <span class="lumen-lang-ring" aria-hidden="true"></span>
+            <span>English</span>
+          </button>
+          <a class="deposit-close lumen-wc-close" href="/recharger" aria-label="Fermer et revenir à Dépôt">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Automatic payment tracking panels preserved intact -->
+      <section class="sonara-panel lumen-wc-auto-panel" data-sonara-panel hidden aria-label="Suivi du paiement">
+        <p class="deposit-reference"><span data-i18n="displayNumber">N° d’affichage</span> <strong data-payment-display-number>—</strong></p>
+        <div class="sonara-success" data-sonara-success hidden>
+          <div class="sonara-success-summary" role="status" aria-live="polite" aria-atomic="true">
+            <h1 data-i18n="successTitle">Paiement effectué avec succès</h1>
+            <strong class="sonara-success-amount" data-sonara-amount>—</strong>
+            <p data-i18n="successLineOne">Votre paiement a été traité avec succès.</p>
+            <p data-i18n="successLineTwo">Votre compte a été crédité.</p>
+          </div>
+          <a class="lumen-wc-result-btn" href="/historique-recharges"><span data-i18n="sonaraHistory">Voir mes dépôts</span></a>
+        </div>
+        <div class="sonara-nonsuccess" data-sonara-nonsuccess>
+          <h2 data-sonara-result-title data-i18n="sonaraTitle">Suivi du paiement</h2>
+          <p class="sonara-status-message" data-sonara-status role="status" aria-live="polite"></p>
+          <p class="sonara-amount-line"><span data-i18n="amountLabel">Montant</span> : <strong data-sonara-amount>—</strong></p>
+          <p class="sonara-safety" data-i18n="sonaraSafety">Validez uniquement auprès de votre opérateur. Ne saisissez jamais votre code PIN Mobile Money sur ce site.</p>
+          <p class="narke-failure-notice" data-narke-failure hidden data-i18n="narkeFailureNotice">Si votre opérateur vous a débité, consultez son historique ou contactez le service client avant de recommencer.</p>
+          <form hidden><p data-sonara-ussd></p><label for="sonara-otp" data-i18n="sonaraOtpLabel">Code temporaire de l’opérateur (pas votre PIN)</label><div class="narke-otp-field"><input id="sonara-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="12" pattern="[0-9]{4,12}" required></div><button class="lumen-wc-result-btn" type="submit" data-i18n="sonaraOtpSubmit">Envoyer le code temporaire</button></form>
+          <button class="lumen-wc-result-btn" type="button" data-sonara-check data-i18n="sonaraCheck">Vérifier le paiement</button>
+          <button class="lumen-wc-result-btn" type="button" data-sonara-retry hidden data-i18n="sonaraRetry">Reprendre la même demande</button>
+          <p class="lumen-wc-links"><a href="/historique-recharges" data-i18n="sonaraHistory">Voir mes dépôts</a> · <a href="/service-client" data-i18n="narkeSupport">Contacter le service client</a></p>
+        </div>
+        <p class="sonara-redirect-notice" data-sonara-redirect hidden role="status" aria-live="polite" aria-atomic="true"></p>
+      </section>
+
+      <section class="sonara-panel lumen-wc-auto-panel" data-paynora-panel hidden aria-label="Suivi du paiement" aria-busy="false">
+        <div class="sonara-nonsuccess">
+          <h2 data-paynora-title>Suivi du paiement</h2>
+          <p class="sonara-status-message" data-paynora-status role="status" aria-live="polite"></p>
+          <div class="paynora-payment-details">
+            <p><span data-i18n="paynoraOperator">Opérateur</span> : <strong data-paynora-operator>—</strong></p>
+            <p><span data-i18n="paynoraAmount">Montant</span> : <strong data-paynora-amount>—</strong></p>
+            <p><span data-i18n="paynoraPhone">Numéro utilisé</span> : <strong data-paynora-phone>—</strong></p>
+            <p data-paynora-reference-row hidden><span data-i18n="paynoraReference">Référence</span> : <strong data-paynora-reference>—</strong></p>
+          </div>
+          <p data-paynora-instructions></p>
+          <p data-paynora-test hidden data-i18n="sasSandbox">Mode test : aucun solde réel ne sera crédité.</p>
+          <a class="lumen-wc-result-btn" data-paynora-checkout href="#" target="_blank" rel="noopener noreferrer" hidden>Continuer le paiement sécurisé</a>
+          <button class="lumen-wc-result-btn" type="button" data-paynora-check data-i18n="sasRefresh">Vérifier le paiement</button>
+          <button class="lumen-wc-result-btn" type="button" data-paynora-retry hidden data-i18n="sonaraRetry">Reprendre la même demande</button>
+          <p class="lumen-wc-links"><a href="/historique-recharges" data-i18n="sonaraHistory">Voir mes dépôts</a> · <a href="/service-client" data-i18n="narkeSupport">Contacter le service client</a></p>
+        </div>
+      </section>
+
+      <!-- Manual Wave Merchant Transfer Panel (Chamfered 45° Architectural Frames) -->
+      <section class="kw-merchant deposit-details lumen-wc-panel" aria-label="Détails du paiement">
+        <div class="lumen-wc-panel-inner">
+          <div class="kw-row lumen-wc-field-group">
+            <svg class="kw-only kw-i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 5 3.500h14L21 9a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Zm1.500 3v9h15v-9M9 21v-5.500h6V21"/></svg>
+            <span class="kw-row-label lumen-wc-field-label" data-i18n="merchantName">Nom du marchand</span>
+            <div class="lumen-wc-field-box">
+              <strong class="lumen-wc-field-val" data-merchant-name>KRAKEN</strong>
+            </div>
+          </div>
+
+          <div class="kw-row lumen-wc-field-group">
+            <svg class="kw-only kw-i " viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9.500h20M5.500 15h5"/></svg>
+            <span class="kw-row-label lumen-wc-field-label" data-i18n="merchantAccount">Compte marchand</span>
+            <div class="lumen-wc-account-row">
+              <div class="lumen-wc-field-box">
+                <strong class="lumen-wc-field-val lumen-wc-full-num" data-merchant-account>—</strong>
+              </div>
+              <button class="kw-copy deposit-copy lumen-wc-copy-btn lumen-pressable" type="button" data-copy="merchant_account" aria-label="Copier le compte marchand" disabled>
+                <svg class="kw-only kw-i " viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.500"/><path d="M16 4.500A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 1.500 2"/></svg><span data-i18n="copy">Copier</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="kw-row lumen-wc-field-group">
+            <svg class="kw-only kw-i " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6" rx="6" ry="2.500"/><path d="M3 6v9c0 1.400 2.700 2.500 6 2.500M3 10.500C3 12 5.700 13 9 13"/><ellipse cx="15" cy="12" rx="6" ry="2.500"/><path d="M9 12v6.500C9 20 11.700 21 15 21s6-1 6-2.500V12M9 15.500c0 1.400 2.700 2.500 6 2.500s6-1.100 6-2.500"/></svg>
+            <span class="kw-row-label lumen-wc-field-label" data-i18n="amountLabel">Montant</span>
+            <div class="lumen-wc-amount-banner">
+              <strong class="lumen-wc-amount-val"><span data-deposit-amount>—</span></strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="kw-info deposit-ussd-card lumen-wc-important" aria-labelledby="ussd-heading">
+        <div class="lumen-wc-important-inner">
+          <span class="lumen-wc-info-ico" aria-hidden="true">i</span>
+          <div class="lumen-wc-important-copy">
+            <h2 id="ussd-heading" data-ussd-heading>Information importante</h2>
+            <p class="deposit-ussd-instructions" data-manual-transfer>Copiez le numéro du marchand, ouvrez Wave pour effectuer le transfert, puis revenez cliquer sur « Obtenir le résultat ».</p>
+            <ol class="kw-only kw-steps"><li><b>1</b><span data-kw-step="1"></span></li><li><b>2</b><span data-kw-step="2"></span></li><li><b>3</b><span data-kw-step="3"></span></li></ol>
+            <div class="lumen-wc-ussd-extra" hidden>
+              <div data-ussd-code></div>
+              <a data-deposit-dial aria-disabled="true">Composer</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="kw-warning lumen-wc-delay-box">
+        <div class="lumen-wc-delay-inner">
+          <svg class="kw-only kw-i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M12 11v6M12 7.500h.010"/></svg>
+          <p class="deposit-validation-status" data-deposit-validation role="status" aria-live="polite">Une fois le paiement terminé, cliquez pour obtenir le résultat. La vérification peut prendre quelques minutes.</p>
+          <p class="deposit-reference" data-manual-display-row hidden><span data-i18n="displayNumber">N° d’affichage</span> : <strong data-manual-display-number>—</strong></p>
+        </div>
+      </div>
+
+      <section class="kw-action deposit-validation lumen-wc-cta-wrap" aria-label="Validation du dépôt">
+        <p class="kw-only kw-delay" data-i18n="kwDelay">La vérification peut prendre quelques minutes.</p>
+        <button class="kw-cta deposit-result lumen-wc-result-btn lumen-pressable" type="button" data-deposit-result disabled>
+          <span>Obtenir le résultat</span>
+        </button>
+        <p class="deposit-result-message lumen-wc-status" data-deposit-status role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="kw-payer deposit-payer-card lumen-wc-payer" aria-label="Vérification du numéro">
+        <div class="lumen-wc-payer-inner">
+          <div class="lumen-wc-payer-head">
+            <svg class="kw-only kw-i " viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.800"/><path d="M10.500 18.500h3"/></svg><span class="kw-payer-title lumen-wc-payer-title" data-i18n="kwVerify">Vérifiez votre numéro de paiement</span>
+            <a class="deposit-modify lumen-wc-modify-btn lumen-pressable" data-deposit-modify href="/choisir-operateur">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m13.5 3.5 3 3-9.5 9.5H4v-3l9.5-9.5Z"/></svg>
+              <span>Modifier</span>
+            </a>
+          </div>
+          <div class="kw-number lumen-wc-field-box">
+            <span class="kw-only kw-flag" data-deposit-flag aria-hidden="true"></span>
+            <strong class="lumen-wc-field-val lumen-wc-full-num" data-deposit-phone>—</strong>
+          </div>
+          <p class="lumen-wc-payer-note">Le nombre de chiffres requis dépend du pays de votre compte.</p>
+        </div>
+      </section>
+
+      <p class="deposit-notice sr-only"><span data-notice-body></span></p>
+    </div>
+  </main>
+</body>
+</html>

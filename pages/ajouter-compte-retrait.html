@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Liez un compte mobile de retrait à votre espace KRAKEN.">
+  <meta name="theme-color" content="#580974">
+  <title>Lier un compte mobile — KRAKEN</title>
+  <script src="/pages/pages.js?v=lumen-1" defer></script>
+</head>
+<body class="lumen-app-body k-subpage">
+  <main class="k-shell k-shell--no-nav">
+    <img class="k-corner-octopus" src="/pages/assets/kraken/octopus-corner.png" alt="" aria-hidden="true">
+
+    <header class="k-page-head">
+      <a class="k-wordmark" href="/accueil" aria-label="KRAKEN">
+        <strong>KRAKEN</strong>
+        <span>DRONES SOUS-MARINS</span>
+      </a>
+      <div class="k-sub-title-row">
+        <a class="k-circle-btn k-nacre-pill" href="/gestion-compte-bancaire" aria-label="Retour aux comptes de retrait">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        </a>
+        <span class="k-sub-sep" aria-hidden="true"></span>
+        <h1 class="k-serif k-sub-h1">Lier un compte</h1>
+      </div>
+    </header>
+
+    <section class="k-sub-hero k-nacre-card" aria-label="Enregistrement de portefeuille">
+      <div class="k-sub-hero-copy">
+        <span class="k-sub-eyebrow">PORTEFEUILLE MOBILE</span>
+        <h2>Lier un portefeuille</h2>
+        <p>Enregistrez votre numéro Mobile Money pour activer vos retraits KRAKEN.</p>
+      </div>
+      <div class="k-sub-hero-media">
+        <img src="/pages/assets/kraken/hero-retrait-art.png" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+      </div>
+    </section>
+
+    <section class="k-sub-stack">
+      <form class="k-sub-form k-nacre-card" data-wallet-form aria-label="Lier un compte mobile">
+        <div class="k-sub-field">
+          <label for="wallet-network-trigger">Réseau mobile *</label>
+          <input type="hidden" name="provider">
+          <button class="k-sub-select" id="wallet-network-trigger" type="button"
+                  data-wallet-network-open aria-haspopup="dialog" aria-controls="wallet-network-picker"
+                  aria-required="true">
+            <span data-wallet-provider-label>Veuillez sélectionner</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+          </button>
+        </div>
+
+        <label class="k-sub-field">
+          <span>Nom du titulaire *</span>
+          <input id="wallet-holder" name="holder_name" type="text" autocomplete="name"
+                 maxlength="120" placeholder="Nom complet du titulaire" required>
+        </label>
+
+        <label class="k-sub-field">
+          <span>Numéro mobile *</span>
+          <input id="wallet-number" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                 placeholder="Saisissez le numéro mobile" required>
+        </label>
+
+        <button class="k-pill-btn-dark" type="submit">
+          <span>Confirmer l’association</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <p class="k-sub-status" data-status role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <img class="k-corals-bottom" src="/pages/assets/kraken/corals-bottom.png" alt="" aria-hidden="true">
+  </main>
+
+  <dialog class="lumen-net-dialog k-net-dialog" id="wallet-network-picker" data-wallet-network-picker aria-labelledby="wallet-network-title">
+    <div class="lumen-net-dialog-head k-net-dialog-head">
+      <h2 id="wallet-network-title">Sélectionner un réseau</h2>
+      <button type="button" data-wallet-network-cancel>Annuler</button>
+    </div>
+    <div class="lumen-net-dialog-options k-net-dialog-options" data-wallet-network-options></div>
+  </dialog>
+</body>
+</html>

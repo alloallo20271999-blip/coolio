@@ -1,0 +1,16 @@
+/* The refined rules mirror the live Togo checkout's focused notice styles. */
+.notice-refined .tg-code-note {
+  gap:12px;padding:16px;margin:14px 0 20px;
+  border:1px solid #d3dfed;border-left:3px solid #24568f;
+  background:#f0f5fb;color:#3b5067;
+  font-size:14px;line-height:1.65;
+}
+.notice-refined .tg-code-note > div { min-width:0;flex:1; }
+.notice-refined .tg-code-note svg {
+  width:30px;height:30px;padding:5px;margin-top:0;border-radius:9px;
+  background:#e0eaf7;color:#17477e;
+}
+.notice-refined .tg-code-note strong {
+  font-size:14px;line-height:1.45;font-weight:700;color:#173f6b;
+}
+.notice-refined .tg-code-note p { margin:6px 0 0; }

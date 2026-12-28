@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d3a8a">
+  <title>Retrait — KRAKEN</title>
+  <script src="/pages/payment-reference.js?v=kraken-2" defer></script>
+</head>
+<body class="lumen-app-body lumen-finance-page lumen-retrait-page k-ocean-top k-underwater-scene">
+  <main class="k-shell k-shell--no-nav">
+    <header class="k-page-head" style="padding-bottom:2px;">
+      <a class="k-wordmark" href="/accueil" aria-label="KRAKEN">
+        <strong>KRAKEN</strong>
+        <span>DRONES SOUS-MARINS</span>
+      </a>
+    </header>
+
+    <div class="k-subheader">
+      <a class="k-circle-btn k-nacre-pill" href="/compte" aria-label="Retour au compte">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+      </a>
+      <span class="k-subheader-line" aria-hidden="true"></span>
+      <h1 class="k-serif" style="font-size:28px;margin:0;">Retrait</h1>
+      <span class="k-subheader-line" aria-hidden="true"></span>
+      <a class="k-nacre-pill" href="/historique-retraits" data-history-link style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;text-decoration:none;color:#460b35;font-size:12px;font-weight:600;">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg>
+        <span>Historique</span>
+      </a>
+    </div>
+
+    <section class="k-ocean-hero" aria-label="Solde disponible" style="min-height:178px;">
+      <div style="position:relative;z-index:2;max-width:56%;">
+        <span style="display:block;font-size:12.5px;color:rgba(255,255,255,0.9);font-weight:600;">Solde disponible</span>
+        <strong class="k-serif" data-account-balance style="display:block;color:#ffffff;font-size:26px;margin:4px 0 8px;text-shadow:0 2px 10px rgba(4,19,57,0.45);">Chargement…</strong>
+        <div style="width:128px;height:2px;background:linear-gradient(90deg,#ffffff,transparent);"></div>
+      </div>
+    </section>
+
+    <div style="position:relative;z-index:5;padding:0 16px;display:flex;flex-direction:column;gap:10px;">
+      <section aria-labelledby="retrait-amount-heading">
+        <h2 id="retrait-amount-heading" class="k-serif" style="font-size:16px;margin:0 0 6px;">Montant du retrait</h2>
+        <label class="k-winged-field">
+          <svg class="k-wf-bg" viewBox="0 0 340 58" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 6 29 C 16 12, 36 8, 72 8 L 268 8 C 304 8, 324 12, 334 29 C 324 46, 304 50, 268 50 L 184 50 C 176 50, 173 54, 170 56 C 167 54, 164 50, 156 50 L 72 50 C 36 50, 16 46, 6 29 Z" fill="rgba(255,255,255,0.84)" stroke="rgba(255,255,255,0.98)" stroke-width="1.8"/>
+          </svg>
+          <span class="k-winged-field-inner">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#460b35" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.66 3.13 3 7 3s7-1.34 7-3V7"/></svg>
+            <input id="amount" type="number" min="1500" step="1" inputmode="numeric" placeholder="Saisissez le montant" aria-label="Montant du retrait" style="flex:1;border:0;outline:none;background:transparent;font-size:14.5px;color:#460b35;min-width:0;">
+            <span style="width:1px;height:20px;background:rgba(70,11,53,0.22);" aria-hidden="true"></span>
+            <span class="k-serif" style="font-size:15.5px;">FCFA</span>
+          </span>
+        </label>
+
+        <!-- Signature 3-part KRAKEN winged summary with central amethyst orb -->
+        <div class="k-retrait-wings" aria-label="Récapitulatif du retrait">
+          <div style="position:relative;height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-right:6px;">
+            <svg viewBox="0 0 130 96" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" aria-hidden="true">
+              <path d="M 4 38 C 16 10, 62 6, 126 16 L 126 78 C 82 78, 52 86, 44 92 Z" fill="rgba(248,239,255,0.8)" stroke="rgba(255,255,255,0.96)" stroke-width="1.8"/>
+            </svg>
+            <span style="position:relative;z-index:2;font-size:11px;color:#5c2752;">Minimum</span>
+            <strong class="k-serif" style="position:relative;z-index:2;font-size:15px;">1 500 FCFA</strong>
+            <span class="k-pearl" style="position:relative;z-index:2;width:11px;height:11px;margin-top:4px;" aria-hidden="true"></span>
+          </div>
+
+          <div class="k-retrait-orb">
+            <span style="font-size:11px;opacity:0.9;">Montant net</span>
+            <strong class="k-serif" data-amount-received style="color:#ffffff;font-size:19px;margin-top:2px;">0 FCFA</strong>
+            <span class="k-pearl" style="position:absolute;bottom:-7px;width:15px;height:15px;" aria-hidden="true"></span>
+          </div>
+
+          <div style="position:relative;height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:6px;">
+            <svg viewBox="0 0 130 96" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" aria-hidden="true">
+              <path d="M 126 38 C 114 10, 68 6, 4 16 L 4 78 C 48 78, 78 86, 86 92 Z" fill="rgba(248,239,255,0.8)" stroke="rgba(255,255,255,0.96)" stroke-width="1.8"/>
+            </svg>
+            <span style="position:relative;z-index:2;font-size:11px;color:#5c2752;">Frais</span>
+            <strong class="k-serif" style="position:relative;z-index:2;font-size:17px;">14 %</strong>
+            <span class="k-pearl" style="position:relative;z-index:2;width:11px;height:11px;margin-top:4px;" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="retrait-account-heading">
+        <h2 id="retrait-account-heading" class="k-serif" style="font-size:16px;margin:0 0 6px;">Compte de retrait</h2>
+        <button type="button" class="lumen-fin-select k-winged-field" data-wallet-select style="width:100%;border:0;background:transparent;cursor:pointer;text-align:left;">
+          <svg class="k-wf-bg" viewBox="0 0 340 58" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 6 29 C 16 12, 36 8, 72 8 L 268 8 C 304 8, 324 12, 334 29 C 324 46, 304 50, 268 50 L 184 50 C 176 50, 173 54, 170 56 C 167 54, 164 50, 156 50 L 72 50 C 36 50, 16 46, 6 29 Z" fill="rgba(255,255,255,0.84)" stroke="rgba(255,255,255,0.98)" stroke-width="1.8"/>
+          </svg>
+          <span class="k-winged-field-inner">
+            <span class="k-mobile-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10.5 18h3"/></svg>
+            </span>
+            <span data-wallet-label style="flex:1;font-weight:700;font-size:14px;color:#460b35;">Sélectionnez votre compte de retrait</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="#460b35" stroke-width="2" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+          </span>
+        </button>
+        <div class="lumen-wallet-options" data-wallet-options hidden style="margin-top:8px;"></div>
+        <p class="lumen-fin-status" data-wallet-status role="status" aria-live="polite" style="margin:4px 0 0;font-size:12.5px;"></p>
+        <div class="k-quota-row">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#460b35" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.2"/><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/></svg>
+          <span class="k-quota-sep" aria-hidden="true"></span>
+          <p class="lumen-retrait-quota" data-withdrawal-quota role="status" aria-live="polite" style="margin:0;font-size:12.5px;color:#460b35;line-height:1.35;">Chargement du quota disponible…</p>
+        </div>
+      </section>
+
+      <div>
+        <button class="k-cta-svg" type="button" data-payment-action data-payment-kind="withdrawal" style="height:50px;">
+          <svg class="k-cta-bg" viewBox="0 0 340 68" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="k-manta-r" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#65117e"/><stop offset="45%" stop-color="#460559"/><stop offset="100%" stop-color="#8920ba"/></linearGradient></defs>
+            <path d="M 8 36 C 24 14, 58 8, 118 9 C 145 9.5, 160 11, 170 11 C 180 11, 195 9.5, 222 9 C 282 8, 316 14, 332 36 C 312 46, 286 60, 240 60 C 208 60, 186 55, 170 55 C 154 55, 132 60, 100 60 C 54 60, 28 46, 8 36 Z" fill="url(#k-manta-r)" stroke="rgba(248,232,255,0.94)" stroke-width="2"/>
+          </svg>
+          <span>Confirmer le retrait</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <p class="lumen-fin-status" data-payment-status role="status" aria-live="polite" style="text-align:center;margin:8px 0 0;font-size:13px;"></p>
+      </div>
+
+      <section class="k-nacre-card k-rules-wave-card" aria-labelledby="retrait-rules-heading">
+        <h2 id="retrait-rules-heading" class="k-serif" style="text-align:center;font-size:18px;margin:0 0 12px;color:#3c0638;">Conditions de retrait</h2>
+        <ol class="k-rules-pearl-list">
+          <li><span class="k-pearl">1</span><p>Minimum de retrait : 1 500 FCFA.</p></li>
+          <li><span class="k-pearl">2</span><p>Frais : 14 % du montant demandé.</p></li>
+          <li><span class="k-pearl">3</span><p>De 09 h à 18 h, jusqu’à 3 demandes par jour.</p></li>
+          <li><span class="k-pearl">4</span><p>Produit VIP actif et solde suffisant requis. Le montant net est affiché avant l’envoi.</p></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

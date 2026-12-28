@@ -1,0 +1,10 @@
+/* Receipt / status view. Visual state follows server-rendered data attributes only. */
+body.ep-payment-page.deposit-page--confirmation .narke-payment-experience{grid-template-columns:minmax(240px,.72fr) minmax(480px,1.28fr);align-items:start}
+body.ep-payment-page.deposit-page--confirmation .deposit-card{max-width:760px}
+body.ep-payment-page.deposit-page--confirmation .sonara-panel[data-payment-status=successful] .sonara-success-summary{padding:18px 0 4px}
+body.ep-payment-page.deposit-page--confirmation .sonara-panel[data-payment-status=failed] .sonara-status-message{padding:12px;background:#fff0f0;border-left:3px solid var(--ep-red)}
+body.ep-payment-page.deposit-page--confirmation .sonara-panel[aria-busy=true]{opacity:.72}
+body.ep-payment-page.deposit-page--confirmation .deposit-result:disabled{opacity:.52}
+body.ep-payment-page.deposit-page--confirmation .deposit-ussd-card.manual-transfer-highlight{border-top:3px solid var(--ep-red);background:#fff}
+body.ep-payment-page.deposit-page--confirmation [data-sonara-status]:empty{min-height:28px}
+@media(max-width:860px){body.ep-payment-page.deposit-page--confirmation .narke-payment-experience{grid-template-columns:1fr}}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Gérez vos comptes mobiles de retrait KRAKEN.">
+  <meta name="theme-color" content="#580974">
+  <title>Comptes de retrait — KRAKEN</title>
+  <script src="/pages/pages.js?v=lumen-1" defer></script>
+</head>
+<body class="lumen-app-body k-subpage">
+  <main class="k-shell k-shell--no-nav">
+    <img class="k-corner-octopus" src="/pages/assets/kraken/octopus-corner.png" alt="" aria-hidden="true">
+
+    <header class="k-page-head">
+      <a class="k-wordmark" href="/accueil" aria-label="KRAKEN">
+        <strong>KRAKEN</strong>
+        <span>DRONES SOUS-MARINS</span>
+      </a>
+      <div class="k-sub-title-row k-sub-title-row--split">
+        <div class="k-sub-title-left">
+          <a class="k-circle-btn k-nacre-pill" href="/compte" aria-label="Retour au compte">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+          </a>
+          <span class="k-sub-sep" aria-hidden="true"></span>
+          <h1 class="k-serif k-sub-h1">Portefeuilles</h1>
+        </div>
+        <a class="k-circle-btn k-nacre-pill" href="/ajouter-compte-retrait" aria-label="Ajouter un compte de retrait">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <section class="k-sub-hero k-nacre-card" aria-label="Comptes de retrait">
+      <div class="k-sub-hero-copy">
+        <span class="k-sub-eyebrow">MOBILE MONEY</span>
+        <h2>Comptes de retrait</h2>
+        <p>Gérez les portefeuilles liés pour recevoir vos retraits KRAKEN en toute sécurité.</p>
+      </div>
+      <div class="k-sub-hero-media">
+        <img src="/pages/assets/kraken/hero-depot-art.png" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+      </div>
+    </section>
+
+    <section class="k-sub-stack" aria-label="Liste des portefeuilles">
+      <div class="k-wallet-list" data-wallet-list aria-label="Comptes mobiles enregistrés" aria-busy="true"></div>
+
+      <div class="k-sub-empty k-nacre-card" data-wallet-empty hidden>
+        <strong>Aucun compte de retrait lié</strong>
+        <p>Ajoutez votre compte Mobile Money afin de recevoir vos retraits KRAKEN.</p>
+      </div>
+
+      <a class="k-pill-btn-dark" href="/ajouter-compte-retrait">
+        <span>Ajouter un compte</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <p class="k-sub-status" data-status role="status" aria-live="polite"></p>
+    </section>
+
+    <img class="k-corals-bottom" src="/pages/assets/kraken/corals-bottom.png" alt="" aria-hidden="true">
+  </main>
+</body>
+</html>

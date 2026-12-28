@@ -1,0 +1,6 @@
+.oea-sec{position:relative}
+.oea-sec::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:#a5d942}
+.oea-sec .athsec-kicker,.oea-custom .athsec-kicker{padding-left:12px}
+.oea-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.oea-links a{flex:1 1 145px;text-align:center;padding:12px;border:1px solid #bad1bd;border-radius:12px;color:#245537;background:#f8fcf8;text-decoration:none;font-weight:700}
+.oea-links a:first-child{background:#1b633d;color:#fff;border-color:#1b633d}

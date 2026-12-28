@@ -1,0 +1,331 @@
+/* Focused repairs for the four approved E-BIKE Pro member routes. */
+
+/* Finance history uses an isolated bottom dock; keep the inline SVGs at icon scale. */
+body.ep-finance.narke-history-page .narke-suite-bottom {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  width: 100%;
+  height: calc(68px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 0;
+  border-top: 1px solid var(--ep-line);
+  background: var(--ep-paper);
+}
+body.ep-finance.narke-history-page .narke-suite-bottom a {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  color: var(--ep-muted);
+  font: 600 10px/1.1 "DM Sans", sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+body.ep-finance.narke-history-page .narke-suite-bottom a[aria-current] {
+  color: var(--ep-red);
+}
+body.ep-finance.narke-history-page .narke-suite-bottom a[aria-current]::after {
+  position: absolute;
+  right: calc(50% - 16px);
+  bottom: 0;
+  left: calc(50% - 16px);
+  height: 2px;
+  background: var(--ep-red);
+  content: "";
+}
+body.ep-finance.narke-history-page .narke-suite-bottom svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+body.ep-finance.narke-history-page .reference-history {
+  min-height: 100dvh;
+  padding-bottom: calc(78px + env(safe-area-inset-bottom));
+}
+body.ep-finance.narke-history-page .narke-suite-header > :is(button, a) {
+  width: 40px;
+  height: 40px;
+}
+body.ep-finance.narke-history-page [data-activity-retry] {
+  min-height: 40px;
+  border: 0;
+  padding: 0 14px;
+  background: var(--ep-blue);
+  color: #fff;
+  font: 700 12px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+body.ep-finance.narke-history-page [data-activity-retry][hidden] { display: none; }
+body.ep-finance.narke-history-page .reference-empty strong { color: var(--ep-ink); }
+body.ep-finance.narke-history-page .reference-empty span { color: #526477; }
+body.ep-finance.narke-history-page .reference-status:is([data-status="processing"], [data-status="settling"], [data-status="otp_required"], [data-status="review"], [data-status="unknown"]) {
+  background: #fff3e5;
+  color: #80521a;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.ep-finance.narke-history-page .records-skeleton { animation: none; }
+}
+
+/* Support page: constrain the hero copy and restore clear, usable contact surfaces. */
+body.ep-redesign.narke-support-page .service-page .page-header :is(.back, h1) {
+  min-width: 0;
+}
+body.ep-redesign.narke-support-page .service-page .page-header .back {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 24px;
+}
+body.ep-redesign.narke-support-page .narke-suite-header :is(button, a) {
+  width: 40px;
+  height: 40px;
+}
+body.ep-redesign.narke-support-page .service-banner {
+  position: relative;
+  height: clamp(300px, 76vw, 440px);
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 0;
+  isolation: isolate;
+}
+body.ep-redesign.narke-support-page .service-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: center 48%;
+}
+body.ep-redesign.narke-support-page .service-banner::after {
+  z-index: 0;
+  background: linear-gradient(90deg, #112840e8 0%, #112840a8 52%, #11284030 100%);
+}
+body.ep-redesign.narke-support-page .narke-service-copy {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: clamp(20px, 7vw, 84px);
+  width: min(400px, calc(100% - 40px));
+  transform: translateY(-50%);
+  overflow-wrap: anywhere;
+}
+body.ep-redesign.narke-support-page .narke-service-copy > span {
+  display: block;
+  margin-bottom: 10px;
+  color: #f3b8bd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+body.ep-redesign.narke-support-page .narke-service-copy h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(38px, 11vw, 68px);
+  line-height: .94;
+  letter-spacing: -.045em;
+}
+body.ep-redesign.narke-support-page .narke-service-copy p {
+  max-width: 360px;
+  margin: 14px 0 0;
+  color: #f4f2ec;
+  font-size: clamp(13px, 3.8vw, 15px);
+  line-height: 1.5;
+}
+body.ep-redesign.narke-support-page .reference-hours {
+  display: grid;
+  grid-template-columns: 28px auto;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 10px;
+  margin: 0;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--ep-line);
+  background: #e8e9e4;
+  color: var(--ep-ink);
+  text-align: left;
+}
+body.ep-redesign.narke-support-page .narke-headset-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  grid-row: span 2;
+  fill: none;
+  stroke: var(--ep-blue);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+body.ep-redesign.narke-support-page .reference-hours strong {
+  color: var(--ep-ink);
+  font: 600 18px/1.2 "Outfit", sans-serif;
+}
+body.ep-redesign.narke-support-page .reference-hours span {
+  margin: 0;
+  color: #526477;
+  font-size: 12px;
+}
+body.ep-redesign.narke-support-page .reference-contact-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 22px clamp(16px, 5vw, 54px) 30px;
+  background: var(--ep-paper);
+}
+body.ep-redesign.narke-support-page .reference-contact {
+  display: flex;
+  min-width: 0;
+  min-height: 84px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--ep-line);
+  border-top: 2px solid var(--ep-blue);
+  padding: 14px;
+  background: #fffdfa;
+  color: var(--ep-ink);
+  font: 600 13px/1.4 "DM Sans", sans-serif;
+  text-decoration: none;
+}
+body.ep-redesign.narke-support-page .contact-main {
+  min-width: 0;
+  gap: 10px;
+}
+body.ep-redesign.narke-support-page .contact-main > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.ep-redesign.narke-support-page .reference-telegram {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+}
+body.ep-redesign.narke-support-page .reference-telegram svg {
+  width: 20px;
+  height: 20px;
+}
+body.ep-redesign.narke-support-page .contact-chevron {
+  color: var(--ep-blue);
+  font-size: 23px;
+}
+body.ep-redesign.narke-support-page .reference-contact:focus-visible {
+  outline: 2px solid var(--ep-blue);
+  outline-offset: 3px;
+}
+
+/* About page: visible, wrapping anchor navigation and safe hero typography. */
+body.ep-redesign.narke-info-body .info-brandbar {
+  min-height: 64px;
+  height: 64px;
+  padding-inline: clamp(12px, 4vw, 48px);
+}
+body.ep-redesign.narke-info-body .info-brandbar .info-back {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  font-size: 24px;
+}
+body.ep-redesign.narke-info-body .info-wordmark {
+  color: var(--ep-blue);
+  font: italic 800 19px/1 "Outfit", sans-serif;
+  white-space: nowrap;
+}
+body.ep-redesign.narke-info-body .info-hero {
+  min-height: 420px;
+}
+body.ep-redesign.narke-info-body .info-hero > img {
+  min-height: 420px;
+  object-position: center 43%;
+}
+body.ep-redesign.narke-info-body .info-hero-copy {
+  z-index: 1;
+  width: min(690px, calc(100% - 40px));
+  overflow-wrap: anywhere;
+}
+body.ep-redesign.narke-info-body .info-hero h1 {
+  max-width: 100%;
+  font-size: clamp(38px, 9vw, 76px);
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+body.ep-redesign.narke-info-body .info-jumpbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 calc(clamp(20px, 6vw, 80px) * -1) 22px;
+  padding: 10px clamp(16px, 6vw, 80px);
+  border-bottom: 2px solid var(--ep-red);
+  background: var(--ep-ink);
+}
+body.ep-redesign.narke-info-body .info-jumpbar a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffffff40;
+  padding: 7px 12px;
+  background: transparent;
+  color: #fff;
+  font: 600 12px/1.2 "DM Sans", sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+body.ep-redesign.narke-info-body .info-jumpbar a:hover,
+body.ep-redesign.narke-info-body .info-jumpbar a:focus-visible {
+  background: var(--ep-blue);
+}
+body.ep-redesign.narke-info-body :is(#catalogue, #compte, #mouvements, #support) {
+  scroll-margin-top: 62px;
+}
+
+@media (max-width: 767px) {
+  body.ep-redesign.narke-support-page .reference-contact-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px 16px 24px;
+  }
+  body.ep-redesign.narke-support-page .reference-contact {
+    min-height: 64px;
+    padding: 10px 12px;
+  }
+  body.ep-redesign.narke-info-body .info-hero {
+    min-height: 0;
+  }
+  body.ep-redesign.narke-info-body .info-hero > img {
+    height: clamp(210px, 64vw, 300px);
+    min-height: 0;
+  }
+  body.ep-redesign.narke-info-body .info-hero-copy {
+    padding: 24px 20px 28px;
+  }
+  body.ep-redesign.narke-info-body .info-hero h1 {
+    font-size: clamp(34px, 8.7vw, 48px);
+  }
+  body.ep-redesign.narke-info-body .info-jumpbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding-inline: 14px;
+  }
+  body.ep-redesign.narke-info-body .info-jumpbar a {
+    min-width: 0;
+    padding-inline: 6px;
+    font-size: 11px;
+    white-space: normal;
+    text-align: center;
+  }
+}

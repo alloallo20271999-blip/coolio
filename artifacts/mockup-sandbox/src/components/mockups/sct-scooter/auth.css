@@ -1,0 +1,250 @@
+@import "./_group.css";
+
+.sct-auth {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding: 20px 20px 25px;
+  color: #f5f8fb;
+  background:
+    linear-gradient(130deg, transparent 0 11%, rgba(99, 176, 217, .16) 11.2%, transparent 12.6%),
+    linear-gradient(132deg, transparent 0 73%, rgba(65, 142, 187, .15) 73.2%, transparent 75%),
+    radial-gradient(ellipse at 50% 42%, rgba(19, 64, 91, .45), transparent 45%),
+    linear-gradient(180deg, #020a12 0%, #061a29 52%, #020911 100%);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.sct-auth::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .5;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, transparent 0 10%, rgba(90, 162, 203, .14) 10.2%, transparent 10.7%),
+    linear-gradient(315deg, transparent 0 7%, rgba(255, 100, 0, .18) 7.2%, transparent 7.8%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 98, 0, .22), transparent 32%);
+}
+.sct-auth::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .15;
+  background: repeating-linear-gradient(118deg, transparent 0 72px, rgba(149, 197, 225, .15) 73px, transparent 75px);
+}
+.sct-auth-top {
+  position: relative;
+  z-index: 2;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sct-auth-top.centered { justify-content: center; }
+.sct-auth-back { position: absolute; left: 0; top: 0; }
+.sct-auth-login-hero { position: relative; height: 345px; margin: -2px -20px 0; }
+.sct-login-sky {
+  position: absolute; inset: 118px 0 0;
+  background: linear-gradient(180deg, transparent, rgba(5, 24, 39, .05) 30%, rgba(4, 18, 30, .92)),
+    url("/__mockup/images/sct-scooter/sct-night-skyline.png") center bottom / cover no-repeat;
+  opacity: .48;
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 88%, transparent);
+}
+.sct-ring {
+  position: absolute;
+  width: 114%;
+  height: 205px;
+  left: -7%;
+  bottom: 0;
+  border: 3px solid transparent;
+  border-top-color: #ff8a13;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transform: perspective(220px) rotateX(14deg);
+  filter: drop-shadow(0 0 6px rgba(255, 115, 0, .9));
+}
+.sct-login-scooter {
+  position: absolute;
+  z-index: 1;
+  width: min(94%, 370px);
+  height: 220px;
+  object-fit: contain;
+  object-position: center bottom;
+  left: 3%;
+  bottom: 0;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .75));
+}
+.sct-brand-login { display: flex; align-items: center; flex-direction: column; gap: 0; padding-top: 15px; position: relative; z-index: 2; }
+.sct-brand-login .sct-display {
+  position: relative;
+  font-size: clamp(48px, 13vw, 64px);
+  line-height: .97;
+  background: linear-gradient(180deg, #fff 8%, #e1e6eb 45%, #8899a7 100%);
+  -webkit-background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 7px #000);
+}
+.sct-brand-login .sct-display::after {
+  content: "";
+  position: absolute;
+  width: 46px; height: 12px; right: -12px; top: 4px;
+  border-top: 5px solid #ff7900; border-radius: 50%; transform: rotate(-14deg);
+}
+.sct-mini-scooter {
+  width: 145px; height: 41px; margin-bottom: -4px;
+  filter: drop-shadow(0 2px 6px rgba(255, 125, 20, .25));
+}
+.sct-subtitle {
+  margin: 9px auto 0; width: 90%; position: relative; z-index: 2;
+  text-align: center; font-size: 14px; line-height: 1.45; color: #d5dde4;
+}
+.sct-subtitle::before,.sct-subtitle::after {
+  content: ""; display: inline-block; vertical-align: middle; width: 44px; height: 1px;
+  margin: 0 9px; background: linear-gradient(90deg, transparent, #ff7900);
+}
+.sct-subtitle::after { transform: rotate(180deg); }
+.sct-auth-form { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 15px; }
+.sct-field-row { width: 100%; }
+.sct-auth .sct-input-inner { min-height: 62px; }
+.sct-phone-prefix {
+  height: 38px; flex: 0 0 122px; display: flex; align-items: center; gap: 9px;
+  padding: 0 13px 0 16px; border-right: 1px solid rgba(178, 207, 225, .42);
+  font-size: 14px; font-weight: 700; color: #f5f7fa;
+}
+.sct-prefix-code { font-variant-numeric: tabular-nums; }
+.sct-auth-field-icon { color: #ff8a19; flex: 0 0 auto; }
+.sct-input-control {
+  min-width: 0; width: 100%; height: 60px; padding: 0 12px;
+  outline: 0; border: 0; color: #e8edf1; background: transparent;
+  font: 500 13px "Plus Jakarta Sans", sans-serif;
+}
+.sct-input-control::placeholder { color: #aeb9c4; opacity: 1; }
+.sct-input-control:-webkit-autofill,
+.sct-input-control:-webkit-autofill:hover,
+.sct-input-control:-webkit-autofill:focus {
+  -webkit-text-fill-color: #e8edf1;
+  -webkit-box-shadow: 0 0 0 1000px #091b2b inset;
+  transition: background-color 99999s ease-out;
+}
+.sct-field-icon-wrap { display: flex; align-items: center; padding-left: 16px; }
+.sct-eye {
+  display: flex; align-items: center; justify-content: center; flex: 0 0 48px;
+  align-self: stretch; border: 0; color: #dce6ed; background: transparent; cursor: pointer;
+  transition: color 150ms ease, transform 150ms ease;
+}
+.sct-eye:hover { color: #ff9a32; }
+.sct-eye:active { transform: scale(.9); }
+.sct-link-row { display: flex; justify-content: flex-end; margin-top: -1px; }
+.sct-auth-link { color: #ff8b12; text-decoration: none; font-size: 15px; font-weight: 700; text-shadow: 0 0 11px rgba(255, 110, 0, .52); }
+.sct-auth-link:hover { color: #ffbd57; }
+.sct-auth-submit { margin-top: 2px; }
+.sct-trust {
+  position: relative; z-index: 2; margin-top: 31px;
+}
+.sct-trust > .sct-chamfer-inner {
+  min-height: 92px;
+  display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; padding: 10px 4px;
+}
+.sct-trust-item {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
+  min-height: 56px; color: #f0f4f7; font-size: 10px; font-weight: 600; white-space: nowrap;
+}
+.sct-trust-item + .sct-trust-item { border-left: 1px solid rgba(142, 179, 203, .35); }
+.sct-trust-icon { color: #ff8414; filter: drop-shadow(0 0 5px rgba(255, 112, 0, .48)); }
+.sct-auth-notice { min-height: 17px; margin: -3px 4px 0; text-align: center; color: #ffc16b; font-size: 11px; }
+
+/* Registration canopy and elevated hero */
+.sct-signup { padding-top: 17px; }
+.sct-signup-canopy {
+  position: absolute; z-index: 0; top: -62px; left: -19%; width: 138%; height: 235px;
+  border: 2px solid transparent; border-bottom-color: #ff7a08; border-radius: 0 0 38% 38%;
+  transform: perspective(300px) rotateX(-13deg);
+  filter: drop-shadow(0 3px 6px rgba(255, 103, 0, .7));
+  pointer-events: none;
+}
+.sct-signup-canopy::after {
+  content: ""; position: absolute; inset: 8px 5px 4px; border-bottom: 1px solid rgba(91, 194, 246, .7);
+  border-radius: 0 0 38% 38%;
+}
+.sct-signup .sct-auth-top { height: 40px; }
+.sct-signup-logo { position: relative; z-index: 2; }
+.sct-signup-hero {
+  height: 246px; margin: -3px -20px 0; position: relative;
+  background: linear-gradient(180deg, transparent 12%, rgba(3, 13, 22, .05) 52%, #061522 100%),
+    url("/__mockup/images/sct-scooter/sct-night-skyline.png") center / cover no-repeat;
+}
+.sct-signup-hero::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 38px; height: 4px;
+  background: linear-gradient(90deg, transparent, #ff6e00 22%, #ffc061 50%, #ff6e00 78%, transparent);
+  box-shadow: 0 0 16px #ff7400, 0 0 28px rgba(255, 108, 0, .8);
+}
+.sct-signup-scooter {
+  position: absolute; z-index: 1; width: 88%; height: 214px; left: 6%; bottom: 13px;
+  object-fit: contain; object-position: center bottom;
+  filter: drop-shadow(0 8px 8px rgba(0,0,0,.8));
+}
+.sct-podium {
+  position: absolute; width: 76%; height: 35px; bottom: 19px; left: 12%;
+  border: 2px solid #ff8712; border-radius: 50%;
+  box-shadow: 0 0 8px #ff7900, inset 0 0 7px rgba(255, 125, 0, .6);
+}
+.sct-signup-title {
+  position: relative; z-index: 2; margin: -5px 0 15px; padding: 13px 12px 12px;
+  text-align: center; background: linear-gradient(160deg, rgba(18, 43, 62, .97), rgba(4, 15, 26, .98));
+  border: 1px solid rgba(255, 132, 20, .9);
+  clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0 50%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 14px rgba(255, 105, 0, .28);
+}
+.sct-signup-title h1 { margin: 0; font: italic 900 29px/1.08 "Montserrat", sans-serif; letter-spacing: -.04em; text-shadow: 0 2px 8px #000; }
+.sct-signup-title h1 span { color: #ff870d; text-shadow: 0 0 11px rgba(255, 107, 0, .6); }
+.sct-signup-title p { margin: 6px 0 0; color: #d2dae1; font-size: 11px; line-height: 1.35; }
+.sct-signup-form { gap: 10px; }
+.sct-signup .sct-input-inner { min-height: 52px; }
+.sct-signup .sct-input-control { height: 50px; font-size: 12px; }
+.sct-signup .sct-eye { flex-basis: 43px; color: #f0f4f6; border-left: 1px solid rgba(255, 136, 24, .6); }
+.sct-signup .sct-phone-prefix { flex-basis: 117px; height: 34px; }
+.sct-signup .sct-auth-field-icon { width: 22px; height: 22px; }
+.sct-signup .sct-field-icon-wrap { padding-left: 15px; }
+.sct-signup-submit { margin-top: 8px; }
+.sct-auth-divider {
+  margin: 11px 0 10px; display: flex; align-items: center; justify-content: center; gap: 12px;
+  color: #e1e5e8; font-size: 11px; white-space: nowrap;
+}
+.sct-auth-divider::before,.sct-auth-divider::after {
+  content: ""; width: 42px; height: 1px; background: linear-gradient(90deg, transparent, #ff8414);
+}
+.sct-auth-divider::after { transform: rotate(180deg); }
+.sct-secondary-wrap {
+  width: 78%; margin: 0 auto; padding: 1.5px;
+  background: linear-gradient(180deg, #ffbc5e, #ff6400);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+  filter: drop-shadow(0 0 8px rgba(255, 108, 0, .35));
+}
+.sct-secondary {
+  width: 100%; min-height: 47px; display: flex; align-items: center; justify-content: center; gap: 12px;
+  border: 0; color: #fff; background: linear-gradient(180deg, #10263a, #071522);
+  clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 13px 100%, 0 50%);
+  font: 800 15px "Montserrat", sans-serif; cursor: pointer; transition: transform 160ms ease;
+}
+.sct-secondary svg { color: #ff8a17; }
+.sct-secondary:hover { transform: translateY(-1px); }
+.sct-signup .sct-trust { margin-top: 20px; min-height: 84px; }
+.sct-signup .sct-trust-item { font-size: 9px; gap: 4px; }
+.sct-trust-badge {
+  display: flex; align-items: center; justify-content: center; width: 40px; height: 42px;
+  color: #ff971f; background: linear-gradient(160deg, #18334a, #061321);
+  border: 1px solid rgba(105, 188, 233, .65);
+  clip-path: polygon(50% 0, 95% 18%, 86% 72%, 50% 100%, 14% 72%, 5% 18%);
+  filter: drop-shadow(0 0 7px rgba(255, 125, 0, .25));
+}
+@media (max-width: 360px) {
+  .sct-auth { padding-left: 15px; padding-right: 15px; }
+  .sct-login-scooter { width: 100%; left: 0; }
+  .sct-signup-title h1 { font-size: 26px; }
+  .sct-trust-item { font-size: 9px; }
+}

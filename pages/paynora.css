@@ -1,0 +1,45 @@
+body.paynora-active .deposit-content [hidden] {
+  display: none !important;
+}
+
+body.paynora-active [data-paynora-panel] {
+  display: block;
+  max-width: 680px;
+  margin: 8px auto 20px;
+}
+
+body.paynora-active [data-paynora-panel] .sonara-status-message {
+  min-height: 28px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+body.paynora-active [data-paynora-panel] .paynora-payment-details {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f5f8fa;
+}
+
+body.paynora-active [data-paynora-panel] .paynora-payment-details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+}
+
+body.paynora-active [data-paynora-panel] [data-paynora-checkout][hidden],
+body.paynora-active [data-paynora-panel] [data-paynora-retry][hidden],
+body.paynora-active [data-paynora-panel] [data-paynora-reference][hidden],
+body.paynora-active [data-paynora-panel][hidden] {
+  display: none !important;
+}
+
+@media (max-width: 520px) {
+  body.paynora-active [data-paynora-panel] .paynora-payment-details p {
+    flex-direction: column;
+    gap: 3px;
+  }
+}

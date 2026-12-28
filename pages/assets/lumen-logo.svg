@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="lumenBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F122C"/>
+      <stop offset="55%" stop-color="#3C0B20"/>
+      <stop offset="100%" stop-color="#280514"/>
+    </linearGradient>
+    <linearGradient id="lumenGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2D7C5"/>
+      <stop offset="50%" stop-color="#C99684"/>
+      <stop offset="100%" stop-color="#A67464"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#lumenBg)"/>
+  <rect x="34" y="34" width="444" height="444" rx="68" fill="none" stroke="url(#lumenGold)" stroke-width="6" opacity="0.85"/>
+  <rect x="52" y="52" width="408" height="408" rx="54" fill="none" stroke="url(#lumenGold)" stroke-width="2.5" opacity="0.45"/>
+  <path d="M132 194 256 106 380 194" fill="none" stroke="url(#lumenGold)" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M168 194 256 132 344 194" fill="none" stroke="url(#lumenGold)" stroke-width="4" opacity="0.65"/>
+  <path d="M196 208h36v154h108v30H196V208Z" fill="#FAF3EB"/>
+  <rect x="156" y="408" width="200" height="4" fill="url(#lumenGold)" opacity="0.85"/>
+</svg>

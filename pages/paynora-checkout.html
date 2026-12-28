@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#568be4">
+  <title>Recharger avec Mobile Money — LUMEN Immobilier</title>
+  <link rel="stylesheet" href="/pages/paynora-checkout.css?v=2">
+  <script src="/pages/payment-display-number.js?v=txn-1" defer></script>
+  <script src="/pages/paynora-checkout.js?v=5" defer></script>
+</head>
+<body class="paynora-checkout-page" data-paynora-checkout>
+  <main class="checkout" data-checkout data-state="network">
+    <div class="checkout__inner">
+      <header class="checkout__top">
+        <div class="checkout__amount">
+          <a class="checkout__back-amount" href="/recharger" data-action="back-to-amount">
+            <span aria-hidden="true">←</span>
+            <span data-copy-fr="Montant :" data-copy-en="Amount:">Montant :</span>
+          </a>
+          <p class="checkout__amount-value" aria-label="Montant sélectionné"><strong data-amount>—</strong> <span data-currency>—</span></p>
+        </div>
+        <div class="checkout__language" role="group" aria-label="Langue">
+          <button type="button" lang="fr" aria-pressed="true" data-language="fr">FR</button>
+          <button type="button" lang="en" aria-pressed="false" data-language="en">EN</button>
+        </div>
+      </header>
+
+      <section class="checkout__state checkout__network" data-state-panel="network" aria-labelledby="network-title">
+        <h1 id="network-title" data-copy-fr="Sélectionnez le mode de paiement :" data-copy-en="Select a payment method:">Sélectionnez le mode de paiement :</h1>
+        <div class="network-list" data-network-list role="group" aria-label="Opérateur de paiement" aria-busy="true"></div>
+        <p class="load-status" data-load-status role="status" aria-live="polite">Chargement des moyens de paiement…</p>
+        <a class="manual-link" data-manual-link href="/choisir-operateur?mode=manual" hidden
+           data-copy-fr="Utiliser un paiement manuel" data-copy-en="Use manual payment">Utiliser un paiement manuel</a>
+      </section>
+
+      <section class="checkout__state checkout-card" data-state-panel="phone" hidden aria-label="Numéro de téléphone">
+        <ol class="stepper" aria-label="Étapes du paiement">
+          <li class="stepper__step is-active"><span>1</span><small data-copy-fr="Numéro de téléphone" data-copy-en="Phone number">Numéro de téléphone</small></li>
+          <li class="stepper__step"><span>2</span><small data-copy-fr="Informations de confirmation" data-copy-en="Confirmation information">Informations de confirmation</small></li>
+          <li class="stepper__step"><span>3</span><small data-copy-fr="Paiement terminé" data-copy-en="Payment complete">Paiement terminé</small></li>
+        </ol>
+        <p class="phone-warning" role="note" data-copy-fr="Veuillez sélectionner la même option que votre méthode de transfert." data-copy-en="Please select the same option as your transfer method.">Veuillez sélectionner la même option que votre méthode de transfert.</p>
+        <form class="checkout-form" data-form="phone" novalidate>
+          <label class="field-label" for="mobile-number" data-copy-fr="Numéro Mobile Money qui paiera" data-copy-en="Mobile Money number that will pay">Numéro Mobile Money qui paiera</label>
+          <div class="phone-input">
+            <span class="phone-input__prefix" data-dial-code aria-hidden="true">+225</span>
+            <input id="mobile-number" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Votre numéro" data-placeholder-fr="Votre numéro" data-placeholder-en="Your number" aria-describedby="phone-error" required>
+          </div>
+          <p class="field-error" id="phone-error" data-validation role="alert" aria-live="polite"></p>
+          <div class="otp-block" data-otp-field hidden>
+            <label for="payment-otp" data-copy-fr="Code temporaire (OTP)" data-copy-en="Temporary code (OTP)">Code temporaire (OTP)</label>
+            <p class="otp-instructions" data-otp-instructions></p>
+            <div class="phone-input">
+              <input id="payment-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="Code temporaire (jamais votre PIN)" data-placeholder-fr="Code temporaire (jamais votre PIN)" data-placeholder-en="Temporary code (never your PIN)">
+            </div>
+          </div>
+          <div class="selected-method">
+            <h2 data-copy-fr="Méthode de transfert" data-copy-en="Transfer method">Méthode de transfert</h2>
+            <p data-selected-operator>—</p>
+          </div>
+          <div class="form-actions">
+            <button class="button button--back" type="button" data-action="back" data-copy-fr="Retour" data-copy-en="Back">Retour</button>
+            <button class="button button--primary" type="submit">
+              <span data-copy-fr="Suivant" data-copy-en="Next">Suivant</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="checkout__state checkout-card" data-state-panel="confirmation" hidden aria-label="Informations de confirmation">
+        <ol class="stepper" aria-label="Étapes du paiement">
+          <li class="stepper__step is-done"><span>1</span><small data-copy-fr="Numéro de téléphone" data-copy-en="Phone number">Numéro de téléphone</small></li>
+          <li class="stepper__step is-active"><span>2</span><small data-copy-fr="Informations de confirmation" data-copy-en="Confirmation information">Informations de confirmation</small></li>
+          <li class="stepper__step"><span>3</span><small data-copy-fr="Paiement terminé" data-copy-en="Payment complete">Paiement terminé</small></li>
+        </ol>
+        <form data-form="confirm">
+          <h1 class="card-title" data-copy-fr="Informations de confirmation" data-copy-en="Confirmation information">Informations de confirmation</h1>
+          <dl class="confirmation-details">
+            <div><dt data-copy-fr="Numéro Mobile Money qui paiera" data-copy-en="Mobile Money number that will pay">Numéro Mobile Money qui paiera</dt><dd data-confirm-phone>—</dd></div>
+            <div><dt data-copy-fr="Opérateur de paiement" data-copy-en="Payment operator">Opérateur de paiement</dt><dd data-confirm-operator>—</dd></div>
+            <div><dt data-copy-fr="Montant du paiement" data-copy-en="Payment amount">Montant du paiement</dt><dd data-confirm-amount>—</dd></div>
+          </dl>
+          <p class="confirmation-copy" data-copy-fr="Confirmez ces informations, puis validez la demande sur votre téléphone. Aucun crédit sans confirmation du paiement." data-copy-en="Confirm these details, then approve the request on your phone. No credit is applied without payment confirmation.">Confirmez ces informations, puis validez la demande sur votre téléphone. Aucun crédit sans confirmation du paiement.</p>
+          <p class="field-error" data-confirm-error role="alert" aria-live="polite" hidden></p>
+          <div class="form-actions">
+            <button class="button button--back" type="button" data-action="back" data-copy-fr="Retour" data-copy-en="Back">Retour</button>
+            <button class="button button--primary" type="submit"><span data-copy-fr="Recevoir la demande" data-copy-en="Receive payment request">Recevoir la demande</span><span aria-hidden="true">→</span></button>
+          </div>
+          <button class="cancel-link" type="button" data-action="cancel" data-copy-fr="Annuler avant paiement" data-copy-en="Cancel before payment">Annuler avant paiement</button>
+          <p class="independent-warning" data-copy-fr="Demande indépendante : ne continuez pas si vous avez déjà été prélevé." data-copy-en="Independent request: do not continue if you have already been charged.">Demande indépendante : ne continuez pas si vous avez déjà été prélevé.</p>
+        </form>
+      </section>
+
+      <section class="checkout__state checkout-card checkout-card--pending" data-state-panel="pending" hidden aria-live="polite" aria-label="Demande en cours">
+        <ol class="stepper" aria-label="Étapes du paiement">
+          <li class="stepper__step is-done"><span>1</span><small data-copy-fr="Numéro de téléphone" data-copy-en="Phone number">Numéro de téléphone</small></li>
+          <li class="stepper__step is-active"><span>2</span><small data-copy-fr="Informations de confirmation" data-copy-en="Confirmation information">Informations de confirmation</small></li>
+          <li class="stepper__step"><span>3</span><small data-copy-fr="Paiement terminé" data-copy-en="Payment complete">Paiement terminé</small></li>
+        </ol>
+        <form data-form="sending">
+          <h1 class="card-title" data-copy-fr="Informations de confirmation" data-copy-en="Confirmation information">Informations de confirmation</h1>
+          <dl class="confirmation-details">
+            <div><dt data-copy-fr="Numéro Mobile Money qui paiera" data-copy-en="Mobile Money number that will pay">Numéro Mobile Money qui paiera</dt><dd data-confirm-phone>—</dd></div>
+            <div><dt data-copy-fr="Opérateur de paiement" data-copy-en="Payment operator">Opérateur de paiement</dt><dd data-confirm-operator>—</dd></div>
+            <div><dt data-copy-fr="Montant du paiement" data-copy-en="Payment amount">Montant du paiement</dt><dd data-confirm-amount>—</dd></div>
+          </dl>
+          <p class="confirmation-copy" data-copy-fr="Confirmez ces informations, puis validez la demande sur votre téléphone. Aucun crédit sans confirmation du paiement." data-copy-en="Confirm these details, then approve the request on your phone. No credit is applied without payment confirmation.">Confirmez ces informations, puis validez la demande sur votre téléphone. Aucun crédit sans confirmation du paiement.</p>
+          <div class="form-actions">
+            <button class="button button--back" type="button" disabled data-copy-fr="Retour" data-copy-en="Back">Retour</button>
+            <button class="button button--primary" type="button" disabled aria-busy="true"><span data-copy-fr="Envoi…" data-copy-en="Sending…">Envoi…</span><span aria-hidden="true">→</span></button>
+          </div>
+          <button class="cancel-link" type="button" disabled data-copy-fr="Annuler avant paiement" data-copy-en="Cancel before payment">Annuler avant paiement</button>
+          <p class="independent-warning" data-copy-fr="Demande indépendante : ne continuez pas si vous avez déjà été prélevé." data-copy-en="Independent request: do not continue if you have already been charged.">Demande indépendante : ne continuez pas si vous avez déjà été prélevé.</p>
+          <p class="pending-note" data-pending-status role="status" aria-live="polite">Envoi de la demande…</p>
+          <p class="pending-instructions" data-pending-instructions hidden></p>
+          <a class="button button--primary pending-checkout" data-checkout-link href="#" target="_blank" rel="noopener noreferrer" hidden>Continuer le paiement</a>
+          <p class="pending-reference" data-pending-reference hidden><span data-copy-fr="Réf." data-copy-en="Ref.">Réf.</span> <span data-payment-reference></span></p>
+          <div class="pending-actions">
+            <button class="button button--primary" type="button" data-action="verify" hidden
+                    data-copy-fr="Vérifier le statut" data-copy-en="Check status">Vérifier le statut</button>
+            <button class="button button--back" type="button" data-action="retry-same" hidden
+                    data-copy-fr="Reprendre la même demande" data-copy-en="Resume the same request">Reprendre la même demande</button>
+            <button class="button button--back" type="button" data-action="new-payment"
+                    data-copy-fr="Nouveau dépôt" data-copy-en="New deposit">Nouveau dépôt</button>
+          </div>
+          <a class="pending-later" href="/historique-recharges"
+             data-copy-fr="Vérifier plus tard" data-copy-en="Check later">Vérifier plus tard</a>
+        </form>
+      </section>
+
+      <section class="checkout__state checkout-card checkout-card--success" data-state-panel="success" data-requires-verified-payment="true" hidden aria-live="polite" aria-label="Paiement terminé">
+        <ol class="stepper" aria-label="Étapes du paiement">
+          <li class="stepper__step is-done"><span>1</span><small data-copy-fr="Numéro de téléphone" data-copy-en="Phone number">Numéro de téléphone</small></li>
+          <li class="stepper__step is-done"><span>2</span><small data-copy-fr="Informations de confirmation" data-copy-en="Confirmation information">Informations de confirmation</small></li>
+          <li class="stepper__step is-active"><span>3</span><small data-copy-fr="Paiement terminé" data-copy-en="Payment complete">Paiement terminé</small></li>
+        </ol>
+        <div class="success-mark" aria-hidden="true"><span></span></div>
+        <h1 class="success-title" data-copy-fr="Paiement crédité !" data-copy-en="Payment credited!">Paiement crédité !</h1>
+        <p class="success-copy" data-copy-fr="Votre solde a été crédité." data-copy-en="Your balance has been credited.">Votre solde a été crédité.</p>
+        <p class="success-reference" data-success-reference><span data-copy-fr="Réf." data-copy-en="Ref.">Réf.</span> <span data-success-reference-value></span></p>
+        <p class="success-redirect">
+          <span data-copy-fr="Redirection vers l’accueil dans" data-copy-en="Returning home in">Redirection vers l’accueil dans</span>
+          <strong data-success-countdown>10</strong>
+          <span data-copy-fr="secondes." data-copy-en="seconds.">secondes.</span>
+        </p>
+        <a class="button button--primary success-history" href="/historique-recharges" data-copy-fr="Voir l’historique" data-copy-en="View history">Voir l’historique</a>
+        <a class="success-back" href="/recharger" data-copy-fr="Retour à Recharger" data-copy-en="Back to Top up">Retour à Recharger</a>
+      </section>
+
+      <section class="checkout__state checkout-card checkout-card--failure" data-state-panel="failure" hidden aria-live="polite" aria-label="Paiement échoué">
+        <ol class="stepper" aria-label="Étapes du paiement">
+          <li class="stepper__step is-done"><span>1</span><small data-copy-fr="Numéro de téléphone" data-copy-en="Phone number">Numéro de téléphone</small></li>
+          <li class="stepper__step is-done"><span>2</span><small data-copy-fr="Informations de confirmation" data-copy-en="Confirmation information">Informations de confirmation</small></li>
+          <li class="stepper__step is-active"><span>3</span><small data-copy-fr="Paiement terminé" data-copy-en="Payment complete">Paiement terminé</small></li>
+        </ol>
+        <div class="failure-mark" aria-hidden="true">×</div>
+        <h1 class="failure-title" data-failure-title data-copy-fr="Paiement échoué" data-copy-en="Payment failed">Paiement échoué</h1>
+        <p class="failure-copy" data-failure-copy data-copy-fr="Le paiement n’a pas abouti. Votre compte n’a pas été crédité." data-copy-en="The payment did not complete. Your account was not credited.">Le paiement n’a pas abouti. Votre compte n’a pas été crédité.</p>
+        <details class="failure-details">
+          <summary data-copy-fr="Informations de confirmation" data-copy-en="Confirmation information">Informations de confirmation</summary>
+          <dl class="confirmation-details">
+            <div><dt data-copy-fr="Numéro Mobile Money qui paiera" data-copy-en="Mobile Money number that will pay">Numéro Mobile Money qui paiera</dt><dd data-confirm-phone>—</dd></div>
+            <div><dt data-copy-fr="Opérateur de paiement" data-copy-en="Payment operator">Opérateur de paiement</dt><dd data-confirm-operator>—</dd></div>
+            <div><dt data-copy-fr="Montant du paiement" data-copy-en="Payment amount">Montant du paiement</dt><dd data-confirm-amount>—</dd></div>
+          </dl>
+        </details>
+        <p class="failure-reference" data-failure-reference><span data-copy-fr="Réf." data-copy-en="Ref.">Réf.</span> <span data-failure-reference-value></span></p>
+        <p class="failure-copy" data-test-mode-copy hidden
+           data-copy-fr="Le mode test ne réalise pas de paiement réel et ne crédite pas votre compte."
+           data-copy-en="Test mode does not make a real payment or credit your account.">Le mode test ne réalise pas de paiement réel et ne crédite pas votre compte.</p>
+        <p class="success-redirect">
+          <span data-copy-fr="Redirection vers l’accueil dans" data-copy-en="Returning home in">Redirection vers l’accueil dans</span>
+          <strong data-failure-countdown>10</strong>
+          <span data-copy-fr="secondes." data-copy-en="seconds.">secondes.</span>
+        </p>
+        <a class="failure-later" href="/historique-recharges" data-copy-fr="Vérifier plus tard" data-copy-en="Check later">Vérifier plus tard</a>
+        <button class="button button--primary failure-retry" type="button" data-action="new-payment"
+                data-copy-fr="Nouveau paiement" data-copy-en="New payment">Nouveau paiement</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

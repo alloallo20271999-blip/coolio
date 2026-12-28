@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F0E8">
+  <title>Se connecter — KRAKEN</title>
+</head>
+<body class="login-page btl-auth lumen-auth-body">
+  <main class="auth-page">
+    <a class="auth-back lumen-auth-back" href="/" data-auth-back aria-label="Retour">
+      <svg class="lumen-back-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+    </a>
+
+    <section class="auth-card" aria-labelledby="page-title">
+      <header class="lumen-auth-brand">
+        <span class="lumen-auth-wordmark">KRAKEN</span>
+        <span class="lumen-auth-sub">DRONES SOUS-MARINS</span>
+      </header>
+
+      <div class="kraken-auth-glass">
+      <div class="lumen-auth-heading">
+        <h1 id="page-title">Connexion</h1>
+      </div>
+
+      <div class="profile-badge" aria-hidden="true"></div>
+
+      <form data-auth-form="login">
+        <label class="sr-only" for="login-country">Pays</label>
+        <label class="sr-only" for="login-phone">Numéro de téléphone</label>
+        <div class="field phone-field lumen-chamfer-field">
+          <button class="country-trigger" id="login-country" type="button" aria-haspopup="dialog" aria-controls="country-dialog" aria-describedby="country-loading" aria-expanded="false">
+            <svg class="country-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>
+            <span class="country-choice">
+              <span class="country-caption" aria-hidden="true">Pays</span>
+              <span class="country-selected">
+                <span class="country-flag" data-country-flag aria-hidden="true"><svg viewBox="0 0 36 26" width="24" height="17" role="presentation"><path fill="#008751" d="M0 0h12v26H0z"/><path fill="#fcd116" d="M12 0h24v13H12z"/><path fill="#e8112d" d="M12 13h24v13H12z"/></svg></span>
+                <span data-country-code-label>+229</span>
+              </span>
+            </span>
+            <span class="sr-only" data-country-label>Bénin (+229)</span>
+            <svg class="dropdown-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+          </button>
+          <input type="hidden" name="country" value="+229" required>
+          <span hidden data-phone-prefix>+229</span>
+          <span class="country-divider" aria-hidden="true"></span>
+          <input class="field phone-input" id="login-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Numéro de téléphone" required>
+        </div>
+
+        <label class="sr-only" for="login-password">Mot de passe</label>
+        <div class="field password-field lumen-chamfer-field">
+          <span class="field-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.8"/></svg>
+          </span>
+          <span class="k-field-sep" aria-hidden="true"></span>
+          <input class="field" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Mot de passe" required>
+          <button class="password-toggle" type="button" data-password-toggle aria-pressed="false" aria-controls="login-password" aria-label="Afficher le mot de passe">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+          </button>
+        </div>
+
+        <div class="login-options" aria-hidden="true">
+          <label class="remember-row"><input type="checkbox" name="remember"> <span>Se souvenir de moi</span></label>
+          <span class="options-divider" aria-hidden="true"></span>
+          <button class="password-help" type="button" data-password-help>Mot de passe oublié&nbsp;?</button>
+        </div>
+
+        <button class="primary-button lumen-auth-submit" type="submit">
+          <span>Se connecter</span>
+          <svg class="k-submit-arrow" viewBox="0 0 36 16" fill="none" aria-hidden="true"><path d="M2 8h31m-6-5 6 5-6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <p style="text-align:center;margin:14px 0 2px;font-size:13px;color:#5c2752;">Pas encore de compte ?</p>
+        <div style="text-align:center;">
+          <a class="auth-switch-link lumen-auth-inline-link" href="/inscription">S’inscrire</a>
+        </div>
+      </form>
+
+      <p class="demo-notice" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="lumen-auth-trust" aria-label="Garanties KRAKEN">
+        <div class="lumen-auth-trust-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 3 8.8 7 10 4-1.2 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Compte sécurisé</span>
+        </div>
+        <div class="lumen-auth-trust-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z"/></svg>
+          <span>Accès rapide</span>
+        </div>
+        <div class="lumen-auth-trust-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-6h4M4 12v5a2 2 0 0 0 2 2h2v-6H4"/></svg>
+          <span>Support 24/7</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="country-overlay" data-country-overlay data-excluded-country-codes="+227" hidden>
+    <section class="country-sheet" id="country-dialog" role="dialog" aria-modal="true" aria-labelledby="country-title" tabindex="-1">
+      <header class="sheet-header">
+        <button type="button" class="sheet-back" data-country-close aria-label="Fermer">‹</button>
+        <h2 id="country-title">Sélectionner l’indicatif</h2>
+        <span class="sheet-spacer"></span>
+      </header>
+      <div class="country-loading" data-country-loading role="status" aria-live="polite">
+        <div class="country-progress-copy">
+          <strong>Chargement en cours…</strong>
+          <span>Connexion sécurisée, veuillez patienter.</span>
+        </div>
+        <span class="sr-only">Ouverture de la liste des pays…</span>
+      </div>
+      <label class="country-search" hidden>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.4 4.4"/></svg>
+        <input type="search" data-country-search placeholder="Rechercher un pays…" autocomplete="off" aria-label="Rechercher un pays">
+      </label>
+      <div class="country-options" hidden></div>
+      <p class="country-empty" data-country-empty hidden>Aucun pays ne correspond à votre recherche.</p>
+      <div class="country-error" data-country-error hidden role="alert">
+        <p data-country-message></p>
+        <button type="button" data-country-retry>Réessayer</button>
+      </div>
+    </section>
+  </div>
+  <script src="/pages/country-picker.js?v=kraken-2" defer></script>
+  <script src="/pages/auth-progress.js" defer></script>
+  <script src="/connexion/auth.js" defer></script>
+</body>
+</html>

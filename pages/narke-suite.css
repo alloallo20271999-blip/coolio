@@ -1,0 +1,960 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap");
+
+/* Shared E-BIKE Pro shell primitives. Feature pages own their domain-specific layouts. */
+body.narke-suite-page:not(.ep-finance){
+  --ep-ink:#112840;--ep-blue:#1346a6;--ep-red:#ed1c2b;--ep-paper:#f4f2ec;
+  --ep-line:#c8d1d7;--ep-muted:#617283;--ep-white:#fffdfa;
+  margin:0;min-height:100dvh;overflow-x:hidden;background:var(--ep-paper);color:var(--ep-ink);
+  font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased;color-scheme:light
+}
+html:has(body.narke-suite-page:not(.ep-finance)){background:#f4f2ec}
+body.narke-suite-page:not(.ep-finance) :is(a,button,input){-webkit-tap-highlight-color:transparent}
+body.narke-suite-page:not(.ep-finance) :is(a,button,input):focus-visible{outline:2px solid #1346a6;outline-offset:3px}
+body.narke-suite-page:not(.ep-finance) :is(.page,.reference-page,.account-shell,.team-portal,.missions-app,.team-detail-page){
+  position:relative;z-index:1;font-family:"DM Sans",sans-serif;color:#112840
+}
+body.narke-suite-page:not(.ep-finance) .narke-suite-header{
+  position:relative;z-index:8;display:grid;width:100%;height:76px;grid-template-columns:52px 1fr 52px;
+  align-items:center;margin:0 auto;border-bottom:1px solid #c8d1d7;padding:0 clamp(16px,5vw,70px);background:#f4f2ec
+}
+body.narke-suite-page:not(.ep-finance) .narke-suite-logo{display:block;width:132px;height:auto;max-height:44px;justify-self:center;object-fit:contain}
+body.narke-suite-page:not(.ep-finance) .narke-suite-header button,body.narke-suite-page:not(.ep-finance) .narke-suite-header>a{display:grid;width:44px;height:44px;place-items:center;border:0;border-radius:0;background:transparent;color:#112840;cursor:pointer}
+body.narke-suite-page:not(.ep-finance) .narke-suite-header svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7}
+body.narke-suite-page:not(.ep-finance) .narke-suite-header [data-suite-bell]{position:relative;justify-self:end}
+body.narke-suite-page:not(.ep-finance) .narke-suite-header [data-suite-bell]::after{position:absolute;top:7px;right:6px;width:7px;height:7px;border-radius:50%;background:#ed1c2b;content:""}
+body.narke-suite-page:not(.ep-finance) .narke-suite-menu{position:absolute;z-index:20;top:68px;left:18px;display:grid;min-width:225px;gap:2px;border:1px solid #c8d1d7;border-radius:0;padding:8px;background:#fffdfa;box-shadow:0 18px 40px #11284020}
+body.narke-suite-page:not(.ep-finance) .narke-suite-menu[hidden]{display:none}
+body.narke-suite-page:not(.ep-finance) .narke-suite-menu a{display:block;padding:13px 14px;color:#112840;font-size:14px;text-decoration:none}
+body.narke-suite-page:not(.ep-finance) .narke-suite-menu a:hover{background:#e9edf0}
+body.narke-suite-page:not(.ep-finance) .narke-suite-header.narke-embedded-header{position:relative}
+body.narke-suite-page:not(.ep-finance) .narke-suite-header.narke-embedded-header>.narke-suite-menu{position:absolute}
+body.narke-history-page:not(.ep-finance) .narke-suite-bottom{
+ position:fixed;z-index:12;right:0;bottom:0;left:0;display:grid;width:100%;height:68px;
+ grid-template-columns:repeat(4,1fr);border:0;border-top:1px solid #c8d1d7;border-radius:0;background:#f4f2ec
+}
+body.narke-history-page:not(.ep-finance) .narke-suite-bottom a{display:grid;align-content:center;justify-items:center;gap:3px;color:#617283;font-size:11px;text-decoration:none}
+body.narke-history-page:not(.ep-finance) .narke-suite-bottom a[aria-current=page]{color:#ed1c2b}
+body.narke-history-page:not(.ep-finance) .narke-suite-bottom a[aria-current=page]::after{position:absolute;bottom:0;width:32px;height:2px;background:#ed1c2b;content:""}
+body.narke-history-page:not(.ep-finance) .narke-suite-bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+@media(prefers-reduced-motion:reduce){body.narke-suite-page:not(.ep-finance) *,body.narke-suite-page:not(.ep-finance) *::before,body.narke-suite-page:not(.ep-finance) *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* E-BIKE Pro editorial interface — isolated to the owned customer routes. */
+body.ep-redesign:not(.ep-finance){
+ --ep-ink:#112840;--ep-blue:#1346a6;--ep-red:#ed1c2b;--ep-paper:#f4f2ec;
+ --ep-line:#c8d1d7;--ep-muted:#617283;--ep-white:#fffdfa;
+ margin:0;min-height:100dvh;overflow-x:hidden;background:var(--ep-paper);color:var(--ep-ink);
+ font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased;color-scheme:light
+}
+body.ep-redesign:not(.ep-finance) *{box-sizing:border-box}
+body.ep-redesign:not(.ep-finance) :is(h1,h2,h3){font-family:"Outfit",sans-serif}
+body.ep-redesign:not(.ep-finance) :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--ep-blue);outline-offset:3px}
+body.ep-redesign:not(.ep-finance) img{max-width:100%}
+body.ep-redesign:not(.ep-finance) :is(a,button){-webkit-tap-highlight-color:transparent}
+body.ep-redesign:not(.ep-finance) :is(.narke-suite-header,.team-brandbar,.missions-header,.project-brandbar,.info-brandbar,.page-header){
+ position:relative;z-index:9;display:flex;align-items:center;justify-content:space-between;width:100%;height:76px;
+ border:0;border-bottom:1px solid var(--ep-line);border-radius:0;padding:0 clamp(18px,4vw,58px);background:var(--ep-paper);box-shadow:none
+}
+body.ep-redesign:not(.ep-finance) :is(.narke-suite-logo,.team-wordmark img,.brand-mark img,.project-wordmark){width:132px;height:auto;max-height:44px;object-fit:contain;filter:none;opacity:1}
+body.ep-redesign:not(.ep-finance) .narke-suite-header :is(button,a){display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:0;background:transparent;color:var(--ep-ink)}
+body.ep-redesign:not(.ep-finance) .narke-suite-header svg{width:23px;height:23px;stroke:currentColor}
+body.ep-redesign:not(.ep-finance) .narke-suite-menu{top:68px;left:20px;border:1px solid var(--ep-line);border-radius:0;padding:8px;background:var(--ep-white);box-shadow:0 18px 40px #11284020}
+body.ep-redesign:not(.ep-finance) .narke-suite-menu a{border-radius:0;padding:13px 16px;font-size:14px}
+body.ep-redesign:not(.ep-finance) .narke-suite-menu a:hover{background:#e9edf0}
+body.ep-redesign:not(.ep-finance) :is(.narke-suite-bottom,.bottom-navigation,.team-bottom-nav,.owned-bottom-nav){
+ position:fixed;z-index:15;right:0;bottom:0;left:0;width:100%;height:69px;margin:0;border:0;border-top:1px solid var(--ep-line);border-radius:0;background:var(--ep-paper);box-shadow:0 -8px 24px #1128400b
+}
+body.ep-redesign:not(.ep-finance) :is(.narke-suite-bottom,.bottom-navigation,.team-bottom-nav,.owned-bottom-nav) a,
+body.ep-redesign:not(.ep-finance) .bottom-tab{color:var(--ep-muted);font-size:11px}
+body.ep-redesign:not(.ep-finance) :is(.narke-suite-bottom,.bottom-navigation,.team-bottom-nav,.owned-bottom-nav) [aria-current=page],
+body.ep-redesign:not(.ep-finance) .bottom-tab.active{color:var(--ep-red)}
+body.ep-redesign:not(.ep-finance) :is(.account-shell,.team-portal,.missions-app,.page,.reference-page){width:min(100%,1440px);max-width:1440px;margin:0 auto;padding-bottom:100px;border:0;border-radius:0;overflow:visible;background:transparent;box-shadow:none}
+
+/* Account workbench: identity portrait, separate balance instrument, grouped operations. */
+body.ep-redesign.narke-account-page .account-shell{display:grid;grid-template-columns:minmax(280px,.72fr) minmax(0,1.5fr);grid-template-areas:"identity content";align-items:stretch;min-height:100dvh}
+body.ep-redesign.narke-account-page .account-hero{grid-area:identity;position:sticky;top:0;height:100dvh;min-height:620px;border:0;background:var(--ep-ink)}
+body.ep-redesign.narke-account-page .hero-vehicle{object-fit:cover;object-position:center}
+body.ep-redesign.narke-account-page .hero-shade{background:linear-gradient(180deg,#11284014 8%,#112840e8 98%)}
+body.ep-redesign.narke-account-page .hero-details{display:flex;flex-direction:column;justify-content:flex-end;gap:20px;height:100%;padding:clamp(25px,4vw,58px);color:#fff}
+body.ep-redesign.narke-account-page .hero-label{color:#d7e1e9;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+body.ep-redesign.narke-account-page .hero-phone{font:600 clamp(23px,3vw,38px) "Outfit",sans-serif}
+body.ep-redesign.narke-account-page .account-content{grid-area:content;display:block;padding:42px clamp(22px,5vw,76px) 120px}
+body.ep-redesign.narke-account-page .account-workbench-heading{border-bottom:1px solid var(--ep-line);padding:0 0 20px}
+body.ep-redesign.narke-account-page .account-overline{margin:0;color:var(--ep-red);font-size:11px;font-weight:700;letter-spacing:.17em}
+body.ep-redesign.narke-account-page .account-workbench-heading h2{margin:8px 0;font:600 clamp(34px,4vw,54px)/.95 "Outfit",sans-serif;letter-spacing:-.04em}
+body.ep-redesign.narke-account-page .account-workbench-heading>span{color:var(--ep-muted);font-size:14px}
+body.ep-redesign.narke-account-page .account-control-deck{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:26px;margin:25px 0 40px}
+body.ep-redesign.narke-account-page .account-wallet-instrument{position:relative;min-height:138px;border-left:5px solid var(--ep-red);padding:18px 22px;background:#e4e8e5}
+body.ep-redesign.narke-account-page .account-wallet-instrument>div{display:flex;align-items:baseline;gap:12px}
+body.ep-redesign.narke-account-page .account-wallet-instrument p{margin:0;color:var(--ep-muted);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+body.ep-redesign.narke-account-page .account-wallet-currency{font-size:11px;font-weight:700;color:var(--ep-blue)}
+body.ep-redesign.narke-account-page .account-wallet-instrument>strong{display:block;margin-top:7px;font:700 clamp(30px,4vw,48px) "Outfit",sans-serif;color:var(--ep-ink)}
+body.ep-redesign.narke-account-page .account-wallet-instrument small{display:block;margin-top:4px;color:var(--ep-muted);font-size:11px}
+body.ep-redesign.narke-account-page .wallet-actions{display:flex;flex-direction:column;gap:8px;margin:0}
+body.ep-redesign.narke-account-page .wallet-button{width:150px;min-height:47px;justify-content:flex-start;border:0;border-radius:0;margin:0;padding:0 16px;background:var(--ep-red);color:white;box-shadow:none;font-weight:700}
+body.ep-redesign.narke-account-page .wallet-button+.wallet-button{background:var(--ep-blue)}
+body.ep-redesign.narke-account-page .narke-marine-divider{display:none}
+body.ep-redesign.narke-account-page .account-route-directory{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);gap:clamp(24px,4vw,55px)}
+body.ep-redesign.narke-account-page .account-finance-lane>header,body.ep-redesign.narke-account-page .account-support-lane>header{border-top:3px solid var(--ep-blue);padding:14px 0 4px}
+body.ep-redesign.narke-account-page .account-support-lane>header{border-color:var(--ep-red)}
+body.ep-redesign.narke-account-page .account-finance-lane>header span,body.ep-redesign.narke-account-page .account-support-lane>header span{font-size:10px;letter-spacing:.16em;color:var(--ep-muted);text-transform:uppercase}
+body.ep-redesign.narke-account-page .account-finance-lane h3,body.ep-redesign.narke-account-page .account-support-lane h3{margin:4px 0 12px;font:600 23px "Outfit",sans-serif}
+body.ep-redesign.narke-account-page .menu-group{border:0;border-radius:0;margin:0 0 25px;padding:0;background:transparent;box-shadow:none}
+body.ep-redesign.narke-account-page .menu-group ul{list-style:none;margin:0;padding:0}
+body.ep-redesign.narke-account-page .menu-group li{border-bottom:1px solid var(--ep-line)}
+body.ep-redesign.narke-account-page .menu-row{min-height:56px;padding:10px 3px;color:var(--ep-ink);font-size:14px}
+body.ep-redesign.narke-account-page .menu-row svg{color:var(--ep-blue)}
+body.ep-redesign.narke-account-page .gift-code-card{border-top:1px solid var(--ep-line);margin:0;padding:0;background:transparent}
+body.ep-redesign.narke-account-page .gift-code-toggle{min-height:56px;padding:8px 0;color:var(--ep-ink)}
+body.ep-redesign.narke-account-page .gift-code-form input{min-height:48px;font-size:16px}
+body.ep-redesign.narke-account-page .gift-code-form button{min-height:46px;border:0;border-radius:0;background:var(--ep-red);color:#fff}
+
+/* Team: real aggregate stats and three level panels lead; invitation tools are a paired tray. */
+body.ep-redesign.narke-team-page .team-portal{padding:0 0 108px}
+body.ep-redesign.narke-team-page .team-brandbar{padding-inline:clamp(20px,6vw,86px)}
+body.ep-redesign.narke-team-page .team-wordmark{visibility:visible;width:auto;height:auto}
+body.ep-redesign.narke-team-page .team-brandbar::before{display:none}
+body.ep-redesign.narke-team-page .team-page-heading{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:end;margin:0;padding:58px clamp(24px,8vw,120px) 30px;background:var(--ep-ink);color:white}
+body.ep-redesign.narke-team-page .team-page-heading h1{grid-column:1/-1;margin:0;font:600 clamp(42px,7vw,88px)/.95 "Outfit",sans-serif;letter-spacing:-.05em}
+body.ep-redesign.narke-team-page .team-page-heading h1 svg{display:none}
+body.ep-redesign.narke-team-page .team-view-link,body.ep-redesign.narke-team-page .team-missions-link{color:white;border-bottom:1px solid #ffffff80;padding:10px 0;text-decoration:none}
+body.ep-redesign.narke-team-page .team-metrics{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0;padding:20px clamp(24px,8vw,120px);background:#e6e9e6}
+body.ep-redesign.narke-team-page .team-metric{display:flex;gap:12px;align-items:baseline;border:0;border-right:1px solid var(--ep-line);border-radius:0;margin:0;padding:0 20px;background:transparent;box-shadow:none}
+body.ep-redesign.narke-team-page .team-metric:first-child{padding-left:0}
+body.ep-redesign.narke-team-page .team-metric span:first-child{color:var(--ep-blue);font:700 24px "Outfit",sans-serif}
+body.ep-redesign.narke-team-page .team-level-board{display:grid;grid-template-columns:.55fr 1.45fr;gap:35px;padding:38px clamp(24px,8vw,120px);background:var(--ep-paper)}
+body.ep-redesign.narke-team-page .team-level-board h2{margin:8px 0;font:600 clamp(24px,3vw,40px)/1 "Outfit",sans-serif}
+body.ep-redesign.narke-team-page .team-level-board-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ep-line)}
+body.ep-redesign.narke-team-page .team-level-panel{display:grid;align-content:start;gap:10px;min-height:150px;border-right:1px solid var(--ep-line);padding:17px}
+body.ep-redesign.narke-team-page .team-level-panel:last-child{border:0}
+body.ep-redesign.narke-team-page .team-level-panel>span:first-child{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ep-muted)}
+body.ep-redesign.narke-team-page .team-level-panel>strong{font:700 clamp(26px,4vw,44px) "Outfit",sans-serif;color:var(--ep-blue)}
+body.ep-redesign.narke-team-page .team-level-panel>b{border-top:1px solid var(--ep-line);padding-top:9px;font-size:14px}
+body.ep-redesign.narke-team-page .team-invitation-workspace{display:grid;grid-template-columns:1fr 1fr;margin:0 clamp(24px,8vw,120px);border-top:3px solid var(--ep-red);background:var(--ep-ink)}
+body.ep-redesign.narke-team-page .team-invite{display:flex;width:auto;min-height:130px;border:0;border-right:1px solid #ffffff35;border-radius:0;margin:0;padding:23px clamp(16px,3vw,36px);background:transparent;box-shadow:none;color:white}
+body.ep-redesign.narke-team-page .team-invite-link{background:#173963}
+body.ep-redesign.narke-team-page .team-invite-row{width:100%;grid-template-columns:minmax(0,1fr) auto;gap:14px}
+body.ep-redesign.narke-team-page .team-invite-value{color:white;font:600 clamp(15px,1.7vw,22px) "Outfit",sans-serif;overflow-wrap:anywhere}
+body.ep-redesign.narke-team-page .team-invite-label{color:#d9e3ef}
+body.ep-redesign.narke-team-page .team-copy{border:1px solid #ffffff80;border-radius:0;padding:9px 12px;background:transparent;color:white}
+body.ep-redesign.narke-team-page .team-table-wrap{display:none}
+body.ep-redesign.narke-team-page .team-members-inline{display:grid;grid-template-columns:minmax(190px,.6fr) 1.4fr;grid-template-areas:"heading heading" "tabs members";gap:18px 50px;padding:52px clamp(24px,8vw,120px)}
+body.ep-redesign.narke-team-page .team-members-heading{grid-area:heading}
+body.ep-redesign.narke-team-page .team-members-heading h2{font:600 42px "Outfit",sans-serif}
+body.ep-redesign.narke-team-page .team-level-tabs{grid-area:tabs;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--ep-line)}
+body.ep-redesign.narke-team-page .team-level-tab{display:flex;min-height:74px;flex-direction:column;align-items:flex-start;justify-content:center;border:0;border-bottom:1px solid var(--ep-line);border-radius:0;margin:0;padding:8px 14px;background:transparent;color:var(--ep-ink);text-align:left}
+body.ep-redesign.narke-team-page .team-level-tab[aria-selected=true]{border-left:4px solid var(--ep-red);background:#e7e9e5}
+body.ep-redesign.narke-team-page .team-level-revenue{color:var(--ep-blue)}
+body.ep-redesign.narke-team-page .team-member-list{grid-area:members;min-height:220px}
+body.ep-redesign.narke-team-page .team-member-row{border:0;border-bottom:1px solid var(--ep-line);border-radius:0;margin:0;padding:14px 0;background:transparent}
+body.ep-redesign.narke-team-page .team-member-avatar{display:grid;width:48px;height:48px;place-items:center;border:0;border-radius:50%;padding:0;background:var(--ep-blue);color:white;font:600 14px "Outfit",sans-serif}
+body.ep-redesign.narke-team-page .team-terms{margin:0 0 0 clamp(24px,8vw,120px);padding:26px clamp(22px,5vw,70px);border:0;border-left:4px solid var(--ep-red);border-radius:0;background:#e5e8e4;box-shadow:none}
+body.ep-redesign.narke-team-detail-page .team-level-board{display:none}
+
+/* Route-specific composition */
+body.ep-redesign.narke-missions-page .missions-app{padding:0 0 100px}
+body.ep-redesign.narke-missions-page .missions-intro{min-height:350px;padding:62px clamp(24px,8vw,110px);background:linear-gradient(90deg,#112840e8,#11284035),url("/pages/assets/sct-scooter-12.webp") center 48%/cover}
+body.ep-redesign.narke-missions-page .missions-intro::after{display:none}
+body.ep-redesign.narke-missions-page .missions-intro h1{font:600 clamp(50px,8vw,88px)/.92 "Outfit",sans-serif}
+body.ep-redesign.narke-missions-page .mission-tabs{border:0;border-bottom:1px solid var(--ep-line);border-radius:0;background:transparent}
+body.ep-redesign.narke-missions-page .mission-tab{border-radius:0}
+body.ep-redesign.narke-missions-page .mission-tab.is-active{border-radius:0;background:var(--ep-blue)}
+body.ep-redesign.narke-missions-page .reward-summary{border:0;border-left:4px solid var(--ep-red);border-radius:0;margin:24px 0;padding:18px 24px;background:#e6e9e6;box-shadow:none}
+body.ep-redesign.narke-missions-page .mission-card{border:0;border-top:2px solid var(--ep-blue);border-radius:0;background:var(--ep-white);box-shadow:none}
+body.ep-redesign.narke-missions-page .mission-section{padding-inline:clamp(18px,6vw,78px)}
+body.ep-redesign.narke-support-page .service-banner{height:min(52vw,500px);min-height:300px;border-radius:0;margin:0;background:var(--ep-ink)}
+body.ep-redesign.narke-support-page .service-banner img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.78)}
+body.ep-redesign.narke-support-page .service-banner::after{display:block;position:absolute;inset:0;background:linear-gradient(90deg,#112840da,transparent 75%);content:""}
+body.ep-redesign.narke-support-page .narke-service-copy{top:50%;left:clamp(24px,8vw,110px);width:min(420px,72%);transform:translateY(-50%);color:white}
+body.ep-redesign.narke-support-page .narke-service-copy h2{font:600 clamp(42px,7vw,76px)/.9 "Outfit",sans-serif}
+body.ep-redesign.narke-support-page :is(.reference-hours,.reference-contact){border:0;border-radius:0;background:transparent;box-shadow:none}
+body.ep-redesign.narke-support-page .reference-hours{margin:32px clamp(20px,8vw,110px);border-bottom:1px solid var(--ep-line)}
+body.ep-redesign.narke-support-page .reference-contact-list{grid-template-columns:repeat(3,1fr);gap:0;margin:0 clamp(20px,8vw,110px)}
+body.ep-redesign.narke-support-page .reference-contact{min-height:120px;border-top:2px solid var(--ep-blue);padding:20px}
+body.ep-redesign.narke-support-page .reference-telegram{background:var(--ep-blue)}
+body.ep-redesign.narke-support-page .reference-telegram svg{fill:white}
+body.ep-redesign .project-hero{position:relative;min-height:460px;margin:0;background:var(--ep-ink)}
+body.ep-redesign .project-hero-image{width:100%;height:460px;object-fit:cover}
+body.ep-redesign .project-hero-copy{top:50%;left:clamp(24px,8vw,120px);transform:translateY(-50%)}
+body.ep-redesign .project-hero-copy h1{font:600 clamp(50px,8vw,100px)/.9 "Outfit",sans-serif}
+body.ep-redesign .owned-stats{display:flex;justify-content:flex-start;gap:0;margin:0;padding:26px clamp(22px,8vw,115px);background:#e6e9e6}
+body.ep-redesign .owned-stat{width:50%;border:0;border-right:1px solid var(--ep-line);border-radius:0;padding:6px 24px;background:transparent;box-shadow:none}
+body.ep-redesign .owned-stat-value{font:700 26px "Outfit",sans-serif}
+body.ep-redesign .owned-product-list{padding:28px clamp(20px,8vw,115px)}
+body.ep-redesign.narke-info-body .page{max-width:none}
+body.ep-redesign.narke-info-body .info-content{max-width:1200px;margin:auto;padding:0 clamp(20px,6vw,80px)}
+body.ep-redesign.narke-info-body .info-hero{position:relative;min-height:430px;border-radius:0;margin:0 calc(clamp(20px,6vw,80px) * -1) 24px}
+body.ep-redesign.narke-info-body .info-hero>img{width:100%;height:430px;object-fit:cover}
+body.ep-redesign.narke-info-body .info-hero-copy{max-width:690px;left:clamp(26px,8vw,120px)}
+body.ep-redesign.narke-info-body .info-hero h1{font:600 clamp(44px,7vw,84px)/.94 "Outfit",sans-serif}
+body.ep-redesign.narke-info-body .info-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;border:0;border-top:1px solid var(--ep-line);border-radius:0;padding:48px 0;background:transparent}
+body.ep-redesign.narke-info-body .info-section-heading h2{font:600 clamp(28px,4vw,44px)/1.05 "Outfit",sans-serif}
+body.ep-redesign.narke-info-body .info-jumpbar{position:sticky;top:0;z-index:5;border-radius:0;background:var(--ep-ink);box-shadow:none}
+body.ep-redesign.narke-info-body .info-jumpbar a{color:white}
+body.ep-redesign.narke-info-body .info-cta{border-radius:0;background:var(--ep-red)}
+body.ep-redesign.notification-page .page{max-width:1000px;padding:0 28px 80px}
+body.ep-redesign.notification-page .notification-card{border:0;border-top:5px solid var(--ep-red);border-radius:0;padding:clamp(22px,6vw,70px);background:var(--ep-white);box-shadow:none}
+body.ep-redesign.notification-page .notification-card h2{font:600 clamp(32px,5vw,58px) "Outfit",sans-serif}
+body.ep-redesign.notification-page .notification-copy{max-width:760px;font-size:16px;line-height:1.75}
+body.ep-redesign.notification-page .notification-copy li{padding:12px 0;border-bottom:1px solid var(--ep-line)}
+body.ep-redesign.notification-page .notification-telegram{display:flex;flex-wrap:wrap;gap:10px}
+body.ep-redesign.notification-page .notification-telegram a{border-radius:0;background:var(--ep-blue)}
+body.ep-redesign.login-page{background:var(--ep-ink);color:white}
+body.ep-redesign.login-page .auth-page{display:grid;width:100%;max-width:none;min-height:100dvh;grid-template-columns:minmax(0,1.1fr) minmax(380px,.9fr);grid-template-rows:1fr auto;padding:0}
+body.ep-redesign.login-page .hero-art{grid-row:1/3;position:relative;min-height:100dvh;overflow:hidden}
+body.ep-redesign.login-page .hero-image{width:100%;height:100%;min-height:100dvh;object-fit:cover}
+body.ep-redesign.login-page .hero-art::after{position:absolute;inset:0;background:linear-gradient(0deg,#112840c9,transparent 70%);content:""}
+body.ep-redesign.login-page .auth-card{align-self:center;width:min(100%,600px);margin:auto;padding:clamp(28px,6vw,76px);border:0;border-radius:0;background:var(--ep-paper);color:var(--ep-ink);box-shadow:none}
+body.ep-redesign.login-page .auth-card h1{font:600 clamp(38px,5vw,64px) "Outfit",sans-serif}
+body.ep-redesign.login-page .profile-badge{display:none}
+body.ep-redesign.login-page :is(.field,.phone-field,.password-field){min-height:54px;border-radius:0;border:1px solid var(--ep-line);background:var(--ep-white)}
+body.ep-redesign.login-page input{font-size:16px}
+body.ep-redesign.login-page .primary-button{min-height:54px;border-radius:0;background:var(--ep-red)}
+body.ep-redesign.login-page .signup-footer{width:min(100%,600px);margin:0 auto;padding:10px 28px 28px;color:white}
+body.ep-redesign.login-page .signup-footer a{color:white}
+body.ep-redesign .country-overlay{z-index:100}
+
+/* Home — catalogue editorial, product grids remain intact for all hooked actions. */
+body.ep-redesign:has(.home-content) .home-header{position:relative;z-index:8;height:76px;border:0;border-bottom:1px solid var(--ep-line);border-radius:0;padding:0 clamp(18px,5vw,80px);background:var(--ep-paper);box-shadow:none}
+body.ep-redesign:has(.home-content) :is(.header-icon,.shineray-logo){color:var(--ep-ink)}
+body.ep-redesign:has(.home-content) .logo-wordmark{font-family:"Outfit",sans-serif}
+body.ep-redesign:has(.home-content) .home-content{width:100%;max-width:none;padding:0 0 95px}
+body.ep-redesign:has(.home-content) .home-hero{height:min(660px,72vw);min-height:440px;border-radius:0;background:var(--ep-ink)}
+body.ep-redesign:has(.home-content) .hero-scene{width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:saturate(.8)}
+body.ep-redesign:has(.home-content) .home-hero::after{position:absolute;inset:0;background:linear-gradient(90deg,#112840e8 0%,#11284070 48%,transparent 100%);content:""}
+body.ep-redesign:has(.home-content) .hero-copy{z-index:2;top:50%;left:clamp(26px,9vw,140px);width:min(560px,70%);transform:translateY(-50%)}
+body.ep-redesign:has(.home-content) .hero-copy h1{font:600 clamp(54px,8vw,104px)/.88 "Outfit",sans-serif;letter-spacing:-.055em}
+body.ep-redesign:has(.home-content) .hero-copy h1 span{color:#fa5260}
+body.ep-redesign:has(.home-content) .hero-wave{display:none}
+body.ep-redesign:has(.home-content) .quick-actions{position:relative;z-index:3;display:flex;width:min(1120px,calc(100% - 44px));margin:-1px auto 64px;transform:translateY(-1px);background:var(--ep-blue)}
+body.ep-redesign:has(.home-content) .quick-action{min-height:80px;border:0;border-right:1px solid #ffffff35;border-radius:0;background:transparent;color:white}
+body.ep-redesign:has(.home-content) .catalog{width:min(1240px,calc(100% - 44px));margin:0 auto}
+body.ep-redesign:has(.home-content) .catalog-heading{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--ep-line);margin-bottom:24px;padding-bottom:15px}
+body.ep-redesign:has(.home-content) .catalog-heading h2{font:600 clamp(34px,5vw,56px) "Outfit",sans-serif}
+body.ep-redesign:has(.home-content) .product-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+body.ep-redesign:has(.home-content) .product-card{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:auto auto 1fr;gap:0 18px;border:0;border-top:3px solid var(--ep-blue);border-radius:0;padding:18px;background:var(--ep-white);box-shadow:none}
+body.ep-redesign:has(.home-content) .product-card:nth-child(3n+1){grid-row:span 2}
+body.ep-redesign:has(.home-content) .vehicle-image{grid-row:1/4;min-height:280px;background:#e8e9e5}
+body.ep-redesign:has(.home-content) .vehicle-image img{width:100%;height:100%;object-fit:contain}
+body.ep-redesign:has(.home-content) .product-title-row h3{font:600 26px "Outfit",sans-serif}
+body.ep-redesign:has(.home-content) .metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:14px 0}
+body.ep-redesign:has(.home-content) .product-footer{align-self:end;border-top:1px solid var(--ep-line);padding-top:14px}
+body.ep-redesign:has(.home-content) :is(.product-footer button,.hero-cta){border:0;border-radius:0;background:var(--ep-red);color:white}
+body.ep-redesign:has(.home-content) .bottom-navigation{width:100%;right:0;left:0;border-radius:0}
+body.ep-redesign:has(.home-content) :is(.home-menu,.purchase-dialog){border:1px solid var(--ep-line);border-radius:0;background:var(--ep-paper);color:var(--ep-ink)}
+@media(max-width:760px){
+ body.ep-redesign.narke-account-page .account-shell{display:flex;flex-direction:column}
+ body.ep-redesign.narke-account-page .account-hero{position:relative;width:100%;height:235px;min-height:0}
+ body.ep-redesign.narke-account-page .hero-details{gap:12px;padding:20px 22px}
+ body.ep-redesign.narke-account-page .hero-phone{font-size:22px}
+ body.ep-redesign.narke-account-page .account-content{width:100%;padding:25px 18px 100px}
+ body.ep-redesign.narke-account-page .account-workbench-heading h2 br{display:none}
+ body.ep-redesign.narke-account-page .account-control-deck{grid-template-columns:1fr;gap:12px;margin:18px 0 30px}
+ body.ep-redesign.narke-account-page .account-wallet-instrument{min-height:118px}
+ body.ep-redesign.narke-account-page .wallet-actions{display:grid;grid-template-columns:1fr 1fr}
+ body.ep-redesign.narke-account-page .wallet-button{width:100%;min-height:52px;justify-content:center;padding:0 8px}
+ body.ep-redesign.narke-account-page .account-route-directory{grid-template-columns:1fr;gap:28px}
+ body.ep-redesign.narke-account-page .account-support-lane{display:grid;grid-template-columns:1fr;gap:0}
+ body.ep-redesign.narke-team-page .team-page-heading{grid-template-columns:1fr 1fr;padding:34px 20px 23px}
+ body.ep-redesign.narke-team-page .team-page-heading h1{font-size:48px}
+ body.ep-redesign.narke-team-page .team-metrics{padding:17px 20px}
+ body.ep-redesign.narke-team-page .team-metric{display:grid;gap:3px;padding:0 10px}
+ body.ep-redesign.narke-team-page .team-level-board{grid-template-columns:1fr;gap:14px;padding:28px 20px}
+ body.ep-redesign.narke-team-page .team-level-board-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.ep-redesign.narke-team-page .team-level-panel{min-height:122px;border-right:1px solid var(--ep-line);padding:10px 7px}
+ body.ep-redesign.narke-team-page .team-level-panel>strong{font-size:25px}
+ body.ep-redesign.narke-team-page .team-invitation-workspace{grid-template-columns:1fr 1fr;margin:0 14px}
+ body.ep-redesign.narke-team-page .team-invite{min-height:150px;padding:14px 9px}
+ body.ep-redesign.narke-team-page .team-invite-row{grid-template-columns:1fr;gap:10px}
+ body.ep-redesign.narke-team-page .team-copy{width:100%;padding:9px 4px;font-size:11px}
+ body.ep-redesign.narke-team-page .team-invite-value{font-size:14px}
+ body.ep-redesign.narke-team-page .team-members-inline{grid-template-columns:1fr;grid-template-areas:"heading" "tabs" "members";padding:34px 20px}
+ body.ep-redesign.narke-team-page .team-level-tabs{flex-direction:row;overflow:auto}
+ body.ep-redesign.narke-team-page .team-level-tab{min-width:118px;min-height:68px}
+ body.ep-redesign.narke-team-page .team-terms{margin:0 20px;padding:20px}
+ body.ep-redesign.narke-missions-page .missions-intro{min-height:300px;padding:42px 22px}
+ body.ep-redesign.narke-support-page .reference-contact-list{grid-template-columns:1fr;margin:0 22px}
+ body.ep-redesign .project-hero,body.ep-redesign .project-hero-image{min-height:340px;height:340px}
+ body.ep-redesign .owned-stats{padding:18px 12px}
+ body.ep-redesign .owned-stat{padding:6px 12px}
+ body.ep-redesign.narke-info-body .info-section{grid-template-columns:1fr;gap:10px;padding:30px 0}
+ body.ep-redesign.notification-page .page{padding:0 16px 75px}
+ body.ep-redesign.notification-page .notification-card{padding:24px 18px}
+ body.ep-redesign.login-page .auth-page{display:flex;min-height:100dvh;flex-direction:column;padding-bottom:20px}
+ body.ep-redesign.login-page .hero-art{position:absolute;inset:0 0 auto;height:34vh;min-height:220px}
+ body.ep-redesign.login-page .hero-image{min-height:0;height:100%}
+ body.ep-redesign.login-page .auth-card{position:relative;z-index:1;margin:20vh 16px 0;padding:28px 22px}
+ body.ep-redesign.login-page .signup-footer{position:relative;z-index:1;padding:18px 26px}
+ body.ep-redesign:has(.home-content) .home-header{padding:0 16px}
+ body.ep-redesign:has(.home-content) .home-hero{min-height:490px;height:70vh}
+ body.ep-redesign:has(.home-content) .hero-copy{left:24px;width:85%}
+ body.ep-redesign:has(.home-content) .hero-copy h1{font-size:58px}
+ body.ep-redesign:has(.home-content) .quick-actions{width:100%;margin:0;transform:none}
+ body.ep-redesign:has(.home-content) .quick-action{min-height:72px}
+ body.ep-redesign:has(.home-content) .catalog{width:calc(100% - 32px);margin:38px auto}
+ body.ep-redesign:has(.home-content) .product-grid{grid-template-columns:1fr}
+ body.ep-redesign:has(.home-content) .product-card{grid-template-columns:1fr;grid-template-rows:auto}
+ body.ep-redesign:has(.home-content) .product-card:nth-child(3n+1){grid-row:auto}
+ body.ep-redesign:has(.home-content) .vehicle-image{grid-row:auto;height:240px}
+}
+@media(prefers-reduced-motion:reduce){body.ep-redesign *,body.ep-redesign *::before,body.ep-redesign *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Keep the reconstructed controls independent of their former wrappers. */
+body.ep-redesign .account-control-deck .wallet-button {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 64px; margin: 0; border: 0; color: #fff;
+}
+body.ep-redesign .account-control-deck .wallet-button svg {
+  display: block; width: 23px; height: 23px; flex: 0 0 23px;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+}
+body.ep-redesign .bottom-navigation :is(.active,[aria-current="page"]) span { color: #b91c2d !important; }
+body.ep-redesign.narke-team-page .team-page-heading {
+  background: linear-gradient(90deg,#112840 0%,#112840bd 65%,#11284066),
+    url("/pages/assets/sct-scooter-12.webp") center 55% / cover;
+}
+body.ep-redesign.narke-team-page .team-missions-link { background: #fff; color: #112840; }
+body.ep-redesign.narke-team-page .team-invite,
+body.ep-redesign.narke-team-page .team-invite-row,
+body.ep-redesign.narke-team-page .team-invite-row > div { min-width: 0; max-width: 100%; }
+body.ep-redesign.narke-team-page .team-invite-value {
+  display: block; max-width: 100%; white-space: normal;
+  word-break: break-word; overflow-wrap: anywhere; text-overflow: clip;
+}
+body.ep-redesign.login-page { color: #112840; background: #f4f2ec; }
+body.ep-redesign.login-page .auth-page { color: #112840; background: #f4f2ec; }
+body.ep-redesign.login-page::before, body.ep-redesign.login-page::after,
+body.ep-redesign.login-page .auth-page::before,
+body.ep-redesign.login-page .auth-page::after { display: none; content: none; }
+body.ep-redesign.login-page .ep-auth-brand { position: absolute; z-index: 2; top: 36px; left: 32px; color: #fff; }
+body.ep-redesign.login-page .ep-auth-brand > span { font: italic 800 25px "Outfit",sans-serif; }
+body.ep-redesign.login-page .ep-auth-brand b { padding: 0 5px; background: #1346a6; }
+body.ep-redesign.login-page .ep-auth-brand p { margin: 28px 0 0; font: 600 clamp(30px,4vw,64px)/1.05 "Outfit",sans-serif; letter-spacing: -.03em; }
+body.ep-redesign.login-page .hero-art::after { background: linear-gradient(120deg,#112840ca,#11284020); }
+body.ep-redesign.login-page .signup-footer { color: #112840; background: #f4f2ec; }
+body.ep-redesign.login-page .signup-footer a { border-radius: 0; background: #1346a6; color: #fff; padding: 12px 18px; }
+body.ep-redesign.login-page .phone-field { border: 1px solid #c8d1d7; }
+@media(max-width:760px) {
+  body.ep-redesign.login-page .hero-art { position: relative; inset: auto; width: 100%; height: 230px; min-height: 230px; }
+  body.ep-redesign.login-page .hero-image { min-height: 0; height: 230px; object-position: center 45%; }
+  body.ep-redesign.login-page .auth-card { width: 100%; margin: 0; padding: 24px 22px; }
+  body.ep-redesign.login-page .ep-auth-brand { top: 22px; left: 24px; }
+  body.ep-redesign.login-page .ep-auth-brand p { margin-top: 32px; font-size: 34px; }
+}
+
+/* Customer portal polish: compact mobile-first hierarchy, shared controls and content-first pacing.
+   All selectors are customer body classes; finance states and administration are deliberately isolated. */
+body.ep-redesign:not(.ep-finance) {
+  --ep-ink:#112840;
+  --ep-blue:#1346a6;
+  --ep-red:#ed1c2b;
+  --ep-paper:#f4f2ec;
+  --ep-line:#d2d9d9;
+  --ep-muted:#607184;
+  --ep-white:#fffdfa;
+}
+body.ep-redesign:not(.ep-finance) :is(.page,.reference-page,.missions-app,.team-portal,.team-detail-page,.account-shell) {
+  min-width:0;
+}
+body.ep-redesign:not(.ep-finance) :is(button,a,input,select,textarea) { font-family:"DM Sans",sans-serif; }
+body.ep-redesign:not(.ep-finance) :is(button,a) { transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease; }
+body.ep-redesign:not(.ep-finance) :is(.narke-suite-bottom,.bottom-navigation,.team-bottom-nav,.owned-bottom-nav) {
+  height:calc(66px + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  background:rgba(244,242,236,.97);
+  backdrop-filter:blur(14px);
+  box-shadow:0 -5px 18px #1128400a;
+}
+body.ep-redesign:not(.ep-finance) :is(.narke-suite-bottom,.bottom-navigation,.team-bottom-nav,.owned-bottom-nav) svg {
+  width:21px;height:21px;
+}
+body.ep-redesign:not(.ep-finance) .narke-suite-menu {
+  width:min(310px,calc(100vw - 28px));
+  border:1px solid var(--ep-line);
+  border-radius:14px;
+  padding:7px;
+  box-shadow:0 18px 42px #11284022;
+}
+body.ep-redesign:not(.ep-finance) .narke-suite-menu a { border-radius:9px; }
+
+/* Home: keep the actual bicycle image, but let the catalogue and member actions arrive sooner. */
+body.ep-redesign:has(.home-content) { padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
+body.ep-redesign:has(.home-content) .home-header {
+  height:66px;padding:8px 16px;align-items:center;
+  background:var(--ep-ink);color:#fff;
+}
+body.ep-redesign:has(.home-content) :is(.header-icon,.shineray-logo) { color:#fff; }
+body.ep-redesign:has(.home-content) .header-icon svg { stroke:#fff; }
+body.ep-redesign:has(.home-content) .shineray-logo { width:156px; }
+body.ep-redesign:has(.home-content) .logo-cyclist { width:82px;height:42px;margin:-2px 0 -3px 31px; }
+body.ep-redesign:has(.home-content) .logo-wordmark { font-size:25px; }
+body.ep-redesign:has(.home-content) .logo-wordmark strong { font-size:19px; }
+body.ep-redesign:has(.home-content) .logo-tagline { margin-left:24px;font-size:10px; }
+body.ep-redesign:has(.home-content) .home-hero { height:clamp(350px,112vw,470px);min-height:350px; }
+body.ep-redesign:has(.home-content) .hero-scene { object-position:center 40%; }
+body.ep-redesign:has(.home-content) .home-hero::after {
+  background:linear-gradient(90deg,#112840d9 0%,#11284082 46%,#11284010 100%);
+}
+body.ep-redesign:has(.home-content) .hero-copy {
+  top:52%;left:20px;width:min(76%,370px);
+}
+body.ep-redesign:has(.home-content) .hero-copy h1 {
+  font-size:clamp(32px,9.1vw,44px);line-height:.98;letter-spacing:-.045em;
+}
+body.ep-redesign:has(.home-content) .hero-features { gap:5px;margin:13px 0;font-size:12px; }
+body.ep-redesign:has(.home-content) .hero-cta {
+  min-height:43px;height:auto;border-radius:7px;padding:9px 14px;font-size:13px;
+}
+body.ep-redesign:has(.home-content) .quick-actions {
+  display:grid;width:calc(100% - 28px);grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0;margin:-16px auto 25px;overflow:hidden;border:1px solid #d6dde5;border-radius:14px;
+  padding:5px 0;background:#fffdfa;box-shadow:0 8px 23px #11284018;transform:none;
+}
+body.ep-redesign:has(.home-content) .quick-action {
+  min-width:0;min-height:68px;gap:4px;border-right:1px solid #dce1e2;
+  color:var(--ep-ink);font-size:11px;line-height:1.2;
+}
+body.ep-redesign:has(.home-content) .quick-action:last-child { border-right:0; }
+body.ep-redesign:has(.home-content) .quick-action svg { width:25px;height:25px;fill:var(--ep-blue); }
+body.ep-redesign:has(.home-content) .catalog { width:calc(100% - 28px);margin:0 auto;padding:0 0 24px; }
+body.ep-redesign:has(.home-content) .catalog-heading { margin:0 0 13px;padding-bottom:10px; }
+body.ep-redesign:has(.home-content) .catalog-heading h2 { font-size:23px; }
+body.ep-redesign:has(.home-content) .product-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+body.ep-redesign:has(.home-content) .product-card {
+  display:flex;min-height:0;grid-template-columns:none;grid-template-rows:none;gap:0;
+  border:1px solid #d7dfe5;border-top:2px solid var(--ep-blue);border-radius:12px;padding:7px;
+  background:var(--ep-white);box-shadow:0 4px 14px #1128400d;
+}
+body.ep-redesign:has(.home-content) .product-card:nth-child(3n+1) { grid-row:auto; }
+body.ep-redesign:has(.home-content) .vehicle-image {
+  width:calc(100% + 14px);height:112px;min-height:0;flex:0 0 112px;margin:-7px -7px 7px;
+  border-radius:11px 11px 0 0;background:#e7ebeb;
+}
+body.ep-redesign:has(.home-content) .vehicle-image img { object-fit:cover; }
+body.ep-redesign:has(.home-content) .product-title-row h3 { font-size:14px; }
+body.ep-redesign:has(.home-content) .metrics { gap:3px 8px;padding:7px 0; }
+body.ep-redesign:has(.home-content) .product-footer { padding-top:8px; }
+body.ep-redesign:has(.home-content) .product-footer button {
+  width:40px;min-height:38px;height:38px;flex:0 0 40px;border-radius:8px;
+}
+body.ep-redesign:has(.home-content) .bottom-navigation {
+  right:10px;bottom:max(7px,env(safe-area-inset-bottom));left:10px;width:auto;height:63px;
+  border:1px solid #d6dfe6;border-radius:15px;padding:4px 0;
+  background:rgba(255,253,250,.97);box-shadow:0 5px 20px #11284020;transform:none;
+}
+body.ep-redesign:has(.home-content) .bottom-navigation a { color:var(--ep-muted);font-size:10px; }
+body.ep-redesign:has(.home-content) .bottom-navigation a[aria-current=page] { color:var(--ep-red); }
+body.ep-redesign:has(.home-content) .bottom-navigation a:not(:last-child)::after { background:#dce1e2; }
+body.ep-redesign:has(.home-content) :is(.home-menu,.purchase-dialog) { border-radius:16px; }
+
+/* Owned-product page: image is the lead; eliminate the empty decorative panel and oversized title slab. */
+body.ep-redesign.narke-project-body .narke-project-page { width:min(100%,720px);max-width:720px; }
+body.ep-redesign.narke-project-body .project-brandbar {
+  display:grid;height:58px;grid-template-columns:42px minmax(0,1fr) 62px;gap:0;
+  padding:0 13px;background:var(--ep-paper);box-shadow:none;
+}
+body.ep-redesign.narke-project-body .project-wordmark {
+  position:static;justify-self:center;width:116px;max-width:100%;height:auto;max-height:38px;transform:none;
+}
+body.ep-redesign.narke-project-body .project-header-craft {
+  position:static;justify-self:end;width:62px;height:40px;max-width:100%;
+}
+body.ep-redesign.narke-project-body .project-hero,
+body.ep-redesign.narke-project-body .project-hero-image { height:clamp(195px,58vw,265px);min-height:0; }
+body.ep-redesign.narke-project-body .project-hero::before { display:none; }
+body.ep-redesign.narke-project-body .project-hero::after {
+  display:block;background:linear-gradient(90deg,#112840b0,transparent 83%);
+}
+body.ep-redesign.narke-project-body .project-hero-image {
+  width:100%;object-fit:cover;object-position:center 52%;
+}
+body.ep-redesign.narke-project-body .project-hero-copy {
+  top:auto;right:auto;bottom:18px;left:18px;width:auto;max-width:72%;align-content:start;
+  justify-items:start;gap:4px;padding:0;background:transparent;text-align:left;transform:none;
+}
+body.ep-redesign.narke-project-body .project-hero-copy img { display:none; }
+body.ep-redesign.narke-project-body .project-hero-copy p { font-size:9px; }
+body.ep-redesign.narke-project-body .project-hero-copy h1 {
+  font:700 clamp(25px,7vw,38px)/.98 "Outfit",sans-serif;letter-spacing:-.045em;
+}
+body.ep-redesign.narke-project-body .project-hero-fleet { display:none; }
+body.ep-redesign.narke-project-body .owned-stats {
+  gap:0;padding:10px 15px;background:#e5e9e6;
+}
+body.ep-redesign.narke-project-body .owned-stat {
+  min-height:63px;border:0;border-right:1px solid var(--ep-line);border-radius:0;
+  padding:5px 10px;background:transparent;box-shadow:none;animation:none;
+}
+body.ep-redesign.narke-project-body .owned-stat:last-child { border-right:0; }
+body.ep-redesign.narke-project-body .owned-stat svg { width:25px;height:25px; }
+body.ep-redesign.narke-project-body .owned-stat-value { font-size:18px; }
+body.ep-redesign.narke-project-body .owned-product-list { gap:10px;padding:12px 14px; }
+body.ep-redesign.narke-project-body .owned-empty {
+  min-height:126px;margin:10px 14px 12px;border:1px solid #d9e0e5;border-radius:13px;
+  padding:18px;background:#fffdfa;color:var(--ep-ink);
+}
+body.ep-redesign.narke-project-body .owned-empty .empty-state-mark {
+  display:grid;width:32px;height:32px;place-items:center;border:1px solid var(--ep-red);
+  border-radius:50%;color:var(--ep-red);
+}
+body.ep-redesign.narke-project-body .project-fleet { display:none; }
+
+/* Account: a compact identity strip keeps balance and working controls above the fold. */
+body.ep-redesign.narke-account-page .account-hero { height:clamp(160px,44vw,220px);min-height:0; }
+body.ep-redesign.narke-account-page .hero-details { gap:8px;padding:18px 20px; }
+body.ep-redesign.narke-account-page .hero-phone { font-size:21px; }
+body.ep-redesign.narke-account-page .account-content { padding:22px clamp(16px,4vw,38px) 96px; }
+body.ep-redesign.narke-account-page .account-workbench-heading { padding-bottom:13px; }
+body.ep-redesign.narke-account-page .account-workbench-heading h2 {
+  margin:6px 0;font-size:clamp(27px,7vw,36px);line-height:1;
+  letter-spacing:-.015em;word-spacing:.025em;
+}
+body.ep-redesign.narke-account-page .account-workbench-heading>span { font-size:13px; }
+body.ep-redesign.narke-account-page .account-control-deck { gap:10px;margin:15px 0 24px; }
+body.ep-redesign.narke-account-page .account-wallet-instrument {
+  min-height:104px;border-radius:10px;padding:14px 16px;background:#e4e9e6;
+}
+body.ep-redesign.narke-account-page .account-wallet-instrument>strong { font-size:34px; }
+body.ep-redesign.narke-account-page .wallet-button { min-height:48px;border-radius:8px; }
+body.ep-redesign.narke-account-page .account-route-directory { gap:28px; }
+body.ep-redesign.narke-account-page .menu-row { min-height:51px; }
+
+/* Team dashboards: modest heading, styled routes, invitation fields remain fully readable. */
+body.ep-redesign.narke-team-page .team-brandbar { height:62px;padding-inline:18px; }
+body.ep-redesign.narke-team-page .team-wordmark img { width:118px;max-height:38px; }
+body.ep-redesign.narke-team-page .team-page-heading {
+  min-height:174px;grid-template-columns:1fr auto auto;gap:10px 14px;
+  padding:24px clamp(18px,5vw,46px) 18px;
+  background-image:linear-gradient(90deg,#112840ed 0%,#112840b6 70%,#11284070),url("/pages/assets/sct-scooter-12.webp");
+  background-position:center 53%;background-size:cover;
+}
+body.ep-redesign.narke-team-page .team-page-heading h1 {
+  grid-column:1/-1;font-size:clamp(34px,9vw,46px);line-height:1;
+}
+body.ep-redesign.narke-team-page .team-view-link,
+body.ep-redesign.narke-team-page .team-missions-link {
+  display:inline-flex;min-height:40px;align-items:center;justify-content:center;gap:7px;
+  border:1px solid #ffffff7a;border-radius:8px;padding:8px 11px;font-size:12px;font-weight:700;
+}
+body.ep-redesign.narke-team-page .team-view-link { background:var(--ep-red);border-color:var(--ep-red); }
+body.ep-redesign.narke-team-page .team-missions-link { background:#fff;color:var(--ep-ink); }
+body.ep-redesign.narke-team-page .team-metrics { padding:13px 18px;background:#e5e9e6; }
+body.ep-redesign.narke-team-page .team-metric { gap:6px; }
+body.ep-redesign.narke-team-page .team-metric span:first-child { font-size:21px; }
+body.ep-redesign.narke-team-page .team-level-board { gap:20px;padding:24px clamp(18px,5vw,46px); }
+body.ep-redesign.narke-team-page .team-level-board h2 { font-size:26px; }
+body.ep-redesign.narke-team-page .team-level-panel { min-height:118px;padding:12px; }
+body.ep-redesign.narke-team-page .team-level-panel>strong { font-size:27px; }
+body.ep-redesign.narke-team-page .team-invitation-workspace {
+  overflow:hidden;border-radius:12px;margin:0 clamp(14px,4vw,38px);
+}
+body.ep-redesign.narke-team-page .team-invite { min-height:116px;padding:16px; }
+body.ep-redesign.narke-team-page .team-invite-value {
+  font-size:14px;line-height:1.35;overflow-wrap:anywhere;word-break:break-word;
+}
+body.ep-redesign.narke-team-page .team-copy {
+  min-height:38px;border-radius:7px;padding:8px 10px;font-size:12px;font-weight:700;
+}
+body.ep-redesign.narke-team-page .team-members-inline { gap:15px 28px;padding:30px clamp(18px,5vw,46px); }
+body.ep-redesign.narke-team-page .team-members-heading h2 { margin:4px 0;font-size:31px; }
+body.ep-redesign.narke-team-page .team-inline-detail-link {
+  display:inline-flex;min-height:38px;align-items:center;gap:6px;border:1px solid var(--ep-blue);
+  border-radius:7px;padding:8px 11px;color:var(--ep-blue);font-size:12px;font-weight:700;text-decoration:none;
+}
+body.ep-redesign.narke-team-page .team-detail-empty {
+  grid-area:members;min-height:210px;padding:20px 0;gap:6px;color:var(--ep-muted);font-size:13px;
+}
+body.ep-redesign.narke-team-page .team-member-list:empty { display:none;min-height:0;padding:0; }
+body.ep-redesign.narke-team-page .team-detail-empty img { width:min(150px,42vw);height:112px; }
+body.ep-redesign.narke-team-page .team-terms {
+  margin:0 clamp(18px,5vw,46px);border-radius:12px;padding:20px;background:#e6eae7;
+}
+body.ep-redesign.narke-team-page .team-terms h2 { font-size:18px; }
+
+/* Secondary customer information and mission pages retain real imagery with restrained hero height. */
+body.ep-redesign.narke-missions-page .missions-app { width:min(100%,860px);padding-bottom:92px; }
+body.ep-redesign.narke-missions-page .missions-intro {
+  min-height:235px;padding:34px clamp(20px,6vw,54px);
+  background-position:center 52%;background-size:cover;
+}
+body.ep-redesign.narke-missions-page .missions-intro h1 { font-size:clamp(36px,8vw,52px); }
+body.ep-redesign.narke-missions-page .mission-section { padding-inline:clamp(16px,4vw,36px); }
+body.ep-redesign.narke-missions-page .mission-card { border-radius:12px;padding:15px; }
+body.ep-redesign.narke-missions-page .mission-action { min-height:43px;border-radius:7px; }
+body.ep-redesign.narke-support-page .service-banner { height:clamp(205px,58vw,340px);min-height:0; }
+body.ep-redesign.narke-support-page .narke-service-copy h2 { font-size:clamp(34px,8vw,52px); }
+body.ep-redesign.narke-support-page .reference-contact { min-height:105px;border-radius:0 0 10px 10px; }
+body.ep-redesign.narke-info-body .info-content { max-width:1000px;padding-inline:clamp(16px,5vw,48px); }
+body.ep-redesign.narke-info-body .info-hero { min-height:0;margin-bottom:15px; }
+body.ep-redesign.narke-info-body .info-hero>img { height:clamp(190px,55vw,320px); }
+body.ep-redesign.narke-info-body .info-hero h1 {
+  font-size:clamp(26px,7.1vw,40px);letter-spacing:-.04em;overflow-wrap:anywhere;
+}
+body.ep-redesign.narke-info-body .info-section { gap:24px;padding:27px 0; }
+body.ep-redesign.narke-info-body .info-jumpbar { overflow-x:auto;flex-wrap:nowrap;padding:8px; }
+body.ep-redesign.narke-info-body .info-jumpbar a { flex:none;border-radius:8px; }
+body.ep-redesign.notification-page .page { width:min(100%,760px); }
+body.ep-redesign.notification-page .notification-card { border-radius:13px;padding:clamp(20px,5vw,38px); }
+body.ep-redesign.notification-page .notification-card h2 { font-size:clamp(27px,7vw,40px); }
+
+/* E-BIKE Pro welcome notice — reference-matched illustrated terms panel. */
+body.ep-redesign.notification-page main.page {
+  width:100%;min-height:100dvh;max-width:none;margin:0;padding:18px;display:grid;place-items:center;
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-card,
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) dialog.platform-notification-dialog [data-notification-card] {
+  position:relative;display:flex;width:min(100%,760px);max-width:none;height:min(94dvh,980px);max-height:calc(100dvh - 24px);
+  flex-direction:column;overflow:hidden;margin:0;border:4px solid #eaf0ff;border-radius:25px;
+  padding:0;background:#fff;color:#14284b;box-shadow:0 24px 76px #071a3d65;
+  font:500 14px/1.34 "DM Sans",sans-serif;
+}
+body.ep-redesign:has(dialog.platform-notification-dialog) dialog.platform-notification-dialog {
+  width:min(calc(100% - 24px),768px)!important;max-width:768px!important;max-height:calc(100dvh - 24px)!important;
+  overflow:hidden;border:0!important;border-radius:26px!important;background:transparent!important;
+  box-shadow:0 24px 76px #071a3d65!important;
+}
+body.ep-redesign:has(dialog.platform-notification-dialog) dialog.platform-notification-dialog [data-notification-card] { width:100%;height:min(94dvh,980px); }
+body.ep-redesign:has(dialog.platform-notification-dialog) dialog.platform-notification-dialog::backdrop { background:#10244c9c;backdrop-filter:blur(3px); }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-banner {
+  position:relative;isolation:isolate;display:flex;min-height:158px;flex:0 0 158px;align-items:flex-start;overflow:visible;
+  border-radius:18px 18px 0 0;padding:18px 22px;background:#123c91;
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-banner::before {
+  position:absolute;z-index:-1;inset:0;border-radius:inherit;background:linear-gradient(90deg,#102f78 0%,#1455b4a8 55%,#12b5ef55 100%);content:"";
+}
+
+/* Missions/rewards contrast correction only. Keep the existing photography, geometry,
+   wording, and controls; strengthen text/background contrast on both member routes. */
+body.ep-redesign.narke-missions-page .missions-intro {
+  background-image:linear-gradient(90deg,#112840eb 0%,#112840c2 100%),url("/pages/assets/sct-scooter-12.webp");
+}
+body.ep-redesign.narke-missions-page .missions-intro .eyebrow,
+body.ep-redesign.narke-missions-page .missions-intro h1,
+body.ep-redesign.narke-missions-page .missions-intro h1 span,
+body.ep-redesign.narke-missions-page .missions-intro .intro-copy {
+  color:#fffdfa;
+}
+body.ep-redesign.narke-missions-page .mission-section .eyebrow {
+  color:#a90e20;
+}
+body.ep-redesign.narke-missions-page .mission-tab {
+  color:#435466;
+}
+body.ep-redesign.narke-missions-page .mission-tab.is-active {
+  color:#fffdfa;
+}
+body.ep-redesign.narke-missions-page .reward-summary .summary-label {
+  color:#435466;
+}
+body.ep-redesign.narke-missions-page .reward-summary strong {
+  color:#112840;
+}
+body.ep-redesign.narke-missions-page .reward-summary .summary-unit {
+  color:#8e1c2c;
+}
+body.ep-redesign.narke-missions-page .mission-card .mission-title,
+body.ep-redesign.narke-missions-page .mission-card .mission-reward,
+body.ep-redesign.narke-missions-page .mission-card .progress-copy strong {
+  color:#112840;
+}
+body.ep-redesign.narke-missions-page .mission-card .mission-detail,
+body.ep-redesign.narke-missions-page .mission-card .mission-reward small,
+body.ep-redesign.narke-missions-page .mission-card .progress-copy {
+  color:#536474;
+}
+body.ep-redesign.narke-missions-page .mission-section .section-mark {
+  color:#687784;
+}
+body.ep-redesign.narke-missions-page .mission-card.is-claimed .mission-detail,
+body.ep-redesign.narke-missions-page .mission-card.is-claimed .mission-reward small,
+body.ep-redesign.narke-missions-page .mission-card.is-claimed .progress-copy {
+  color:#536474;
+}
+body.ep-redesign.narke-missions-page .mission-action:disabled {
+  border-color:#747c82;
+  background:#f1efed;
+  color:#5f6264;
+}
+body.ep-redesign.narke-missions-page .missions-footer {
+  color:#536474;
+}
+body.ep-redesign.narke-missions-page .missions-footer span:first-child {
+  color:#a90e20;
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-bike-art {
+  position:absolute;z-index:-1;top:0;right:5%;width:35%;height:100%;max-width:none!important;object-fit:contain;object-position:center;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 95%,transparent);
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-wordmark {
+  color:#6ce10c;font:900 italic clamp(28px,5vw,47px)/1.1 Arial,sans-serif;letter-spacing:-2px;
+  text-shadow:0 2px 2px #00184f;
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-wordmark b { color:white; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-wordmark em { color:#38da05; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-brand { display:flex;flex-direction:column;align-items:flex-start;gap:3px; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-brand img { width:min(235px,44vw);height:54px;object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 2px #071a3d55); }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-brand span { margin-left:40px;color:white;font-size:15px;font-style:italic;font-weight:700;text-shadow:0 2px 4px #071a3d88; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-top-close {
+  position:absolute;z-index:3;top:12px;right:13px;display:grid;width:43px;height:43px;place-items:center;border:2px solid #fff;
+  border-radius:50%;padding:0;background:#fff;color:#14284b;font:700 31px/1 "DM Sans",sans-serif;cursor:pointer;
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-gift {
+  position:absolute;z-index:2;bottom:-13px;left:22px;width:61px;height:50px;transform:rotate(-7deg);filter:drop-shadow(0 3px 2px #172b4c52);
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-gift::before {
+  position:absolute;right:3px;bottom:0;left:3px;height:35px;border:3px solid #e8a619;border-radius:5px;
+  background:linear-gradient(90deg,#f9f6ef 0 38%,#f8bd24 39% 56%,#fff 57%);content:"";
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-gift::after {
+  position:absolute;top:12px;right:0;left:0;height:8px;border:2px solid #d7950d;border-radius:4px;
+  background:linear-gradient(90deg,#ffc52c 0 38%,#fff1bc 39% 57%,#f5b91d 58%);content:"";
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-gift i::before,
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-gift i::after {
+  position:absolute;z-index:1;top:0;width:21px;height:15px;border:4px solid #e7a40a;border-radius:85% 85% 25% 85%;content:"";
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-gift i::before { left:12px;transform:rotate(20deg); }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-gift i::after { left:29px;transform:scaleX(-1) rotate(20deg); }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-ribbon {
+  position:absolute;right:0;bottom:-3px;left:0;height:27px;border-radius:50% 50% 0 0/100% 100% 0 0;
+  background:#fff;transform:translateY(11px);
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-card #notification-title,
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) dialog [data-notification-card] #notification-title {
+  position:absolute;z-index:2;right:15%;bottom:-12px;left:15%;margin:0;border:2px solid #f2d776;border-radius:999px;
+  padding:10px 12px;background:linear-gradient(100deg,#ffd95b,#fff0b2 52%,#ffe079);color:#173c7b;
+  font:800 clamp(18px,3vw,29px)/1.1 "Outfit",sans-serif;text-align:center;box-shadow:0 3px 8px #15274327;
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-content { display:flex;min-height:0;flex:1;flex-direction:column;overflow:hidden;padding:30px 20px 14px; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-bonus-strip {
+  display:flex;min-height:46px;flex:none;align-items:center;justify-content:center;gap:18px;border:1px solid #f0d98c;border-radius:15px;
+  padding:7px 12px;background:linear-gradient(100deg,#fff4ce,#ffefc2);color:#263454;font-size:clamp(11px,1.7vw,15px);font-weight:700;
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-bonus-strip>span { display:flex;align-items:center;gap:6px; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-bonus-strip>span+span { border-left:2px solid #d9c36f;padding-left:16px; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-bonus-strip strong,
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list strong { color:#164dad;font-weight:800; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-symbol { position:relative;display:inline-block;width:28px;height:25px;flex:none; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-coin::before,
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-coin::after { position:absolute;bottom:2px;width:13px;height:13px;border:2px solid #d49a08;border-radius:50%;background:linear-gradient(135deg,#ffe979,#e9a900);content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-coin::before { left:2px;box-shadow:0 -6px 0 -2px #f0bd22,0 -11px 0 -4px #d59805; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-coin::after { left:13px; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-wallet::before { position:absolute;inset:3px 1px 2px;border:2px solid #245cc0;border-radius:5px;background:linear-gradient(135deg,#148bea,#1749a9);content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-wallet::after { position:absolute;right:0;bottom:6px;width:12px;height:8px;border:2px solid #2352a7;border-radius:3px;background:#fff;content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-welcome { display:flex;flex:none;align-items:center;justify-content:center;gap:10px;margin:9px 0 11px;color:#152b50;font:800 clamp(16px,2.5vw,22px)/1.2 "Outfit",sans-serif;text-align:center; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-welcome::before,
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-welcome::after { width:48px;height:4px;border-radius:5px;background:#c8d0e3;content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-welcome strong { color:#159744; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-copy { min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 2px 5px;scrollbar-width:thin;scrollbar-color:#b8c6de transparent; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list { display:grid;gap:4px;margin:0;padding:0;list-style:none; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list li {
+  display:grid;min-height:52px;grid-template-columns:36px 54px minmax(0,1fr);align-items:center;gap:8px;border:1px solid #e3e2f4;
+  border-radius:16px;padding:6px 11px;background:linear-gradient(100deg,#f0effc,#e9e9fa);color:#182747;font-size:clamp(11px,1.68vw,15px);line-height:1.25;
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-number { display:grid;width:33px;height:33px;place-items:center;border-radius:50%;background:linear-gradient(145deg,#1678ff,#0d48d1);color:white;font:800 19px "Outfit",sans-serif;box-shadow:inset 0 1px 4px #fff5; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list li:nth-child(2) .notice-number,
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list li:nth-child(5) .notice-number,
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list li:nth-child(8) .notice-number { background:linear-gradient(145deg,#20d55e,#0a9b37); }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list li:nth-child(3) .notice-number,
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list li:nth-child(6) .notice-number { background:linear-gradient(145deg,#ffb323,#ec790c); }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list li:nth-child(4) .notice-number,
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list li:nth-child(7) .notice-number { background:linear-gradient(145deg,#9c40d0,#5c16a5); }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-illustration { position:relative;display:block;width:43px;height:42px;justify-self:center; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .wallet-icon::before { position:absolute;inset:8px 3px 4px;border:2px solid #174aa5;border-radius:6px;background:linear-gradient(135deg,#198cf5,#1646a0);content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .wallet-icon::after { position:absolute;top:4px;left:8px;width:22px;height:8px;border:3px solid #27c84c;border-right-color:#f5d63a;border-radius:2px;transform:rotate(-22deg);content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .wallet-icon i { position:absolute;z-index:1;right:3px;bottom:13px;width:14px;height:9px;border-radius:3px;background:#dbe7ff; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .gift-icon::before { position:absolute;right:7px;bottom:3px;left:7px;height:25px;border:2px solid #d0252d;border-radius:4px;background:linear-gradient(90deg,#e92337 42%,#ffd83b 42%,#ffd83b 59%,#df1d34 59%);content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .gift-icon::after { position:absolute;top:5px;left:7px;width:27px;height:7px;border:2px solid #cc182a;border-radius:3px;background:linear-gradient(90deg,#f22b40 40%,#ffdf47 40%,#ffdf47 62%,#ee2b40 62%);content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .gift-icon i::before,
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .gift-icon i::after { position:absolute;top:0;width:11px;height:9px;border:3px solid #f0bc15;border-radius:80% 80% 20% 80%;content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .gift-icon i::before { left:10px;transform:rotate(20deg); }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .gift-icon i::after { left:21px;transform:scaleX(-1) rotate(20deg); }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .chart-icon::before { position:absolute;right:3px;bottom:4px;left:5px;height:2px;background:#285bb5;content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .chart-icon::after { position:absolute;right:7px;bottom:6px;width:8px;height:14px;border-radius:2px 2px 0 0;background:#2b60cc;box-shadow:-11px 5px #26a6ed,-22px 10px #48b2e7;content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .chart-icon i { position:absolute;top:1px;left:3px;width:35px;height:18px;border-top:4px solid #25ae49;transform:rotate(-28deg); }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .people-icon::before { position:absolute;top:2px;left:16px;width:12px;height:12px;border-radius:50%;background:#1766db;box-shadow:-12px 6px #1882f2,12px 6px #1651b4;content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .people-icon::after { position:absolute;right:1px;bottom:3px;left:2px;height:18px;border-radius:17px 17px 5px 5px;background:#1763ce;clip-path:polygon(32% 0,68% 0,100% 36%,100% 100%,0 100%,0 36%);content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .shield-icon::before { position:absolute;inset:2px 6px 0;border-radius:45% 45% 48% 48%;background:linear-gradient(145deg,#52d451,#149630);clip-path:polygon(50% 0,100% 14%,91% 65%,50% 100%,9% 65%,0 14%);content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .shield-icon i { position:absolute;top:8px;left:13px;color:white;font:800 22px "DM Sans",sans-serif; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .coins-icon::before { position:absolute;bottom:4px;left:7px;width:22px;height:22px;border:2px solid #d09a09;border-radius:50%;background:linear-gradient(135deg,#ffe06b,#e5a100);box-shadow:0 -7px 0 -2px #f7c326,0 -13px 0 -5px #d69708;content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .coins-icon::after { position:absolute;right:5px;bottom:3px;width:17px;height:17px;border:2px solid #ce9410;border-radius:50%;background:linear-gradient(135deg,#ffdf63,#e4a008);content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .calendar-icon::before { position:absolute;inset:5px 4px 2px;border:3px solid #1752ad;border-radius:5px;background:repeating-linear-gradient(90deg,transparent 0 7px,#5884d2 7px 9px),repeating-linear-gradient(0deg,transparent 0 7px,#5884d2 7px 9px),#dce9ff;content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .calendar-icon::after { position:absolute;top:2px;left:11px;width:21px;height:5px;border-right:4px solid #1954b3;border-left:4px solid #1954b3;content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .calendar-icon i { position:absolute;right:0;bottom:0;width:19px;height:19px;border:3px solid #174ca5;border-radius:50%;background:#fff; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .calendar-icon i::after { position:absolute;top:3px;left:7px;width:5px;height:6px;border-bottom:2px solid #174ca5;border-left:2px solid #174ca5;content:""; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list a { color:#086936;font-weight:800;text-decoration:underline;text-underline-offset:2px; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-actions { flex:none;padding-top:6px; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-telegram { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 8px;border:1px solid #a8e7af;border-radius:18px;padding:7px;background:#e1fae5; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-telegram a {
+  display:flex!important;min-width:0;min-height:54px;align-items:center;justify-content:center;gap:9px;border:0!important;border-radius:999px!important;
+  padding:8px 10px!important;background:#087b39!important;color:white!important;font-size:clamp(12px,1.8vw,17px);font-weight:800;text-decoration:none;
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-telegram a.notice-telegram-link { background:#0964ac!important; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-chat-mark { width:32px;height:32px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-chat-mark path:first-child { fill:transparent; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-plane { fill:currentColor;stroke:white; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-plane path+path { fill:none; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-telegram a b { display:grid;width:20px;height:20px;flex:none;place-items:center;border-radius:50%;background:#ffffff32;font:700 20px/1 "DM Sans",sans-serif; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-actions [data-notification-close] {
+  display:flex;width:min(72%,520px)!important;min-height:54px;align-items:center;justify-content:center;gap:10px;margin:0 auto;border:0!important;
+  border-radius:999px!important;padding:8px 15px!important;background:linear-gradient(105deg,#fa2739,#cf0924)!important;
+  color:white!important;font:800 clamp(19px,2.5vw,27px)/1 "Outfit",sans-serif;box-shadow:0 4px 0 #a60b1d,0 7px 12px #9b16252c;cursor:pointer;
+}
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-actions [data-notification-close] span { display:grid;width:31px;height:31px;place-items:center;border-radius:50%;background:#fff;color:#d7192c;font:800 25px/1 "DM Sans",sans-serif; }
+body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-actions a:hover { filter:brightness(1.06); }
+@media(max-width:520px) {
+ body.ep-redesign.notification-page main.page { padding:8px; }
+ body.ep-redesign.notification-page .notification-card,
+ body.ep-redesign:has(dialog.platform-notification-dialog) dialog.platform-notification-dialog .notification-card,
+ body.ep-redesign:has(dialog.platform-notification-dialog) dialog.platform-notification-dialog [data-notification-card] { height:min(84dvh,760px);max-height:84dvh;border-width:3px;border-radius:18px; }
+ body.ep-redesign:has(dialog.platform-notification-dialog) dialog.platform-notification-dialog { width:min(90vw,420px)!important;max-height:84dvh!important;margin:auto!important;border-radius:19px!important; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-banner { min-height:72px;flex-basis:72px;padding:6px 10px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-wordmark { font-size:24px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-brand img { width:170px;height:42px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-brand span { margin-left:8px;font-size:8px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-top-close { top:7px;right:7px;width:36px;height:36px;font-size:27px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-gift { left:9px;transform:scale(.78) rotate(-7deg);transform-origin:bottom left; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-card #notification-title,
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) dialog [data-notification-card] #notification-title { right:7%;bottom:-9px;left:7%;padding:6px 5px;font-size:16px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-content { padding:19px 7px 9px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-bonus-strip { gap:6px;padding:6px 5px;font-size:10px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-bonus-strip>span { gap:3px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-bonus-strip>span+span { padding-left:7px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-symbol { transform:scale(.78); }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-welcome { gap:4px;margin:6px 0;font-size:12px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-welcome::before,body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-welcome::after { width:20px;height:3px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list { gap:2px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-list li { min-height:34px;grid-template-columns:23px 27px minmax(0,1fr);gap:4px;border-radius:10px;padding:2px 5px;font-size:10.5px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-number { width:23px;height:23px;font-size:14px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-illustration { transform:scale(.62);transform-origin:center;margin-block:-7px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-telegram { gap:5px;border-radius:13px;padding:5px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-telegram a { min-height:44px;gap:4px;padding:5px 4px!important;font-size:11px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-chat-mark { width:25px;height:25px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-telegram a b { width:16px;height:16px;font-size:16px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-actions [data-notification-close] { min-height:40px;width:76%!important;font-size:19px; }
+}
+@media(max-height:660px) {
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-banner { min-height:72px;flex-basis:72px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-content { padding-top:23px;padding-bottom:6px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-bonus-strip { min-height:38px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notice-welcome { margin:5px 0; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-telegram { margin-bottom:5px; }
+ body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-telegram a,body.ep-redesign:is(.notification-page, :has(dialog.platform-notification-dialog)) .notification-actions [data-notification-close] { min-height:40px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ body.ep-redesign:has(dialog.platform-notification-dialog) dialog.platform-notification-dialog { scroll-behavior:auto; }
+}
+
+/* Auth surfaces: image-led but short enough that the form stays central on a phone. */
+body.ep-redesign.login-page .auth-card { border-radius:14px 14px 0 0; }
+body.ep-redesign.login-page .signup-footer a { border-radius:7px; }
+body.ep-redesign.login-page .signup-footer a.auth-switch-question {
+  min-height:44px;
+  padding:8px 0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  box-shadow:none;
+  font:inherit;
+  text-align:left;
+  white-space:normal;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+@media(max-width:760px) {
+  body.ep-redesign.narke-account-page .account-shell { display:flex;flex-direction:column; }
+  body.ep-redesign.narke-account-page .account-hero { position:relative;width:100%;height:164px;min-height:0; }
+  body.ep-redesign.narke-account-page .account-content { padding:18px 16px 96px; }
+  body.ep-redesign.narke-account-page .account-control-deck { grid-template-columns:1fr; }
+  body.ep-redesign.narke-account-page .account-route-directory { grid-template-columns:1fr; }
+  body.ep-redesign.narke-account-page .wallet-actions { display:grid;grid-template-columns:1fr 1fr; }
+  body.ep-redesign.narke-account-page .wallet-button { width:100%;justify-content:center;padding-inline:8px; }
+  body.ep-redesign.narke-team-page .team-page-heading { grid-template-columns:1fr 1fr;padding:20px 17px 16px; }
+  body.ep-redesign.narke-team-page .team-page-heading h1 { font-size:38px; }
+  body.ep-redesign.narke-team-page .team-metrics { padding:12px 14px; }
+  body.ep-redesign.narke-team-page .team-metric { display:grid;gap:2px;padding:0 9px; }
+  body.ep-redesign.narke-team-page .team-level-board { grid-template-columns:1fr;gap:9px;padding:20px 16px; }
+  body.ep-redesign.narke-team-page .team-level-board-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  body.ep-redesign.narke-team-page .team-level-panel { min-height:104px;padding:10px 7px; }
+  body.ep-redesign.narke-team-page .team-level-panel>strong { font-size:23px; }
+  body.ep-redesign.narke-team-page .team-level-panel>b { font-size:12px; }
+  body.ep-redesign.narke-team-page .team-invitation-workspace { grid-template-columns:1fr 1fr;margin-inline:12px; }
+  body.ep-redesign.narke-team-page .team-invite { min-height:130px;padding:12px 9px; }
+  body.ep-redesign.narke-team-page .team-invite-row { grid-template-columns:minmax(0,1fr);gap:8px; }
+  body.ep-redesign.narke-team-page .team-copy { width:100%; }
+  body.ep-redesign.narke-team-page .team-members-inline {
+    grid-template-columns:1fr;grid-template-areas:"heading" "tabs" "members";gap:12px;padding:24px 16px;
+  }
+  body.ep-redesign.narke-team-page .team-members-heading h2 { font-size:29px; }
+  body.ep-redesign.narke-team-page .team-level-tabs { flex-direction:row;overflow-x:auto; }
+  body.ep-redesign.narke-team-page .team-level-tab { min-width:0;flex:1;min-height:62px; }
+  body.ep-redesign.narke-team-page .team-terms { margin:0 14px;padding:17px; }
+  body.ep-redesign.narke-info-body .info-section { grid-template-columns:1fr;gap:8px;padding:22px 0; }
+  body.ep-redesign.narke-info-body .info-hero { margin:0 0 15px; }
+  body.ep-redesign.narke-info-body .info-hero-copy {
+    left:0;max-width:100%;min-width:0;padding:22px 18px 24px;
+  }
+  body.ep-redesign.narke-info-body .info-hero h1 { font-size:clamp(26px,7.1vw,34px); }
+  body.ep-redesign.narke-support-page .reference-contact-list { grid-template-columns:1fr;margin:0 18px; }
+  body.ep-redesign.narke-support-page .reference-hours { margin:22px 18px; }
+  body.ep-redesign.login-page .hero-art { height:190px;min-height:190px; }
+  body.ep-redesign.login-page .hero-image { height:190px;object-position:center 44%; }
+  body.ep-redesign.login-page .auth-card { padding:20px 18px; }
+}
+@media(max-width:380px) {
+  body.ep-redesign:has(.home-content) .hero-copy { left:16px;width:80%; }
+  body.ep-redesign:has(.home-content) .hero-copy h1 { font-size:32px; }
+  body.ep-redesign:has(.home-content) .quick-actions { width:calc(100% - 20px); }
+  body.ep-redesign:has(.home-content) .quick-action { font-size:10px; }
+  body.ep-redesign.narke-team-page .team-page-heading h1 { font-size:34px; }
+  body.ep-redesign.narke-team-page .team-invite-value { font-size:12px; }
+  body.ep-redesign.narke-team-page .team-level-panel { padding-inline:5px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.ep-redesign:not(.ep-finance) *,body.ep-redesign:not(.ep-finance) *::before,body.ep-redesign:not(.ep-finance) *::after {
+    scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;
+  }
+}
+
+/* Injected member chrome on wallet/ledger routes. Never applied to deposit/withdraw admin forms. */
+body.ep-finance.narke-suite-page .narke-suite-header {
+  position:relative;z-index:12;display:grid;width:100%;height:58px;min-height:58px;
+  grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:0;
+  margin:0;padding:0 14px;border:0;border-bottom:1px solid var(--ep-line);border-radius:0;
+  background:var(--ep-paper);box-shadow:none;
+}
+body.ep-finance.narke-suite-page .narke-suite-header .narke-suite-logo {
+  display:block;justify-self:center;width:min(124px,100%);height:auto;max-height:38px;object-fit:contain;
+}
+body.ep-finance.narke-suite-page .narke-suite-header :is(button,a) {
+  display:grid;width:40px;height:40px;place-items:center;border:0;border-radius:8px;
+  padding:0;background:transparent;color:var(--ep-ink);text-decoration:none;cursor:pointer;
+}
+body.ep-finance.narke-suite-page .narke-suite-header svg {
+  display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+body.ep-finance.narke-suite-page .narke-suite-header [data-suite-bell] { position:relative;justify-self:end; }
+body.ep-finance.narke-suite-page .narke-suite-header [data-suite-bell]::after {
+  position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--ep-red);content:"";
+}
+body.ep-finance.narke-suite-page .narke-suite-menu {
+  position:absolute;z-index:20;top:51px;left:12px;display:grid;width:min(300px,calc(100vw - 24px));
+  gap:2px;border:1px solid var(--ep-line);border-radius:12px;padding:7px;background:var(--ep-white);
+  box-shadow:0 16px 36px #11284024;
+}
+body.ep-finance.narke-suite-page .narke-suite-menu[hidden] { display:none; }
+body.ep-finance.narke-suite-page .narke-suite-menu a {
+  display:block;min-height:42px;border-radius:8px;padding:11px 12px;color:var(--ep-ink);
+  font-size:14px;text-decoration:none;
+}
+body.ep-finance.narke-suite-page .narke-suite-menu a:hover { background:#e9edf0; }
+body.ep-finance.narke-history-page .narke-suite-bottom { height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom); }
+body.ep-redesign.narke-project-body .owned-bottom-nav {
+  right:auto;left:50%;width:min(calc(100% - 24px),560px);transform:translateX(-50%);
+}
+@media(prefers-reduced-motion:reduce) {
+  body.ep-finance.narke-suite-page .narke-suite-header *,
+  body.ep-finance.narke-suite-page .narke-suite-header *::before,
+  body.ep-finance.narke-suite-page .narke-suite-header *::after { transition-duration:.01ms!important; }
+}

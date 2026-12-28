@@ -1,0 +1,6 @@
+/generated-artifacts/
+/artifacts/mockup-sandbox/dist/
+.env
+.env.*
+*.pem
+*.key

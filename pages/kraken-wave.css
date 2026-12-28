@@ -1,0 +1,156 @@
+/* Dépôt manuel KRAKEN. 1cqw = 7,68 px de la maquette 768×1536. */
+html.kw,html.kw body{margin:0!important;padding:0!important;min-height:100dvh;background:#bcacf0!important;color:#420a3a;font-family:"DM Sans",sans-serif;overflow-x:hidden}
+html.kw body{display:block!important}
+html.kw [hidden]{display:none!important}
+html.kw .kw-stage{container-type:inline-size;display:block;width:100%;max-width:440px;min-height:100dvh;margin:0 auto;padding:env(safe-area-inset-top,0px) 0 calc(env(safe-area-inset-bottom,0px) + 7cqw);background:url("/pages/assets/kraken/wave-scene-1.jpg") center top/100% max(200vw,100%) no-repeat;background-size:100% max(min(200vw,880px),100%)}
+html.kw .kw-confirm{background-image:url("/pages/assets/kraken/wave-scene-2.jpg")}
+html.kw .kw-stage *{box-sizing:border-box}
+html.kw .kw-only{display:block}
+html.kw span.kw-pearl{display:grid}
+html.kw :is(.kw-stage h1,.kw-stage h2,.kw-title,.kw-brand strong,.kw-amount strong,.kw-row strong,.kw-cta,.kw-copy,.kw-label,.kw-payer-title,.kw-number strong,.deposit-operator-name,.deposit-language,.deposit-timer,.deposit-phone-prefix){font-family:"Playfair Display",Georgia,serif}
+html.kw .kw-i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;width:6cqw;height:6cqw}
+html.kw .kw-header,html.kw .kw-header>div:first-child:not(.kw-brand){position:relative}
+html.kw .kw-header{height:12.4cqw;margin:0;padding:0;background:none;border:0}
+html.kw .kw-confirm .kw-header{height:40cqw}
+html.kw .kw-brand{position:absolute;left:3.4cqw;top:2.2cqw;display:flex;align-items:center;gap:2cqw;text-decoration:none;color:#420a3a}
+html.kw .kw-brand .kw-mark{width:8cqw;height:8cqw;stroke-width:2;color:#7a2a62}
+html.kw .kw-brand i{width:1px;height:8cqw;background:#6b2458;opacity:.6}
+html.kw .kw-brand span{display:flex;flex-direction:column;line-height:1}
+html.kw .kw-brand strong{font-size:4.4cqw;font-weight:600;letter-spacing:.3em}
+html.kw .kw-brand small{margin-top:1.2cqw;font-size:1.85cqw;font-weight:700;letter-spacing:.24em}
+html.kw :is(.deposit-language,.deposit-close){position:absolute;z-index:3;top:2.6cqw;display:flex;align-items:center;justify-content:center;padding:0;color:#420a3a;text-decoration:none;cursor:pointer;border:1.5px solid #fff;background:radial-gradient(circle at 30% 18%,#fff,#f4e2fd 55%,#d5b4f4);box-shadow:inset 0 -1.2cqw 2cqw rgba(170,90,220,.35),0 .8cqw 2cqw rgba(30,10,100,.35)}
+html.kw .deposit-language{right:15cqw;width:18.5cqw;height:8cqw;border-radius:9cqw;font-size:3.5cqw;font-weight:600}
+html.kw .deposit-language>.lumen-lang-ring,html.kw .deposit-language>span:empty{display:none}
+html.kw .deposit-close{right:3cqw;width:8cqw;height:8cqw;border-radius:50%}
+html.kw .deposit-close svg{width:4.6cqw;height:4.6cqw;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+html.kw .kw-title{position:absolute;margin:0;color:#fff;font-weight:700;line-height:1.12;text-shadow:0 .6cqw 2cqw rgba(8,12,80,.75)}
+html.kw .kw-line{display:block}
+html.kw .kw-wave{position:absolute;fill:none;stroke:#eba2ff;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 4px #d85cff)}
+html.kw .deposit-timer{position:absolute;display:flex;align-items:center;justify-content:center;margin:0;padding:0 0 0 4cqw;width:19cqw;height:6.6cqw;border-radius:9cqw;font-size:3.2cqw;font-weight:700;color:#420a3a;background:linear-gradient(180deg,#fff,#e7d3fb);border:1.5px solid #fff;box-shadow:inset 0 -1cqw 1.6cqw rgba(170,90,220,.3),0 .8cqw 2cqw rgba(30,10,100,.35)}
+html.kw .kw-clock{position:absolute;z-index:2;width:4cqw;height:4cqw;color:#420a3a}
+html.kw .kw-hero{position:relative;height:57.3cqw;margin:0;padding:0;min-height:0;background:none}
+html.kw .kw-hero>img,html.kw .kw-hero>div{display:none}
+html.kw .kw-hero .kw-title{left:5.6cqw;top:7cqw;font-size:8cqw}
+html.kw .kw-hero .kw-wave{left:4cqw;top:27.5cqw;width:28cqw;height:3cqw}
+html.kw .kw-hero .deposit-timer{left:6cqw;top:33.5cqw}
+html.kw .kw-hero .kw-clock{left:8.3cqw;top:34.8cqw}
+/* Paiement */
+html.kw .kw-amount{display:flex;align-items:center;gap:3cqw;width:98cqw;height:19.5cqw;margin:0 auto;padding:0 8cqw 2cqw 10cqw;background:url("/pages/assets/kraken/kw-amount.svg") center/100% 100% no-repeat;position:relative;border:0}
+html.kw .kw-amount::after{content:"";position:absolute;left:calc(50% - 1.8cqw);bottom:-1.2cqw;width:3.6cqw;height:3.6cqw;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0 14%,#f6dcff 45%,#c292ea 80%,#ffd6ea);box-shadow:0 0 0 1px #f0c6c0,0 1cqw 1.6cqw rgba(100,40,160,.35)}
+html.kw .kw-amount-label{flex:1;font:700 3.4cqw "Playfair Display",Georgia,serif}
+html.kw .kw-amount>span:not([class^="kw"]){width:1px;height:8cqw;background:#5b2a62;opacity:.6}
+html.kw .kw-amount strong{font-size:4.8cqw;white-space:nowrap}
+html.kw .kw-label{display:flex;align-items:center;gap:2.4cqw;margin:0;padding:0 4cqw 0 4.5cqw;height:10cqw;font-size:4cqw;font-weight:700;color:#420a3a}
+html.kw .kw-label::after{content:"";flex:1;height:1.5px;background:rgba(75,14,66,.6);margin-left:1.5cqw}
+html.kw .deposit-operator-set,html.kw .deposit-operator-options,html.kw .deposit-operator-choice{display:block;width:100%;margin:0;padding:0;background:none;border:0;box-shadow:none}
+html.kw .deposit-operator{display:flex;align-items:center;gap:3.5cqw;width:97.5cqw;height:18.6cqw;margin:0 auto 1cqw;padding:0 7cqw 0 8.5cqw;border:0;cursor:pointer;color:#420a3a;background:url("/pages/assets/kraken/kw-method.svg") center/100% 100% no-repeat}
+html.kw .operator-logo{display:block;flex:none;width:12.5cqw;height:10.5cqw;overflow:hidden;border-radius:2.4cqw;background-color:transparent}
+html.kw .operator-logo img{display:block;width:100%;height:100%;object-fit:contain}
+html.kw .operator-logo--wave{width:10.5cqw;background:#2bc4f4!important}
+html.kw .operator-logo--wave img{object-fit:cover;object-position:left center}
+html.kw .deposit-operator-name{flex:1;text-align:left;padding-left:3.5cqw;border-left:1px solid rgba(75,14,66,.55);font-size:5cqw;font-weight:700;line-height:9cqw}
+html.kw .deposit-check{display:grid;place-items:center;flex:none;width:clamp(32px,8cqw,36px);height:clamp(32px,8cqw,36px);border-radius:50%;color:transparent;font-size:18px;font-weight:700;border:1.5px solid #c9a6e6;background:#fff8}
+html.kw .deposit-operator[aria-pressed="true"] .deposit-check{color:#fff;border-color:#fff;background:radial-gradient(circle at 35% 25%,#9a2f9c,#48053f 70%);box-shadow:0 .8cqw 1.6cqw rgba(60,0,60,.4)}
+html.kw #deposit-operator-form{margin:0;padding:0}
+html.kw .kw-field{display:flex;align-items:center;gap:3cqw;width:96cqw;height:15.8cqw;margin:0 auto;padding:0 6cqw 0 9cqw;cursor:text;background:url("/pages/assets/kraken/kw-field.svg") center/100% 100% no-repeat!important;border:0!important}
+html.kw .kw-field:focus-within{filter:drop-shadow(0 0 6px rgba(150,50,215,.8))}
+html.kw .deposit-country-flag{display:block;flex:none;width:8cqw;height:5.4cqw;border-radius:.6cqw;overflow:hidden}
+html.kw :is(.deposit-country-flag,.kw-flag) svg{display:block;width:100%;height:100%}
+html.kw .deposit-phone-prefix{font-size:4.5cqw;font-weight:700;padding-right:3cqw;border-right:1px solid rgba(75,14,66,.55);line-height:7cqw}
+@layer payment-fields{
+html.kw body input#deposit-phone,html.kw body input#deposit-phone:focus-visible{flex:1;min-width:0!important;width:100%;height:40px;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;appearance:none!important;-webkit-appearance:none!important;font:500 max(16px,4.2cqw) "DM Sans",sans-serif!important;color:#420a3a!important;-webkit-text-fill-color:#420a3a!important}
+html.kw body input#deposit-phone::placeholder{color:#7a5a85!important;-webkit-text-fill-color:#7a5a85!important}
+}
+html.kw .kw-help{display:flex;align-items:center;justify-content:center;gap:2.4cqw;margin:2cqw 5cqw}
+html.kw .kw-pearl{flex:none;place-items:center;width:6.4cqw;height:6.4cqw;border-radius:50%;font:700 4cqw "Playfair Display",serif;background:radial-gradient(circle at 32% 24%,#fff 0 14%,#f8e4ff 45%,#d6b4f6);border:1.5px solid #fff;box-shadow:0 .6cqw 1.4cqw rgba(100,40,160,.35)}
+html.kw .deposit-form-warning{margin:0;font-size:max(11.5px,3.1cqw);line-height:1.35;color:#3b1040}
+html.kw .kw-cta{position:relative;display:flex;align-items:center;justify-content:center;gap:2.5cqw;width:96cqw;height:16cqw;margin:0 auto;padding:0 6cqw;border:0;cursor:pointer;color:#fff;font-size:5.4cqw;font-weight:700;background:url("/pages/assets/kraken/kw-cta.svg") center/100% 100% no-repeat;transition:transform .18s,filter .18s;text-shadow:0 .3cqw 1cqw rgba(20,0,50,.6)}
+html.kw .kw-cta::after{content:"";flex:none;width:6cqw;height:4cqw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10h25m-8-7.5 8 7.5-8 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+html.kw .kw-cta .lumen-wave-submit-arrow,html.kw .kw-cta>span[aria-hidden]{display:none}
+html.kw .kw-cta:active:not(:disabled){transform:scale(.97)}
+html.kw .kw-cta:disabled{cursor:default;filter:saturate(.6) brightness(1.1)}
+html.kw .deposit-form-status,html.kw .deposit-result-message{margin:2cqw 5cqw;padding:8px 12px;border-radius:14px;text-align:center;font-size:13px;font-weight:600;background:rgba(255,246,255,.96);box-shadow:0 4px 14px rgba(60,10,110,.2)}
+html.kw :is(.deposit-form-status,.deposit-result-message):empty{display:none}
+html.kw .saspay-customer-fields[hidden]{display:none}
+/* Transfert */
+html.kw .kw-header .signature-operator-logo{display:block;position:absolute;left:5.5cqw;top:16.5cqw;width:13cqw;height:13cqw;overflow:hidden;border-radius:3cqw;background:#fff;box-shadow:0 1cqw 2cqw rgba(10,5,60,.4)}
+html.kw .kw-header .signature-operator-logo img{width:100%;height:100%;object-fit:contain}
+html.kw .kw-header .signature-operator-logo[data-brand="wave"]{background:#2bc4f4}
+html.kw .kw-header .signature-operator-logo[data-brand="wave"] img{object-fit:cover;object-position:left center}
+html.kw .kw-header .deposit-selected-operator{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.kw .kw-header .kw-title{left:21.5cqw;top:16cqw;padding-left:2.8cqw;border-left:1.5px solid #fff;font-size:6.1cqw}
+html.kw .kw-header .kw-wave{left:24cqw;top:31.5cqw;width:20cqw;height:2.2cqw}
+html.kw .kw-header .deposit-timer{left:6cqw;top:33cqw;height:6cqw}
+html.kw .kw-header .kw-clock{left:8.1cqw;top:34cqw}
+html.kw .kw-merchant{width:97cqw;min-height:46cqw;margin:0 auto;padding:3.6cqw 6cqw 3.4cqw 7cqw;background:url("/pages/assets/kraken/kw-merchant.svg") center/100% 100% no-repeat;border:0}
+html.kw .kw-row{display:grid;grid-template-columns:6cqw minmax(0,1fr);align-items:center;column-gap:7cqw;min-height:13cqw;position:relative}
+html.kw .kw-row+.kw-row{border-top:1px solid rgba(100,40,120,.3)}
+html.kw .kw-row>.kw-i{grid-row:1/3}
+html.kw .kw-row::before{content:"";position:absolute;left:9.5cqw;top:22%;height:56%;width:1px;background:rgba(90,30,100,.5)}
+html.kw .kw-row-label{align-self:end;font-size:max(11px,3.05cqw);font-weight:500}
+html.kw .kw-row>div{align-self:start;min-width:0;display:flex;align-items:center;gap:2cqw}
+html.kw .kw-row strong{font-size:4.1cqw;font-style:italic;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+html.kw .kw-row>div>div:first-child{flex:1;min-width:0}
+html.kw .kw-row:last-child strong{font-style:italic;font-size:6.6cqw;white-space:nowrap}
+html.kw .kw-row:last-child{grid-template-columns:6cqw auto 1fr}
+html.kw .kw-row:last-child>.kw-i{grid-row:1}
+html.kw .kw-row:last-child .kw-row-label{align-self:center}
+html.kw .kw-row:last-child>div{align-self:center;justify-content:center}
+html.kw .kw-copy{display:flex;flex:none;align-items:center;justify-content:center;gap:1.4cqw;width:22cqw;height:8.4cqw;min-height:36px;padding:0;border:0;cursor:pointer;color:#fff;font-size:3.1cqw;font-weight:600;background:url("/pages/assets/kraken/ms-pill-active.svg") center/100% 100% no-repeat}
+html.kw .kw-copy .kw-i{width:4cqw;height:4cqw}
+html.kw .kw-copy:disabled{opacity:.6}
+html.kw .kw-info{width:97cqw;min-height:38cqw;margin:.6cqw auto 0;padding:3.4cqw 7cqw 3cqw;background:url("/pages/assets/kraken/kw-info.svg") center/100% 100% no-repeat;border:0}
+html.kw .kw-info .wave-info-icon,html.kw .kw-info .lumen-wc-info-ico,html.kw .kw-info>div>span,html.kw .kw-info :is([data-manual-transfer],.merchant-reference-instructions,.lumen-wc-ussd-extra){display:none!important}
+html.kw .kw-info h2{margin:0 0 1cqw;text-align:center;font-size:4.7cqw;font-style:italic;font-weight:700;line-height:1.2;color:#420a3a}
+html.kw .kw-steps{margin:0;padding:0;list-style:none}
+html.kw .kw-steps li{position:relative;display:flex;align-items:center;min-height:9.4cqw;padding-left:12cqw;font-size:max(11.5px,3.15cqw);font-weight:500;line-height:1.3}
+html.kw .kw-steps li+li>span{align-self:stretch;flex:1;display:flex;align-items:center;border-top:1px solid rgba(110,50,140,.28)}
+html.kw .kw-steps b{position:absolute;z-index:1;left:1cqw;display:grid;place-items:center;width:7cqw;height:7cqw;border-radius:50%;font:700 3.8cqw "Playfair Display",serif;background:radial-gradient(circle at 32% 24%,#fff 0 12%,#f8e4ff 42%,#d6b4f6 80%,#f9d6ee);border:1.5px solid #fff;box-shadow:inset 0 -.8cqw 1.2cqw rgba(150,80,210,.35),0 .6cqw 1.4cqw rgba(100,40,160,.35),0 0 0 1px #e8bfae}
+html.kw .kw-steps li:not(:last-child)::after{content:"";position:absolute;left:4.3cqw;top:calc(50% + 3.5cqw);height:calc(100% - 7cqw);width:2px;background:#8c3f8a;box-shadow:0 0 5px #e59bff}
+html.kw .kw-warning{width:92cqw;margin:1cqw auto 0;background:url("/pages/assets/kraken/kw-warning.svg") center/100% 100% no-repeat;border:0;padding:0}
+html.kw .kw-warning>div{display:flex;flex-wrap:wrap;align-items:center;min-height:12.4cqw;padding:2cqw 4cqw;column-gap:3cqw}
+html.kw .kw-warning p{margin:0}
+html.kw .kw-warning .deposit-validation-status{flex:1;min-width:0;padding-left:3cqw;border-left:1px solid rgba(107,36,88,.5);font-size:max(11px,2.95cqw);line-height:1.35;color:#2f0d2c}
+html.kw .kw-warning .deposit-reference{width:100%;text-align:center;font-size:12px}
+html.kw .kw-action{margin:0;padding:0;background:none}
+html.kw .kw-action [data-merchant-result-help]{display:none}
+html.kw .kw-delay{margin:1.6cqw 4cqw .4cqw;text-align:center;font-size:max(11.5px,3.1cqw)}
+html.kw .kw-action .kw-cta{height:14.8cqw;font-style:italic;font-size:5.1cqw}
+html.kw .deposit-result-message{position:fixed;z-index:30;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:min(92vw,400px);margin:0;transform:translateX(-50%)}
+html.kw .kw-payer{width:97cqw;min-height:25.4cqw;margin:.6cqw auto 0;padding:2.8cqw 5cqw 2.4cqw;background:url("/pages/assets/kraken/kw-verify.svg") center/100% 100% no-repeat;border:0}
+html.kw .kw-payer>div>div:first-child{display:flex;align-items:center;gap:2cqw}
+html.kw .kw-payer .kw-i{width:5cqw;height:5cqw}
+html.kw .kw-payer-title{flex:1;font-size:3.1cqw;font-weight:700;padding-left:2cqw;border-left:1px solid rgba(75,14,66,.5)}
+html.kw .deposit-modify{display:flex;align-items:center;justify-content:center;min-height:32px;padding:0 3.5cqw;border-radius:9cqw;text-decoration:none;font-size:3cqw;font-weight:700;color:#5a1868;background:linear-gradient(180deg,#fff,#e6d2fa);border:1.5px solid #fff;box-shadow:0 .6cqw 1.4cqw rgba(100,40,160,.3)}
+html.kw .deposit-modify svg{display:none}
+html.kw .kw-number{display:flex;align-items:center;gap:3cqw;height:9.4cqw;margin-top:1.6cqw;padding:0 4cqw;border-radius:2.6cqw;background:#fde9f7;border:1px solid #8f4a86}
+html.kw .kw-flag{flex:none;width:7.6cqw;height:5cqw}
+html.kw .kw-number strong{padding-left:3cqw;border-left:1px solid rgba(75,14,66,.5);font-size:4.6cqw;font-style:italic;white-space:nowrap}
+html.kw .lumen-wc-payer-note{margin:1.2cqw 0 0;text-align:center;font-size:max(11px,2.8cqw)}
+html.kw .deposit-notice{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.kw .deposit-missing{margin:6cqw;padding:18px;text-align:center;border-radius:22px;background:#fff8}
+html.kw :is(button,a):focus-visible{outline:2px solid #4a0a86;outline-offset:2px}
+html.kw .kw-stage{animation:kw-in .32s ease both}
+@keyframes kw-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){html.kw .kw-stage{animation:none}html.kw .kw-cta{transition:none}}
+/* Classes conservées pour les tests : leurs anciennes couleurs sont neutralisées. */
+html.kw body .kw-info.lumen-wc-important{background:url("/pages/assets/kraken/kw-info.svg") center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:none!important;color:#420a3a!important}
+html.kw .kw-info::before,html.kw .kw-info::after{display:none!important}
+html.kw body .lumen-wc-payer-note{color:#420a3a!important}
+html.kw .kw-header>a:not(.kw-brand):not(.deposit-close),html.kw .kw-header>div>a:not(.kw-brand):not(.deposit-close){display:none}
+html.kw .kw-pearl{font-style:normal}
+html.kw .operator-logo--wave{width:17cqw;height:10cqw;padding:.6cqw .8cqw;background:#2bc4f4!important}
+html.kw .operator-logo--wave img{object-fit:contain}
+html.kw .kw-header .signature-operator-logo[data-brand="wave"]{width:13cqw;padding:.8cqw}
+html.kw .kw-header .signature-operator-logo[data-brand="wave"] img{object-fit:contain}
+html.kw .kw-amount-label{font-size:3.7cqw}
+html.kw .kw-amount strong{font-size:5.3cqw}
+html.kw .kw-row strong{font-size:4.45cqw}
+html.kw .kw-row:last-child strong{font-size:6.8cqw}
+html.kw .kw-merchant{position:relative}
+html.kw .kw-merchant::before,html.kw .kw-merchant::after{content:"";position:absolute;left:calc(50% - 1.5cqw);width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0 14%,#f6dcff 45%,#c292ea 80%,#ffd6ea);box-shadow:0 0 0 1px #f0c6c0,0 .8cqw 1.4cqw rgba(100,40,160,.35)}
+html.kw .kw-merchant::before{top:.6cqw}
+html.kw .kw-merchant::after{bottom:-.8cqw}
+html.kw .kw-copy::before{content:"";flex:none;width:4cqw;height:4cqw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='8' y='8' width='13' height='13' rx='2.5'/%3E%3Cpath d='M16 4.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 1.500 2'/%3E%3C/svg%3E") center/contain no-repeat}
+html.kw .kw-brand strong{font-weight:700}
+html.kw .kw-brand .kw-mark{color:#62154f;stroke-width:2.4}

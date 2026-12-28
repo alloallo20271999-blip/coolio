@@ -1,0 +1,271 @@
+/* Supplementary member details and payment status.
+   Load after merchant-reference.css; all rules are isolated to this flow. */
+body.saspay-active {
+  --saspay-ink: #353535;
+  --saspay-panel: #3e3e3e;
+  --saspay-muted: #d2d2d2;
+  --saspay-yellow: #fdcc06;
+  --saspay-blue: #244d78;
+  --saspay-red: #c44d42;
+}
+
+body.saspay-active .saspay-customer-fields {
+  min-width: 0;
+  margin: 18px 0 0;
+  padding: 16px;
+  border: 1px solid #e5d574;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--saspay-ink);
+}
+
+body.saspay-active .saspay-customer-fields legend {
+  max-width: 100%;
+  padding: 0 7px;
+  color: var(--saspay-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+body.saspay-active .saspay-customer-fields > p {
+  margin: 2px 0 15px;
+  color: #565656;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+body.saspay-active .saspay-customer-fields > label,
+body.saspay-active .saspay-customer-fields > div:has(> label) {
+  display: block;
+  min-width: 0;
+  margin-top: 13px;
+  color: #353535;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+body.saspay-active .saspay-customer-fields input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #b8b8b8;
+  border-radius: 4px;
+  background: #fff;
+  color: #252525;
+  font: 400 16px/1.4 "DM Sans", sans-serif;
+}
+
+body.saspay-active .saspay-customer-fields input::placeholder {
+  color: #626262;
+  opacity: 1;
+}
+
+body.saspay-active .saspay-prepayment {
+  min-width: 0;
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid #d8c45a;
+  border-left: 4px solid var(--saspay-blue);
+  border-radius: 4px;
+  background: #fff9d9;
+  color: #353535;
+}
+
+body.saspay-active .saspay-prepayment[hidden],
+body.saspay-active .saspay-status-panel[hidden] {
+  display: none !important;
+}
+body.saspay-active .saspay-customer-fields[hidden],
+body.saspay-active :is(.saspay-customer-fields,.saspay-status-panel) [hidden] {
+  display:none!important;
+}
+body.saspay-active .saspay-language {
+  display:block;
+  margin:0 0 14px auto;
+  min-height:40px;
+  padding:6px 12px;
+  border:1px solid #e1d77b;
+  border-radius:5px;
+  color:#fff;
+  background:transparent;
+  font:600 14px "DM Sans",sans-serif;
+}
+
+body.saspay-active .saspay-prepayment [data-saspay-otp-instructions] {
+  margin: 0 0 12px;
+  color: #353535;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+body.saspay-active #saspay-otp {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 10px 12px;
+  border: 1px solid #9a8740;
+  border-radius: 4px;
+  background: #fff;
+  color: #252525;
+  font: 500 16px/1.4 "DM Sans", sans-serif;
+  letter-spacing: .08em;
+}
+
+body.saspay-active .saspay-status-panel {
+  min-width: 0;
+  margin: 0 0 17px;
+  padding: 17px;
+  overflow-wrap: anywhere;
+  border-radius: 5px;
+  background: var(--saspay-panel);
+  color: #fff;
+}
+
+body.saspay-active .saspay-status-panel h2 {
+  margin: 0 0 9px;
+  color: #fff;
+  font: 700 20px/1.3 "DM Sans", sans-serif;
+}
+
+body.saspay-active .saspay-status-panel [data-saspay-message],
+body.saspay-active .saspay-status-panel [data-saspay-redirect] {
+  margin: 0 0 13px;
+  color: #f1f1f1;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+body.saspay-active .saspay-status-panel dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+body.saspay-active .saspay-status-panel dl > div {
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: #4a4a4a;
+}
+
+body.saspay-active .saspay-status-panel dt {
+  margin: 0 0 4px;
+  color: #e1e1e1;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+body.saspay-active .saspay-status-panel dd {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+body.saspay-active .saspay-payment-link,
+body.saspay-active .saspay-refresh {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 2px solid var(--saspay-yellow);
+  border-radius: 4px;
+  background: var(--saspay-yellow);
+  color: #292929;
+  font: 700 16px/1.35 "DM Sans", sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+body.saspay-active .saspay-payment-link:hover,
+body.saspay-active .saspay-refresh:hover {
+  background: #efbd00;
+  border-color: #efbd00;
+}
+
+body.saspay-active .saspay-status-panel > a[href="/recharger"] {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 8px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+body.saspay-active :is(.saspay-payment-link, .saspay-refresh, .saspay-status-panel a):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--saspay-blue);
+}
+
+@layer form-controls {
+  html body.saspay-active #saspay-first-name,
+  html body.saspay-active #saspay-last-name,
+  html body.saspay-active #saspay-email,
+  html body.saspay-active #saspay-otp {
+    min-height: 48px !important;
+    padding: 10px 12px !important;
+    border: 1px solid #9a9a9a !important;
+    border-radius: 4px !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: #fff !important;
+    color: #252525 !important;
+    -webkit-text-fill-color: #252525 !important;
+    caret-color: #252525 !important;
+    font-size: 16px !important;
+  }
+
+  html body.saspay-active #saspay-first-name:focus-visible,
+  html body.saspay-active #saspay-last-name:focus-visible,
+  html body.saspay-active #saspay-email:focus-visible,
+  html body.saspay-active #saspay-otp:focus-visible {
+    outline: 3px solid var(--saspay-blue) !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 2px #fff !important;
+    background-color: #fff !important;
+  }
+
+  html body.saspay-active #saspay-first-name::placeholder,
+  html body.saspay-active #saspay-last-name::placeholder,
+  html body.saspay-active #saspay-email::placeholder,
+  html body.saspay-active #saspay-otp::placeholder {
+    color: #626262 !important;
+    -webkit-text-fill-color: #626262 !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  body.saspay-active .saspay-customer-fields,
+  body.saspay-active .saspay-status-panel {
+    padding: 13px;
+  }
+
+  body.saspay-active .saspay-status-panel h2 {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.saspay-active .saspay-status-panel *,
+  body.saspay-active .saspay-customer-fields * {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}

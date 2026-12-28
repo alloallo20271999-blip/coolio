@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#d8b8f3">
+  <title>Accueil — KRAKEN</title>
+  <link rel="stylesheet" href="/pages/btl-notice.css?v=kraken-3">
+  <script src="/pages/home-reference.js?v=kraken-3" defer></script>
+  <script src="/pages/home-ticker.js?v=kraken-1" defer></script>
+  <script src="/pages/notification.js?v=kraken-1" defer></script>
+  <script src="/pages/btl-ui.js" defer></script>
+</head>
+<body class="btl-page btl-home lumen-app-body k-home-liquid">
+  <main class="k-home-stage">
+    <header class="k-hl-header">
+      <a class="k-hl-wordmark" href="/accueil" aria-label="KRAKEN accueil">
+        <strong>KRAKEN</strong>
+        <span>DRONES SOUS-MARINS</span>
+      </a>
+      <button class="k-hl-bell-orb" type="button" data-notification-open aria-label="Ouvrir les notifications">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6.5-2.6 7.2-2.6 8.6h17.2C20.6 16.2 18 15.5 18 9ZM9.8 20.5a2.4 2.4 0 0 0 4.4 0"/></svg>
+      </button>
+    </header>
+
+    <div class="k-hl-ticker-wrap">
+      <span class="k-hl-ticker-pointer" aria-hidden="true"></span>
+      <button class="k-hl-ticker" type="button" data-notification-open aria-label="Ouvrir les notifications">
+        <svg class="k-hl-ticker-bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6.5-2.6 7.2-2.6 8.6h17.2C20.6 16.2 18 15.5 18 9ZM9.8 20.5a2.4 2.4 0 0 0 4.4 0"/></svg>
+        <span class="k-hl-vsep" aria-hidden="true"></span>
+        <span class="k-hl-ticker-text" data-home-ticker>Notifications</span>
+        <svg class="k-hl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5"/></svg>
+      </button>
+    </div>
+
+    <section class="k-hl-balance" aria-label="Résumé du compte">
+      <img class="k-hl-balance-art" src="/pages/assets/kraken/accueil-balance-glass.png" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+      <div class="k-hl-balance-copy">
+        <a class="k-hl-metric" href="/compte">
+          <span class="k-hl-metric-lbl">Solde du compte</span>
+          <strong class="k-hl-metric-main" data-btl-balance>—</strong>
+        </a>
+        <span class="k-hl-balance-rule" aria-hidden="true"></span>
+        <a class="k-hl-metric" href="/projet">
+          <span class="k-hl-metric-lbl">Revenus cumulés</span>
+          <strong class="k-hl-metric-sub" data-btl-income>—</strong>
+        </a>
+      </div>
+
+      <div class="k-hl-balance-actions">
+        <a class="k-hl-btn-depot" href="/recharger">
+          <svg class="k-hl-btn-svg" viewBox="0 0 220 74" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="k-hl-dep-fill" x1="8%" y1="0%" x2="94%" y2="100%">
+                <stop offset="0%" stop-color="#6b1186"/>
+                <stop offset="38%" stop-color="#3c034d"/>
+                <stop offset="76%" stop-color="#5d0e7c"/>
+                <stop offset="100%" stop-color="#962ad0"/>
+              </linearGradient>
+              <linearGradient id="k-hl-dep-hi" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="rgba(255,244,255,0.68)"/>
+                <stop offset="55%" stop-color="rgba(255,244,255,0.0)"/>
+              </linearGradient>
+            </defs>
+            <path d="M 42 8 C 76 3, 108 17, 140 15 C 168 13, 198 4, 211 22 C 221 36, 212 57, 190 64 C 162 72, 134 59, 104 63 C 68 68, 22 72, 9 50 C -1 33, 12 12, 42 8 Z" fill="url(#k-hl-dep-fill)" stroke="rgba(255,236,255,0.92)" stroke-width="2"/>
+            <path d="M 38 14 C 72 10, 106 21, 138 19 C 164 17, 190 11, 200 22 C 188 26, 162 28, 136 29 C 102 31, 68 25, 28 30 C 20 22, 26 16, 38 14 Z" fill="url(#k-hl-dep-hi)"/>
+          </svg>
+          <span class="k-hl-btn-inner">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.5m0 0-4.2-4.2M12 15l4.2-4.2M4 16.5v1.8A2.2 2.2 0 0 0 6.2 20.5h11.6a2.2 2.2 0 0 0 2.2-2.2v-1.8"/></svg>
+            <span>Dépôt</span>
+          </span>
+        </a>
+
+        <a class="k-hl-btn-retrait" href="/retrait">
+          <svg class="k-hl-btn-svg" viewBox="0 0 220 74" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="k-hl-ret-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.88)"/>
+                <stop offset="48%" stop-color="rgba(244,228,255,0.72)"/>
+                <stop offset="100%" stop-color="rgba(229,205,254,0.84)"/>
+              </linearGradient>
+            </defs>
+            <path d="M 38 10 C 74 3, 114 14, 152 10 C 184 7, 210 14, 214 34 C 218 54, 194 68, 158 66 C 120 64, 86 70, 48 66 C 16 62, 3 48, 7 32 C 11 18, 20 13, 38 10 Z" fill="url(#k-hl-ret-fill)" stroke="rgba(255,255,255,0.98)" stroke-width="2.2"/>
+          </svg>
+          <span class="k-hl-btn-inner">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4m0 0-4.2 4.2M12 4l4.2 4.2M4 16.5v1.8A2.2 2.2 0 0 0 6.2 20.5h11.6a2.2 2.2 0 0 0 2.2-2.2v-1.8"/></svg>
+            <span>Retrait</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <a class="k-hl-drones" href="/produits" aria-label="Drones sous-marins — Voir les drones">
+      <img class="k-hl-drones-art" src="/pages/assets/kraken/accueil-drones-glass.png" alt="Drone sous-marin KRAKEN" fetchpriority="high" decoding="async">
+      <div class="k-hl-drones-copy">
+        <h2>Drones<br>sous-marins</h2>
+        <span class="k-hl-drones-cta">
+          <span>Voir les drones</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <nav class="k-hl-quick-grid" aria-label="Actions rapides">
+      <a class="k-hl-tile k-hl-tile--pointage" href="/checkin">
+        <img class="k-hl-tile-art" src="/pages/assets/kraken/accueil-pointage-glass.png" alt="" aria-hidden="true" decoding="async">
+        <span>Pointage</span>
+      </a>
+      <a class="k-hl-tile k-hl-tile--aide" href="/service-client">
+        <img class="k-hl-tile-art" src="/pages/assets/kraken/accueil-aide-glass.png" alt="" aria-hidden="true" decoding="async">
+        <span>Aide</span>
+      </a>
+    </nav>
+
+    <a class="k-hl-member" href="/compte">
+      <img class="k-hl-member-art" src="/pages/assets/kraken/accueil-member-glass.png" alt="" aria-hidden="true" decoding="async">
+      <span class="k-hl-member-content">
+        <span class="k-hl-member-sep" aria-hidden="true"></span>
+        <span class="k-hl-member-label">Espace membre</span>
+        <svg class="k-hl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5"/></svg>
+      </span>
+    </a>
+  </main>
+
+  <nav class="k-hl-nav" aria-label="Navigation principale">
+    <div class="k-hl-nav-grid">
+      <div class="k-hl-nav-wing k-hl-nav-wing--left">
+        <img class="k-hl-wing-art" src="/pages/assets/kraken/accueil-wing-left.png" alt="" aria-hidden="true">
+        <a href="/accueil" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.6 8.5-7.1 8.5 7.1V19.6a1.2 1.2 0 0 1-1.2 1.2h-4.8v-5.6h-5v5.6H4.7a1.2 1.2 0 0 1-1.2-1.2v-9Z" fill="currentColor"/></svg>
+          <span>Accueil</span>
+          <i class="k-hl-active-dot" aria-hidden="true"></i>
+        </a>
+        <a href="/produits">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h2.2l2.3 10.4h10.4l2.1-7.4H6.4"/><circle cx="9.6" cy="19.2" r="1.4"/><circle cx="17" cy="19.2" r="1.4"/></svg>
+          <span>Produit</span>
+        </a>
+      </div>
+
+      <a class="k-hl-nav-center" href="/projet">
+        <span class="k-hl-orb">
+          <img src="/pages/assets/kraken/accueil-orb-crystal.png" alt="" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.4 8.6 4.3L12 12 3.4 7.7 12 3.4ZM3.4 12.1 12 16.4l8.6-4.3M3.4 16.4 12 20.7l8.6-4.3"/></svg>
+        </span>
+        <span>Mes produits</span>
+      </a>
+
+      <div class="k-hl-nav-wing k-hl-nav-wing--right">
+        <img class="k-hl-wing-art" src="/pages/assets/kraken/accueil-wing-right.png" alt="" aria-hidden="true">
+        <a href="/equipe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="8.2" r="2.9"/><circle cx="16.4" cy="9.4" r="2.3"/><path d="M3 19.6v-1.5a6.1 6.1 0 0 1 12.2 0v1.5m.4-5.2a4.6 4.6 0 0 1 5.4 4.5v.7"/></svg>
+          <span>Équipe</span>
+        </a>
+        <a href="/compte">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.8" r="3.6"/><path d="M4.8 19.8v-1.4a7.2 7.2 0 0 1 14.4 0v1.4"/></svg>
+          <span>Moi</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+</body>
+</html>

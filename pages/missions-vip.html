@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1668a8">
+  <title>Missions VIP — KRAKEN</title>
+  <link rel="stylesheet" href="/pages/missions-kraken.css?v=3">
+  <script src="/pages/missions.js?v=lumen-1" defer></script>
+</head>
+<body class="lumen-app-body k-ms" data-mission-kind="vip">
+  <main class="ms-stage">
+    <header class="ms-top">
+      <a class="ms-orb" href="/equipe" aria-label="Retour à l’équipe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6.500-6.500L5 12l6.500 6.500"/></svg></a>
+      <a class="ms-logo" href="/accueil" aria-label="KRAKEN"><strong>KRAKEN</strong><span>DRONES SOUS-MARINS</span></a>
+      <a class="ms-orb" href="/accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.500 10.800 8.500-7 8.500 7V20h-5.700v-5.500H9.200V20H3.500Z"/></svg></a>
+    </header>
+
+    <section class="ms-hero" aria-labelledby="page-title">
+      <img class="ms-drone" src="/pages/assets/kraken/drone-accueil-cutout.png" alt="" aria-hidden="true">
+      <p class="ms-eyebrow">CERCLE PATRIMONIAL VIP</p>
+      <h1 id="page-title">Missions VIP</h1>
+      <p class="ms-lead">Souscrivez aux drones VIP du catalogue KRAKEN et réclamez vos primes exclusives.</p>
+    </section>
+
+    <section class="ms-summary" aria-label="Total des récompenses réclamées">
+      <span class="ms-pearl" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="9" cy="6.500" rx="5.500" ry="2.500"/><path d="M3.500 6.500v8c0 1.400 2.500 2.500 5.500 2.500M3.500 10.500c0 1.400 2.500 2.500 5.500 2.500"/><ellipse cx="15" cy="13" rx="5.500" ry="2.500"/><path d="M9.500 13v5c0 1.400 2.500 2.500 5.500 2.500s5.500-1.100 5.500-2.500v-5"/></svg></span>
+      <div><span class="ms-summary-label">Récompenses réclamées</span><strong><b data-claimed-total>—</b> FCFA</strong></div>
+    </section>
+
+    <nav class="ms-tabs" aria-label="Catégories de missions">
+      <a class="ms-tab" href="/tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6.8 19v-1.4c0-2.4 2.3-4.1 5.2-4.1s5.2 1.7 5.2 4.1V19M5.500 7.500a2.200 2.200 0 1 0 0 4.400M18.500 7.500a2.200 2.200 0 1 1 0 4.400M2.500 18v-.600c0-1.600 1.200-2.800 3-3.100M21.500 18v-.600c0-1.600-1.200-2.800-3-3.100"/></svg><span>Invitations</span></a>
+      <a class="ms-tab is-active" href="/missions-vip" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17 2.500 8l5 3.500L12 5.500l4.500 6 5-3.500-1 9ZM4.500 20h15"/></svg><span>Achats VIP</span></a>
+    </nav>
+
+    <section aria-labelledby="milestones-title">
+      <header class="ms-head">
+        <p>ACQUISITIONS DRONES VIP</p>
+        <h2 id="milestones-title">Les paliers VIP</h2>
+        <span>PRIME DIRECTE</span>
+      </header>
+      <div class="mission-list" data-mission-list aria-live="polite" aria-busy="true"></div>
+      <div class="ms-error" data-mission-error role="alert" hidden>
+        <p data-error-copy>Impossible de charger les missions.</p>
+        <button type="button" data-retry>Réessayer</button>
+      </div>
+      <p class="ms-feedback" data-feedback role="status" aria-live="polite"></p>
+      <p class="ms-foot">Chaque récompense est créditée instantanément au solde, une seule fois par drone VIP acquis.</p>
+    </section>
+  </main>
+
+  <nav class="k-me-nav" aria-label="Navigation principale">
+    <div class="k-me-nav-bar">
+      <img class="k-me-nav-shell" src="/pages/assets/kraken/moi-nav-wave.png" alt="" aria-hidden="true">
+      <a href="/accueil">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m3.2 10.6 8.8-7.2 8.8 7.2V19.6a1.4 1.4 0 0 1-1.4 1.4h-4.9v-5.6h-5V21H4.6a1.4 1.4 0 0 1-1.4-1.4v-9Z"/>
+        </svg>
+        <span>Accueil</span>
+      </a>
+      <a href="/produits">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.8 4.2h2.5l2.3 10.2h10.5l2.1-7.4H6.4"/>
+          <circle cx="9.6" cy="19.3" r="1.5" fill="currentColor" stroke="none"/>
+          <circle cx="17" cy="19.3" r="1.5" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Produit</span>
+      </a>
+      <a href="/projet">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 3.2 8.8 4.4L12 12 3.2 7.6 12 3.2ZM3.2 12.1 12 16.5l8.8-4.4M3.2 16.5 12 20.9l8.8-4.4"/>
+        </svg>
+        <span>Mes produits</span>
+      </a>
+      <a href="/equipe" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9.2" cy="8.1" r="3"/>
+          <circle cx="16.6" cy="9.3" r="2.4"/>
+          <path d="M2.8 20v-1.6a6.3 6.3 0 0 1 12.6 0V20m.4-5.4a4.7 4.7 0 0 1 5.4 4.6v.8"/>
+        </svg>
+        <span>Équipe</span>
+      </a>
+      <a href="/compte">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="7.9" r="3.8"/>
+          <path d="M4.6 20.1v-1.5a7.4 7.4 0 0 1 14.8 0v1.5"/>
+        </svg>
+        <span>Moi</span>
+      </a>
+    </div>
+  </nav>
+</body>
+</html>

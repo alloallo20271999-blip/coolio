@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr" class="deposit-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F3EDE5">
+  <title>Paiement Wave — KRAKEN</title>
+  <script>if(new URLSearchParams(location.search).get("mode")!=="manual")document.documentElement.classList.add("payment-route-checking");</script>
+  <style>
+    html.payment-route-checking body>:not(.payment-route-loader){visibility:hidden!important}
+    .payment-route-loader{display:none}
+    html.payment-route-checking .payment-route-loader{position:fixed;inset:0;z-index:99999;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:#421024;color:#F3EDE5;font:600 16px/1.4 system-ui,sans-serif;text-align:center}
+    .payment-route-loader__spinner{width:32px;height:32px;border:3px solid rgb(243 237 229 / 30%);border-top-color:#BB887A;border-radius:50%;animation:payment-route-spin .8s linear infinite}
+    @keyframes payment-route-spin{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.payment-route-loader__spinner{animation:none}}
+  </style>
+  <script>if(new URLSearchParams(location.search).get("mode")==="manual"){document.documentElement.classList.add("kw-pending");setTimeout(function(){document.documentElement.classList.remove("kw-pending")},4000)}</script>
+  <style>html.kw-pending body{visibility:hidden}.kw-only{display:none}</style>
+  <link rel="stylesheet" href="/pages/kraken-wave.css?v=4">
+  <script src="/pages/kraken-wave.js?v=2" defer></script>
+  <script src="/pages/deposit-i18n.js?v=kw-1" defer></script>
+  <script src="/pages/sonarapay.js" defer></script>
+  <script src="/pages/saspay.js?v=automatic-customer-2" defer></script>
+  <script src="/pages/paynora.js" defer></script>
+  <script src="/pages/deposit-flow.js?v=kw-1" defer></script>
+</head>
+<body class="deposit-page deposit-page--operator lumen-app-body lumen-wave-page">
+  <div class="payment-route-loader" role="status" aria-live="polite">
+    <span class="payment-route-loader__spinner" aria-hidden="true"></span>
+    <span>Préparation du paiement…</span>
+  </div>
+  <script src="/pages/payment-clipboard.js"></script>
+  <script src="/pages/togo-merchant.js"></script>
+
+  <main class="kw-stage lumen-shell lumen-sub-shell lumen-wave-shell">
+    <header class="kw-header lumen-wave-topbar">
+      <a class="lumen-wave-brand" href="/accueil" aria-label="KRAKEN">
+        <svg class="lumen-wave-monogram" viewBox="0 0 42 40" fill="none" aria-hidden="true">
+          <path d="M4 37V22l12-5v20M16 37V8l12-4v33M28 37V19l10 4v14" stroke="#9B6E5C" stroke-width="2" stroke-linejoin="miter"/>
+        </svg>
+        <span class="lumen-wave-brand-sep" aria-hidden="true"></span>
+        <span class="lumen-wave-wordmark">
+          <strong>KRAKEN</strong>
+          <span>DRONES SOUS-MARINS</span>
+        </span>
+      </a>
+      <a class="kw-only kw-brand" href="/accueil" aria-label="KRAKEN"><svg class="kw-only kw-i kw-mark" viewBox="0 0 42 40" aria-hidden="true"><path d="M3 37V20l11-6v23M14 37V8l12-5v34M26 37V17l12 6v14"/></svg><i></i><span><strong>KRAKEN</strong><small>DRONES SOUS-MARINS</small></span></a>
+      <div class="lumen-wave-tools">
+        <button class="deposit-language lumen-wave-lang" type="button" data-deposit-language aria-label="Passer en anglais">
+          <span class="lumen-lang-ring" aria-hidden="true"></span>
+          <span>English</span>
+        </button>
+        <a class="deposit-close lumen-wave-close" href="/recharger" aria-label="Fermer et revenir à Dépôt">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="deposit-missing lumen-wave-missing" data-deposit-missing hidden role="alert">
+      <p>Votre montant de recharge n’a pas été sélectionné.</p>
+      <a href="/recharger">Retourner à Dépôt</a>
+    </div>
+
+    <div class="deposit-content lumen-wave-content" data-deposit-content>
+      <section class="kw-hero lumen-wave-hero" aria-labelledby="deposit-title">
+        <img class="lumen-wave-hero-img" src="/pages/assets/kraken/drone-accueil.png" alt="Drone sous-marin KRAKEN" fetchpriority="high" decoding="async">
+        <span class="deposit-timer lumen-wave-timer" aria-label="Temps restant pour terminer ce parcours">20:00</span>
+        <h2 class="kw-only kw-title"><span class="kw-only kw-line" data-i18n="kwPayment">Paiement</span><span class="kw-only kw-line" data-kw-operator>Wave</span></h2>
+        <svg class="kw-only kw-wave" viewBox="0 0 170 18" aria-hidden="true"><path d="M3 12C36 0 62 3 88 10S140 18 167 5"/></svg>
+        <svg class="kw-only kw-i kw-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg>
+        <div class="lumen-wave-stepped-cartouche">
+          <h1 id="deposit-title">Paiement<br>Wave</h1>
+        </div>
+      </section>
+
+      <div class="lumen-wave-body">
+        <div class="kw-amount lumen-wave-amount-row" aria-label="Montant sélectionné">
+          <svg class="kw-only kw-i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500 16.500 3a1.500 1.500 0 0 1 2 1.200l.500 3.300"/><rect x="2.500" y="7.500" width="19" height="14" rx="3"/><path d="M21.500 12H16a2.500 2.500 0 0 0 0 5h5.500"/></svg><span class="kw-amount-label" data-i18n="amount">Montant du paiement</span>
+          <span class="lumen-wave-amount-sep" aria-hidden="true"></span>
+          <strong class="lumen-wave-amount-val"><span data-deposit-amount>—</span></strong>
+        </div>
+
+        <section class="lumen-wave-section" aria-labelledby="wave-method-heading">
+          <h2 id="wave-method-heading" class="kw-label lumen-wave-label"><svg class="kw-only kw-i " viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9.500h20M5.500 15h5"/></svg><span data-i18n="kwMethod">Mode de paiement</span></h2>
+          <div class="deposit-operator-set">
+            <div class="deposit-operator-logos" hidden aria-hidden="true"></div>
+            <div class="deposit-operator-options lumen-wave-options" role="group" aria-label="Opérateur de paiement"></div>
+          </div>
+        </section>
+
+        <form id="deposit-operator-form" class="lumen-wave-form" novalidate>
+          <label class="kw-label lumen-wave-label" for="deposit-phone"><svg class="kw-only kw-i " viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.800"/><path d="M10.500 18.500h3"/></svg><span data-i18n="kwYourPhone">Votre numéro de paiement</span></label>
+          <div class="kw-field deposit-phone-wrap lumen-wave-phone-field">
+            <span class="deposit-country-flag" data-deposit-flag hidden aria-hidden="true"></span>
+            <span class="deposit-phone-prefix lumen-wave-prefix" data-deposit-prefix aria-hidden="true">+225</span>
+            <input class="deposit-phone-input" id="deposit-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Numéro à 10 chiffres" aria-describedby="deposit-phone-warning deposit-phone-status" required>
+          </div>
+          <div class="kw-help"><span class="kw-only kw-pearl">i</span>
+          <p class="deposit-form-warning lumen-wave-help" id="deposit-phone-warning">Saisissez les 10 chiffres de votre numéro Wave.</p></div>
+
+          <div class="deposit-orange-otp lumen-wave-otp" data-orange-otp hidden>
+            <label for="deposit-orange-otp" data-i18n="sonaraOtpLabel">Code temporaire de l’opérateur (pas votre PIN)</label>
+            <p data-i18n="orangeOtpHelp"></p>
+            <div class="narke-otp-field">
+              <input id="deposit-orange-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" pattern="[0-9]{4,12}" aria-describedby="deposit-phone-status">
+            </div>
+          </div>
+
+          <button class="kw-cta deposit-submit lumen-wave-submit lumen-pressable" type="submit">
+            <span data-submit-label>Soumettre</span>
+            <span class="lumen-wave-submit-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="deposit-form-status lumen-wave-status" id="deposit-phone-status" data-deposit-status role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

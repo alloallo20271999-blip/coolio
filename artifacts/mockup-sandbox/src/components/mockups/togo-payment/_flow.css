@@ -1,0 +1,13 @@
+/* Operator journey geometry. Payment states are rendered by the existing flow script. */
+body.ep-payment-page.deposit-page--operator .narke-payment-experience{grid-template-columns:minmax(230px,.72fr) minmax(470px,1.28fr);align-items:center}
+body.ep-payment-page.deposit-page--operator .narke-payment-intro{padding-top:0}
+body.ep-payment-page.deposit-page--operator .narke-payment-story{max-width:450px}
+body.ep-payment-page.deposit-page--operator .deposit-card{max-width:720px}
+body.ep-payment-page.deposit-page--operator .deposit-body{padding-top:14px}
+body.ep-payment-page.deposit-page--operator .deposit-amount-bar{margin-bottom:3px}
+body.ep-payment-page.deposit-page--operator .submit-rail{margin-top:20px;padding-top:15px;border-top:1px solid var(--ep-line)}
+body.ep-payment-page.deposit-page--operator .deposit-submit{margin-top:0}
+body.ep-payment-page.deposit-page--operator.narke-recovery .submit-rail{border-color:#e7bdc0}
+body.ep-payment-page.deposit-page--operator.narke-recovery .deposit-form-status:not(:empty){padding:12px;background:#fdf0ef;border-left:3px solid var(--ep-red)}
+@media(max-width:860px){body.ep-payment-page.deposit-page--operator .narke-payment-experience{grid-template-columns:1fr;align-items:start}}
+@media(max-width:540px){body.ep-payment-page.deposit-page--operator .deposit-body{padding-top:12px}body.ep-payment-page.deposit-page--operator .operator-block{padding-block:14px}}

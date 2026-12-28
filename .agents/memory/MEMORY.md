@@ -1,0 +1,16 @@
+- [Phone-only account flow](phone-only-auth.md) — No email/SMS or verified self-service recovery; administrator-assisted recovery requires fresh administrator authentication.
+- [Reference fidelity](reference-fidelity.md) — Match supplied screens closely; verify opened, signed-in states and use real vehicle photos, not screenshot backgrounds.
+- [Financial display semantics](financial-display-semantics.md) — Separate pending requests from settled funds; purchase cost is not income, and missing financial facts stay unknown.
+- [Administration import boundary](admin-import-boundary.md) — Keep supplied administration JavaScript unchanged; do not replace customer accounts or financial policy with imported defaults.
+- [Published constraint verification](published-constraint-verification.md) — Verify changed CHECK constraints in production; successful publishing alone did not synchronize them.
+- [Payment country policy](sonarapay-rollout.md) — Paynora serves all documented countries; only Wave CI is manual, with historical payment tracking preserved.
+- [Purchased-product income](product-income-policy.md) — Every 24h; existing purchases start at activation without earlier catchup; frozen terms and original expiry.
+- [Mockup screenshot routing](mockup-screenshot-routing.md) — Screenshot tools bypass the development-domain path proxy; use the sandbox workflow’s port.
+- [Python runtime](python-runtime.md) — Align the configured runtime with uv; publishing cannot rely on a development-only interpreter or runtime downloads.
+- [BTL frontend scope](ebike-frontend-scope.md) — Copy the supplied BTL screens, not just their colors; preserve backend terms and the existing administration.
+- [Brand observer idempotence](brand-observer-idempotence.md) — Guard attribute writes; identical rewrites can freeze dynamically inserted branded UI.
+- [Auth panel styling](auth-panel-styling.md) — Preserve reference artwork and real interactions; isolate overrides from the high-specificity shared form reset.
+- [Product likes](product-likes-policy.md) — Count accounts, not device-only favorites; do not invent totals or auto-attribute old shared-device favorites.
+- [SMSGate financial proof](smsgate-test-boundary.md) — SMS alone cannot authorize credit; any reconciliation extension needs independent financial proof and unambiguous attribution.
+- [Payment provider presentation](payment-provider-presentation.md) — No SasPay branding in customer payment screens or tracking addresses; retain verified provider records internally.
+- [SasPay sandbox boundary](saspay-sandbox-boundary.md) — Use the documented isolated sandbox host and account; a key prefix alone is not a no-charge guarantee.

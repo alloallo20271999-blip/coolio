@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e2d0f7">
+  <title>Mon équipe — KRAKEN</title>
+  <script src="/pages/team.js?v=kraken-3" defer></script>
+</head>
+<body class="lumen-app-body lumen-team-page k-eq-page">
+  <main class="k-eq-stage" data-team-page>
+    <!-- 06. En-tête KRAKEN avec 2 boutons sphériques cristallins -->
+    <header class="k-eq-topbar">
+      <a class="k-eq-orb-btn" href="/accueil" aria-label="Retour à l’accueil">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.5 12H5.5m5.5-5.5L5.5 12l5.5 5.5"/>
+        </svg>
+      </a>
+      <a class="k-eq-wordmark" href="/accueil" aria-label="KRAKEN — Drones sous-marins">
+        <strong>KRAKEN</strong>
+        <span>DRONES SOUS-MARINS</span>
+      </a>
+      <a class="k-eq-orb-btn" href="/notifications" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 9.2a6 6 0 0 0-12 0c0 6.5-2.6 7-2.6 8.6h17.2c0-1.6-2.6-2.1-2.6-8.6Z"/>
+          <path d="M10 20.6a2.3 2.3 0 0 0 4 0"/>
+        </svg>
+      </a>
+    </header>
+
+    <!-- 07 & 08. Composition Mon équipe : croissant cristallin imbriqué + grande pieuvre violette avec 3 personnages -->
+    <section class="k-eq-hero" aria-label="Résultats de votre équipe">
+      <img class="k-eq-hero-art" src="/pages/assets/kraken/equipe-hero-sculpt.png" alt="" aria-hidden="true" fetchpriority="high">
+      <div class="k-eq-crescent-copy" data-purpose="statistics-overview">
+        <h1>Mon équipe</h1>
+        <span class="k-eq-sep" aria-hidden="true"></span>
+        <div class="k-eq-members-stat">
+          <strong class="font-mono">—</strong><span data-team-member-unit> membres</span>
+        </div>
+        <span class="k-eq-sep" aria-hidden="true"></span>
+        <div class="k-eq-reward-stat">
+          <strong class="font-mono">— FCFA</strong>
+          <span>Récompenses cumulées</span>
+        </div>
+        <a class="k-eq-missions-btn" href="/tasks">
+          <span>Missions</span>
+          <svg viewBox="0 0 22 14" aria-hidden="true">
+            <path d="M2 7h17.5m-4.8-4.5L19.5 7l-4.8 4.5"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <p class="team-disclosure sr-only" data-revenue-note hidden>Le revenu indiqué est agrégé ; sa répartition par niveau n’est pas fournie.</p>
+
+    <!-- 09. Invitations — Sculpture liquide organique + drone avec enveloppe scellée -->
+    <section class="k-eq-invite" aria-label="Partager une invitation">
+      <img class="k-eq-invite-art" src="/pages/assets/kraken/equipe-invite-shell.png" alt="" aria-hidden="true">
+      <div class="k-eq-invite-copy">
+        <h2>Invitations</h2>
+        <div class="k-eq-code-pill">
+          <span data-referral-code>—</span>
+        </div>
+        <span class="sr-only" data-referral-link>—</span>
+        <div class="k-eq-copy-row">
+          <button class="k-eq-copy-btn" type="button" data-copy-value="link">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8.5" y="8.5" width="11" height="11" rx="2.4"/>
+              <path d="M15.5 8.5V6.6A2.1 2.1 0 0 0 13.4 4.5H6.6A2.1 2.1 0 0 0 4.5 6.6v6.8a2.1 2.1 0 0 0 2.1 2.1h1.9"/>
+            </svg>
+            <span data-copy-label>Copier le lien</span>
+          </button>
+          <button class="k-eq-copy-btn" type="button" data-copy-value="code">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8.5" y="8.5" width="11" height="11" rx="2.4"/>
+              <path d="M15.5 8.5V6.6A2.1 2.1 0 0 0 13.4 4.5H6.6A2.1 2.1 0 0 0 4.5 6.6v6.8a2.1 2.1 0 0 0 2.1 2.1h1.9"/>
+            </svg>
+            <span data-copy-label>Copier le code</span>
+          </button>
+        </div>
+        <p class="k-eq-status" data-team-status role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </section>
+
+    <!-- 10–12. Barème des commissions — Fleur de lotus en cristal à 3 pétales avec statistiques intégrées -->
+    <section class="k-eq-lotus-sec" aria-labelledby="lumen-commission-title">
+      <h2 id="lumen-commission-title" class="k-eq-section-title">Barème des commissions</h2>
+
+      <div class="k-eq-lotus-wrap">
+        <img class="k-eq-lotus-art" src="/pages/assets/kraken/equipe-lotus-crystal.png" alt="" aria-hidden="true">
+        <span class="k-eq-lotus-glow" aria-hidden="true"></span>
+
+        <article class="k-eq-petal k-eq-petal--left" aria-label="Commission Niveau 1">
+          <span class="k-eq-petal-lvl">Niveau 1</span>
+          <strong class="k-eq-petal-rate" data-lotus-rate="1">—</strong>
+          <span class="k-eq-petal-rule" aria-hidden="true"></span>
+          <span class="k-eq-petal-members" data-lotus-count="1">—</span>
+          <b class="k-eq-petal-reward" data-lotus-reward="1">—</b>
+        </article>
+
+        <article class="k-eq-petal k-eq-petal--center" aria-label="Commission Niveau 2">
+          <span class="k-eq-petal-lvl">Niveau 2</span>
+          <strong class="k-eq-petal-rate" data-lotus-rate="2">—</strong>
+          <span class="k-eq-petal-rule" aria-hidden="true"></span>
+          <span class="k-eq-petal-members" data-lotus-count="2">—</span>
+          <b class="k-eq-petal-reward" data-lotus-reward="2">—</b>
+        </article>
+
+        <article class="k-eq-petal k-eq-petal--right" aria-label="Commission Niveau 3">
+          <span class="k-eq-petal-lvl">Niveau 3</span>
+          <strong class="k-eq-petal-rate" data-lotus-rate="3">—</strong>
+          <span class="k-eq-petal-rule" aria-hidden="true"></span>
+          <span class="k-eq-petal-members" data-lotus-count="3">—</span>
+          <b class="k-eq-petal-reward" data-lotus-reward="3">—</b>
+        </article>
+      </div>
+
+      <p class="k-eq-lotus-note">Simulation sur le premier dépôt approuvé.</p>
+    </section>
+
+    <!-- 13 & 14. Mes filleuls — Surface cristalline ondulée + barre segmentée + cartes avec sphère avatar facettée -->
+    <section class="k-eq-filleuls team-members-inline" aria-labelledby="team-members-title">
+      <img class="k-eq-filleuls-art" src="/pages/assets/kraken/equipe-filleuls-shell.png" alt="" aria-hidden="true">
+      <div class="k-eq-filleuls-inner">
+        <div class="k-eq-filleuls-head">
+          <h2 id="team-members-title">Mes filleuls</h2>
+          <a class="k-eq-all-link" href="/mon-equipe">
+            <span>Tout voir</span>
+            <svg viewBox="0 0 20 14" aria-hidden="true">
+              <path d="M2 7h15m-4.2-4.2L17 7l-4.2 4.2"/>
+            </svg>
+          </a>
+        </div>
+
+        <nav class="k-eq-tabs" aria-label="Filtrer les filleuls par niveau">
+          <button class="k-eq-tab" type="button" data-team-level-tab="1" aria-selected="true">
+            <span class="sr-only" data-team-level-revenue>—</span>
+            <span>Niv. 1 (<span data-team-level-count="1">—</span>)</span>
+          </button>
+          <button class="k-eq-tab" type="button" data-team-level-tab="2" aria-selected="false">
+            <span class="sr-only" data-team-level-revenue>—</span>
+            <span>Niv. 2 (<span data-team-level-count="2">—</span>)</span>
+          </button>
+          <button class="k-eq-tab" type="button" data-team-level-tab="3" aria-selected="false">
+            <span class="sr-only" data-team-level-revenue>—</span>
+            <span>Niv. 3 (<span data-team-level-count="3">—</span>)</span>
+          </button>
+        </nav>
+
+        <section class="k-eq-member-list" data-team-members aria-live="polite"></section>
+        <p class="k-eq-more" data-team-detail-more hidden>Les 100 membres les plus récents de chaque niveau sont affichés.</p>
+        <div class="k-eq-empty" data-team-detail-empty hidden>
+          <strong>Aucun filleul dans ce niveau</strong>
+        </div>
+        <p class="k-eq-error" data-team-detail-error hidden role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 15. Navigation inférieure 3 pièces cristalline (ailes + sphère facettée, Équipe actif avec point) -->
+  <nav class="k-hl-nav" aria-label="Navigation principale">
+    <div class="k-hl-nav-grid">
+      <div class="k-hl-nav-wing k-hl-nav-wing--left">
+        <img class="k-hl-wing-art" src="/pages/assets/kraken/accueil-wing-left.png" alt="" aria-hidden="true">
+        <a href="/accueil">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.6 8.5-7.1 8.5 7.1V19.6a1.2 1.2 0 0 1-1.2 1.2h-4.8v-5.6h-5v5.6H4.7a1.2 1.2 0 0 1-1.2-1.2v-9Z"/></svg>
+          <span>Accueil</span>
+        </a>
+        <a href="/produits">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h2.2l2.3 10.4h10.4l2.1-7.4H6.4"/><circle cx="9.6" cy="19.2" r="1.5" fill="currentColor" stroke="none"/><circle cx="17" cy="19.2" r="1.5" fill="currentColor" stroke="none"/></svg>
+          <span>Produit</span>
+        </a>
+      </div>
+
+      <a class="k-hl-nav-center" href="/projet">
+        <span class="k-hl-orb">
+          <img src="/pages/assets/kraken/accueil-orb-crystal.png" alt="" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.4 8.6 4.3L12 12 3.4 7.7 12 3.4ZM3.4 12.1 12 16.4l8.6-4.3M3.4 16.4 12 20.7l8.6-4.3"/></svg>
+        </span>
+        <span>Mes produits</span>
+      </a>
+
+      <div class="k-hl-nav-wing k-hl-nav-wing--right">
+        <img class="k-hl-wing-art" src="/pages/assets/kraken/accueil-wing-right.png" alt="" aria-hidden="true">
+        <a href="/equipe" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="8.2" r="2.9"/><circle cx="16.4" cy="9.4" r="2.3"/><path d="M3 19.6v-1.5a6.1 6.1 0 0 1 12.2 0v1.5m.4-5.2a4.6 4.6 0 0 1 5.4 4.5v.7"/></svg>
+          <span>Équipe</span>
+          <i class="k-hl-active-dot" aria-hidden="true"></i>
+        </a>
+        <a href="/compte">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.8" r="3.6"/><path d="M4.8 19.8v-1.4a7.2 7.2 0 0 1 14.4 0v1.4"/></svg>
+          <span>Moi</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+</body>
+</html>

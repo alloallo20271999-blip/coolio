@@ -1,0 +1,117 @@
+/* Manual reference screens must not inherit the former sports-payment theme. */
+.oep.deposit-page--operator,
+.oep.deposit-page--confirmation { background:#096e32!important; }
+.oep:is(.deposit-page--operator,.deposit-page--confirmation) :is(button,input,p,label,strong,time,small,span,h2,h3,a,div) {
+  font-family:Arial,Helvetica,sans-serif;
+}
+.oep:is(.deposit-page--operator,.deposit-page--confirmation) .oep-page {
+  width:min(100%,480px);box-sizing:border-box;margin:0 auto!important;
+  padding:28px 16px 32px!important;background:#096e32!important;
+}
+.oep:is(.deposit-page--operator,.deposit-page--confirmation) .deposit-card {
+  border:0!important;border-radius:17px!important;box-shadow:none!important;
+}
+.oep.deposit-page--operator .deposit-card { background:#fffffc!important; }
+.oep:is(.deposit-page--operator,.deposit-page--confirmation) .deposit-amount-bar {
+  display:flex!important;align-items:center;justify-content:space-between;
+  gap:9px;min-height:68px;padding:12px 16px!important;border:0!important;
+  border-radius:14px!important;background:#075d2e!important;box-shadow:none!important;
+}
+.oep.deposit-page--operator .deposit-amount-label {
+  padding:8px 12px!important;border-radius:20px;background:#ffdb12!important;
+  color:#4f441c!important;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0;
+}
+.oep:is(.deposit-page--operator,.deposit-page--confirmation) .deposit-amount-value {
+  padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;color:white!important;font-size:25px!important;font-weight:700;
+}
+.oep.deposit-page--operator .deposit-body { padding:16px!important; }
+.oep.deposit-page--operator .deposit-section-title {
+  margin:0 0 14px!important;color:#20292f!important;font-size:16px;font-weight:700;line-height:1.5;
+}
+.oep.deposit-page--operator .deposit-operator-options { display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:11px; }
+.oep.deposit-page--operator .deposit-operator-choice {
+  position:relative;padding:0!important;border:0!important;border-radius:13px!important;background:#fff!important;
+  box-shadow:0 3px 8px #0002!important;overflow:hidden;
+}
+.oep.deposit-page--operator .deposit-operator-choice:has(.deposit-operator[aria-pressed="true"]) {
+  border:0!important;background:#c82e30!important;box-shadow:0 3px 9px #c82e3044!important;
+}
+.oep.deposit-page--operator .deposit-operator {
+  min-height:82px!important;border:0!important;border-radius:0!important;margin:0!important;
+  padding:12px 16px!important;box-shadow:none!important;
+  background:transparent!important;transform:none!important;
+}
+.oep.deposit-page--operator .deposit-operator-name { font-size:16px!important;line-height:1.35; }
+.oep.deposit-page--operator .deposit-operator-choice:has(.deposit-default-tag) .deposit-operator { min-height:112px!important;padding-top:38px!important; }
+.oep.deposit-page--operator .deposit-default-tag {
+  position:absolute;z-index:2;top:11px;left:15px;padding:6px 10px;
+  border-radius:18px;background:#ffdc12;color:#765615;font-size:11px;font-weight:700;pointer-events:none;
+}
+.oep.deposit-page--operator .deposit-operator .operator-logo { position:static!important;transform:none!important;flex:none;width:43px!important;height:43px!important;border-radius:4px!important; }
+.oep.deposit-page--operator .deposit-operator[aria-pressed="true"] { color:white!important; }
+.oep.deposit-page--operator .deposit-operator[aria-pressed="false"] { color:#15191f!important; }
+.oep.deposit-page--operator .deposit-operator[aria-pressed="true"] .deposit-check {
+  color:#9b6f0b!important;background:#ffdf10!important;border:2px solid #ffdf10!important;
+}
+.oep.deposit-page--operator .deposit-operator[aria-pressed="false"] .deposit-check {
+  color:transparent!important;background:transparent!important;border:2px solid #d7d9da!important;
+}
+.oep.deposit-page--operator .deposit-operator[aria-pressed="false"] .deposit-check svg { stroke:transparent!important; }
+.oep.deposit-page--operator .deposit-phone-wrap { border:1px solid #83a396!important;border-radius:3px!important;background:#f8fbf8!important;box-shadow:none!important; }
+.oep.deposit-page--operator .deposit-phone-prefix { border-radius:0!important;background:transparent!important;font-size:16px; }
+.oep.deposit-page--operator .deposit-phone-label { font-size:14px;font-weight:500; }
+.oep.deposit-page--operator .deposit-submit {
+  min-height:47px!important;margin-top:18px!important;border:0!important;
+  border-radius:0!important;box-shadow:0 3px 6px #0002!important;font-size:16px;font-weight:600;
+}
+.oep.deposit-page--operator .deposit-submit:not(:disabled) { color:white!important;background:#08682f!important; }
+.oep.deposit-page--operator .deposit-submit:disabled { background:#d4dfd6!important;color:#677268!important; }
+.oep.deposit-page--confirmation :is(.deposit-card,.deposit-content,.deposit-body) { background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important; }
+.oep.deposit-page--confirmation .deposit-details {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+  padding:17px 16px!important;border-radius:16px;background:#fffffc!important;
+}
+.oep.deposit-page--confirmation .deposit-detail-card {
+  position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;min-height:0!important;height:auto!important;align-items:start!important;
+  gap:6px!important;margin:0!important;padding:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.oep.deposit-page--confirmation .deposit-detail-label {
+  grid-column:1/-1!important;grid-row:1!important;padding:0!important;margin:0!important;
+  color:#4f5855!important;font-size:15px!important;font-weight:600;text-align:left;
+}
+.oep.deposit-page--confirmation .deposit-detail-value {
+  grid-column:1/-1!important;grid-row:2!important;display:block!important;min-width:0;
+  min-height:42px;box-sizing:border-box;padding:12px 46px 12px 13px!important;
+  border:0!important;border-radius:14px!important;background:#ffdb12!important;
+  color:#6a4920!important;font-size:15px!important;line-height:1.35;text-align:left;overflow-wrap:anywhere;
+}
+.oep.deposit-page--confirmation .deposit-merchant-code .deposit-detail-value { padding-right:13px!important; }
+.oep.deposit-page--confirmation .deposit-details .deposit-copy {
+  position:absolute!important;right:8px!important;bottom:7px!important;display:grid!important;
+  top:auto!important;left:auto!important;transform:none!important;
+  place-items:center;width:30px!important;height:30px!important;min-height:0!important;
+  padding:6px!important;border:0!important;border-radius:5px!important;
+  color:#76501e!important;background:transparent!important;box-shadow:none!important;
+}
+.oep.deposit-page--confirmation .deposit-details .deposit-copy svg { width:17px;height:17px; }
+.oep.deposit-page--confirmation .deposit-ussd-card {
+  margin:15px 0 0!important;padding:17px 16px!important;border:0!important;
+  border-radius:16px!important;background:#fffffc!important;box-shadow:none!important;
+}
+.oep.deposit-page--confirmation .deposit-ussd-heading { font-size:17px!important;font-weight:600;color:#957329!important; }
+.oep.deposit-page--confirmation .deposit-ussd-actions { gap:12px; }
+.oep.deposit-page--confirmation .deposit-action {
+  min-height:38px!important;border:0!important;border-radius:7px!important;
+  color:#fff!important;background:#096b32!important;box-shadow:none!important;font-size:14px;
+}
+.oep.deposit-page--confirmation :is(.deposit-validation,.deposit-payer-card) {
+  margin-top:15px!important;padding:16px!important;border-radius:15px!important;background:#fffffc!important;
+}
+@media(max-width:360px) {
+  .oep:is(.deposit-page--operator,.deposit-page--confirmation) .oep-page { padding-inline:12px!important; }
+  .oep:is(.deposit-page--operator,.deposit-page--confirmation) .deposit-amount-value { font-size:21px!important; }
+  .oep.deposit-page--operator .deposit-amount-label { padding:7px 9px!important;font-size:9px; }
+}

@@ -1,0 +1,799 @@
+/* Non-Togo merchant flow: visual match for the supplied yellow/charcoal references.
+   Load after narke-payment.css, deposit-flow.css and iveco-confirmation.css. */
+
+body.merchant-reference-page {
+  --merchant-yellow: #fdcc06;
+  --merchant-yellow-deep: #f6c400;
+  --merchant-ink: #353535;
+  --merchant-inset: #3e3e3e;
+  --merchant-muted: #6d6d6d;
+  --merchant-red: #d85d4e;
+  min-height: 100dvh;
+  background: var(--merchant-yellow) !important;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+}
+
+body.merchant-reference-page .narke-payment-scene {
+  min-height: 100dvh;
+  background: var(--merchant-yellow);
+}
+
+body.merchant-reference-page .narke-payment-topbar,
+body.merchant-reference-page .narke-payment-intro,
+body.merchant-reference-page .narke-payment-footer,
+body.merchant-reference-page .form-step-label,
+body.merchant-reference-page .card-overline,
+body.merchant-reference-page .deposit-brand {
+  display: none !important;
+}
+
+body.merchant-reference-page .narke-payment-experience {
+  display: block;
+  width: min(440px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(72px, 17vh, 114px) 0 24px;
+}
+
+body.merchant-reference-page .deposit-card {
+  position: relative;
+  max-width: none;
+  overflow: visible;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgb(109 82 0 / 13%);
+  animation: none;
+}
+
+body.merchant-reference-page .deposit-card::before {
+  display: none;
+}
+
+body.merchant-reference-page .deposit-card-header,
+body.merchant-reference-page .deposit-confirmation-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 66px;
+  gap: 10px;
+  padding: 12px 17px;
+  border: 0;
+  background: transparent;
+}
+
+body.merchant-reference-page .deposit-card-header > div:first-child {
+  display: none;
+}
+
+body.merchant-reference-page .deposit-heading-tools {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+}
+
+body.merchant-reference-page .deposit-timer {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 13%);
+  color: #d9b300;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+body.merchant-reference-page .deposit-language {
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--merchant-yellow);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+body.merchant-reference-page .deposit-language::before {
+  content: "◎";
+  margin-right: 7px;
+  font-size: 15px;
+}
+
+body.merchant-reference-page .deposit-close {
+  position: fixed;
+  z-index: 5;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #253546;
+  color: #fff;
+  font-size: 21px;
+  line-height: 1;
+}
+
+body.merchant-reference-page .deposit-body {
+  padding: 0 17px 22px;
+  color: var(--merchant-ink);
+}
+
+/* Operator and phone entry */
+body.merchant-reference-page .deposit-amount-bar {
+  min-height: 62px;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 5px;
+  background: #f4f5f7;
+}
+
+body.merchant-reference-page .deposit-amount-label {
+  color: #64666a;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+body.merchant-reference-page .deposit-amount-value {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid #e3e4e7;
+  border-radius: 5px;
+  color: #cfad00;
+  font: 700 14px "DM Sans", sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+body.merchant-reference-page .operator-block {
+  padding: 17px 0 7px;
+}
+
+body.merchant-reference-page .deposit-section-title {
+  margin: 0 0 12px;
+  color: #cfb000;
+  font: 700 16px/1.35 "DM Sans", sans-serif;
+}
+
+body.merchant-reference-page .deposit-operator-set {
+  position: relative;
+}
+
+body.merchant-reference-page .deposit-operator-options {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 9px;
+  align-items: end;
+  padding-top: 0;
+}
+
+body.merchant-reference-page .deposit-operator-choice {
+  min-width: 0;
+  padding-top: 60px;
+}
+
+body.merchant-reference-page .deposit-operator {
+  position: relative;
+  min-height: 57px;
+  justify-content: center;
+  padding: 17px 10px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: #f99a32;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  transition: filter .16s ease, transform .16s ease;
+}
+
+body.merchant-reference-page .deposit-operator[data-brand="mtn"] { background: #ffcc05; }
+body.merchant-reference-page .deposit-operator[data-brand="orange"] { background: #ff922b; }
+body.merchant-reference-page .deposit-operator[data-brand="moov"] { background: #1884ba; }
+
+body.merchant-reference-page .deposit-operator:hover {
+  filter: brightness(.96);
+}
+
+body.merchant-reference-page .deposit-operator[aria-pressed="true"] {
+  background: #ffcc05;
+  box-shadow: inset 0 -3px rgb(170 130 0 / 22%);
+}
+
+body.merchant-reference-page .deposit-operator .operator-logo {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  display: grid;
+  width: 56px;
+  height: 49px;
+  place-items: center;
+  padding: 3px;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: 0 2px 7px rgb(0 0 0 / 9%);
+}
+
+body.merchant-reference-page .deposit-operator .operator-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+body.merchant-reference-page .deposit-operator .operator-logo-fallback {
+  font-size: 9px;
+}
+
+body.merchant-reference-page .deposit-check {
+  top: 5px;
+  right: 6px;
+  color: #e7c23e;
+  background: white;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px #0002;
+  text-align: center;
+  font-size: 18px;
+}
+
+body.merchant-reference-page #deposit-operator-form {
+  padding-top: 9px;
+}
+
+body.merchant-reference-page .deposit-phone-label {
+  display: none;
+}
+
+body.merchant-reference-page .deposit-phone-wrap {
+  min-height: 62px;
+  padding: 5px 8px 5px 11px;
+  border: 2px solid #e5d574;
+  border-radius: 5px;
+  background: #fff;
+}
+
+body.merchant-reference-page .deposit-country-flag {
+  display: none;
+}
+
+body.merchant-reference-page .deposit-phone-prefix {
+  min-height: 39px;
+  align-self: center;
+  margin: 0;
+  padding: 0 11px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f4f4f4;
+  color: #666;
+  font-size: 15px;
+}
+
+body.merchant-reference-page .deposit-phone-wrap:focus-within {
+  border-color: #cfad00;
+}
+
+body.merchant-reference-page .deposit-phone-input {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #454545 !important;
+  font-size: 16px !important;
+}
+
+body.merchant-reference-page .deposit-phone-input::placeholder {
+  color: #d0b326 !important;
+  opacity: 1;
+}
+
+body.merchant-reference-page .deposit-form-warning {
+  margin: 12px 0 0;
+  color: var(--merchant-red);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+body.merchant-reference-page .deposit-orange-otp {
+  border-color: var(--merchant-red);
+  border-radius: 4px;
+}
+
+body.merchant-reference-page .submit-rail {
+  margin-top: 21px;
+  padding: 0;
+  border: 0;
+}
+
+body.merchant-reference-page .deposit-submit {
+  min-height: 49px;
+  justify-content: center;
+  margin: 0;
+  border-radius: 2px;
+  background: var(--merchant-yellow);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 22%);
+  color: #fff;
+  text-align: center;
+  font-size: 16px;
+}
+
+body.merchant-reference-page .deposit-submit:hover {
+  background: #efbd00;
+}
+
+body.merchant-reference-page .deposit-submit > span:last-child {
+  display: none;
+}
+
+body.merchant-reference-page .deposit-form-status {
+  color: var(--merchant-ink);
+}
+body.merchant-reference-page.ep-payment-page.deposit-page--operator .deposit-body { padding-top: 0; }
+body.merchant-reference-page.ep-payment-page.deposit-page--operator .operator-block { padding:17px 0 7px; }
+body.merchant-reference-page.ep-payment-page.deposit-page--operator .submit-rail { padding-top:0; border:0; margin-top:25px; }
+body.merchant-reference-page .deposit-form-status:empty { display:none; }
+
+/* Confirmation: full yellow field with stacked charcoal transfer panels. */
+body.merchant-reference-page.deposit-page--confirmation .narke-payment-experience {
+  width: min(440px, calc(100% - 32px));
+  padding: 0 0 24px;
+}
+body.merchant-reference-page.deposit-page--confirmation { --merchant-yellow:#fdc906; }
+body.merchant-reference-page.deposit-page--confirmation .deposit-confirmation-header { padding-right:45px; }
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-card {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-confirmation-header {
+  min-height: 68px;
+  justify-content: space-between;
+  padding: 8px 0 11px;
+  background: var(--merchant-yellow);
+}
+
+body.merchant-reference-page.deposit-page--confirmation .signature-operator {
+  flex: 0 1 auto;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .signature-operator-logo {
+  width: 130px;
+  height: 48px;
+  background: transparent;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-selected-operator {
+  display: none;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-timer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 8px;
+  background: transparent;
+  box-shadow: none;
+  color: #252525;
+  font-size: 21px;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-language {
+  min-height: 38px;
+  margin-left: auto;
+  padding-inline: 12px;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-body {
+  padding: 0;
+  color: #fff;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-details,
+body.merchant-reference-page.deposit-page--confirmation .deposit-ussd-card,
+body.merchant-reference-page.deposit-page--confirmation .deposit-validation,
+body.merchant-reference-page.deposit-page--confirmation .deposit-payer-card,
+body.merchant-reference-page.deposit-page--confirmation .deposit-notice {
+  border: 0;
+  border-radius: 5px;
+  background: var(--merchant-ink);
+  color: #fff;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0 0 17px;
+  padding: 8px 10px;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-detail-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  padding: 6px 0;
+  background: transparent;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-detail-label {
+  grid-column: auto;
+  color: #fff;
+  font-size: 17px;
+  letter-spacing: .035em;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-detail-value {
+  display: block;
+  min-height: 44px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: var(--merchant-inset);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-detail-card > .deposit-copy {
+  display: none;
+}
+body.merchant-reference-page.deposit-page--confirmation .deposit-detail-card.wave-merchant-account {
+  grid-template-columns:minmax(0,1fr) auto;column-gap:9px;align-items:center;
+}
+body.merchant-reference-page.deposit-page--confirmation .wave-merchant-account .deposit-detail-label {
+  grid-column:1 / -1;
+}
+body.merchant-reference-page.deposit-page--confirmation .wave-merchant-account .deposit-detail-value {
+  grid-column:1;grid-row:2;
+}
+body.merchant-reference-page.deposit-page--confirmation .wave-merchant-account > .deposit-copy {
+  grid-column:2;grid-row:2;display:inline-flex;align-items:center;justify-content:center;
+  align-self:stretch;min-width:64px;min-height:44px;width:auto;margin:0;padding:8px 12px;
+  border:1px solid #a8dfed;border-radius:9px;background:#e2f6fc;color:#09536d;
+  font:700 13px/1.3 "DM Sans",sans-serif;cursor:pointer;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-ussd-card,
+body.merchant-reference-page.deposit-page--confirmation .deposit-validation {
+  margin: 0 0 17px;
+  padding: 17px;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-ussd-heading,
+body.merchant-reference-page.deposit-page--confirmation .deposit-validation-title {
+  margin: 0 0 10px;
+  color: #fff;
+  font: 500 18px/1.4 "DM Sans", sans-serif;
+  letter-spacing: .01em;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-ussd-instructions,
+body.merchant-reference-page.deposit-page--confirmation .deposit-ussd-note,
+body.merchant-reference-page.deposit-page--confirmation .deposit-validation-status {
+  margin: 0 0 11px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .signature-code-wrap {
+  min-height: 44px;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: var(--merchant-inset);
+  color: #fff;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-ussd-code {
+  color: #fff;
+  font: 400 16px/1.4 "DM Sans", sans-serif;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .signature-code-wrap .deposit-inline-copy {
+  display: none;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-ussd-actions {
+  gap: 9px;
+  margin: 11px 0 12px;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-action {
+  min-height: 36px;
+  justify-content: center;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--merchant-yellow);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-action[aria-disabled="true"],
+body.merchant-reference-page.deposit-page--confirmation .deposit-action:disabled {
+  opacity: .62;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-ussd-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .merchant-reference-instructions {
+  margin: 10px 0 0;
+  padding-left: 0;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.8;
+}
+body.merchant-reference-page.deposit-page--confirmation .merchant-reference-instructions p { margin: 7px 0; }
+body.merchant-reference-page.deposit-page--confirmation .deposit-ussd-instructions:not([data-manual-transfer]),
+body.merchant-reference-page.deposit-page--confirmation .deposit-ussd-note,
+body.merchant-reference-page.deposit-page--confirmation .deposit-validation-status[data-i18n="manualDetails"] { display: none; }
+
+body.merchant-reference-page.deposit-page--confirmation .merchant-reference-instructions li + li {
+  margin-top: 1px;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-validation {
+  padding: 11px;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-validation > :is(.form-step-label, h2) {
+  display: none;
+}
+
+body.merchant-reference-page.deposit-page--confirmation [data-merchant-result-help] {
+  margin: 0 0 11px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--merchant-inset);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-validation .deposit-result {
+  min-height: 57px;
+  justify-content: center;
+  margin: 0;
+  border-radius: 5px;
+  background: var(--merchant-yellow);
+  color: #fff;
+  font-size: 20px;
+  text-align: center;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-result:disabled {
+  opacity: .7;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-result-message {
+  color: #fff;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-payer-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: flex-start;
+  margin: 0 0 8px;
+  padding: 12px;
+}
+body.merchant-reference-page .merchant-phone-warning { grid-column:1/-1; margin:0; color:var(--merchant-red); font-size:15px; line-height:1.5; }
+
+/* Wave Côte d’Ivoire: sober app-transfer information when no valid USSD is configured. */
+body.merchant-reference-page.deposit-page--confirmation .deposit-ussd-card.wave-transfer-info {
+  display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;row-gap:6px;
+  padding:16px;border:1px solid #c5e7ef;border-left:3px solid #159bc3;
+  border-radius:12px;background:#effaff;color:#304f63;
+}
+body.merchant-reference-page.deposit-page--confirmation .wave-transfer-info .wave-info-icon {
+  grid-column:1;grid-row:1 / span 2;display:grid;place-items:center;
+  width:30px;height:30px;border-radius:9px;background:#dcf2fa;color:#096d8c;
+}
+body.merchant-reference-page.deposit-page--confirmation .wave-info-icon svg { width:20px;height:20px; }
+body.merchant-reference-page.deposit-page--confirmation .wave-transfer-info [data-ussd-heading] {
+  grid-column:2;align-self:center;margin:0;color:#17485f;
+  font-size:14px;font-weight:700;line-height:1.45;letter-spacing:0;
+}
+body.merchant-reference-page.deposit-page--confirmation .wave-transfer-info [data-manual-transfer] {
+  grid-column:2;margin:0;color:#304f63;font-size:14px;line-height:1.65;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-payer-label {
+  margin-bottom: 4px;
+  color: #ddd;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-payer-value {
+  display: block;
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: .12em;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-modify {
+  flex: none;
+  padding: 7px 0 7px 9px;
+  color: var(--merchant-yellow);
+  font-size: 12px;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-modify::before {
+  content: "▣";
+  margin-right: 5px;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-notice {
+  margin: 0 0 16px;
+  padding: 12px;
+  color: #f1f1f1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-notice strong {
+  color: #fff;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-notice:empty {
+  display: none;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-missing {
+  color: var(--merchant-ink);
+}
+
+body.merchant-reference-page.deposit-page--confirmation .sonara-panel {
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 5px;
+  background: var(--merchant-ink);
+  color: #fff;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .sonara-nonsuccess h2,
+body.merchant-reference-page.deposit-page--confirmation .sonara-success h1 {
+  color: #fff;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .sonara-status-message,
+body.merchant-reference-page.deposit-page--confirmation .sonara-safety,
+body.merchant-reference-page.deposit-page--confirmation .sonara-nonsuccess > p:not(.sonara-status-message) {
+  color: #eee;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .sonara-amount-line {
+  border-color: #575757;
+  color: #ddd;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .sonara-amount-line strong {
+  color: #fff;
+}
+
+body.merchant-reference-page.deposit-page--confirmation .deposit-result,
+body.merchant-reference-page.deposit-page--confirmation .sonara-nonsuccess > p > a,
+body.merchant-reference-page.deposit-page--confirmation .narke-support-link {
+  border-radius: 5px;
+}
+
+/* Accessible keyboard cue, while keeping the phone entry visually unoutlined. */
+body.merchant-reference-page :is(button, a, input):focus-visible {
+  outline: 3px solid #263849;
+  outline-offset: 3px;
+}
+
+body.merchant-reference-page .deposit-phone-input:focus-visible {
+  outline: 0 !important;
+  box-shadow: inset 0 -2px #a78d00 !important;
+}
+
+@layer form-controls {
+  html body.merchant-reference-page #deposit-operator-form .deposit-phone-wrap,
+  html body.merchant-reference-page #deposit-operator-form .deposit-phone-wrap:focus-within {
+    border: 2px solid #e5d574 !important;
+    border-radius:5px!important;
+    background:white!important;
+  }
+  html body.merchant-reference-page #deposit-operator-form #deposit-phone {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    color: #454545 !important;
+    -webkit-text-fill-color: #454545 !important;
+    font-size: 16px !important;
+  }
+
+  html body.merchant-reference-page #deposit-operator-form #deposit-phone:focus-visible {
+    box-shadow: inset 0 -2px #a78d00 !important;
+    background-color: transparent !important;
+  }
+  html body.merchant-reference-page #deposit-operator-form #deposit-phone::placeholder {
+    color:#d0b326!important;
+    -webkit-text-fill-color:#d0b326!important;
+  }
+}
+
+@media (max-width: 540px) {
+  body.merchant-reference-page .narke-payment-experience {
+    width: calc(100% - 32px);
+    padding-top: clamp(72px, 17vh, 114px);
+  }
+
+  body.merchant-reference-page .deposit-card-header {
+    min-height: 72px;
+    padding-inline: 17px;
+  }
+
+  body.merchant-reference-page .deposit-body {
+    padding: 0 17px 22px;
+  }
+
+  body.merchant-reference-page .deposit-operator-options {
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  }
+
+  body.merchant-reference-page.deposit-page--confirmation .narke-payment-experience {
+    width: calc(100% - 36px);
+    padding-top: 0;
+  }
+
+  body.merchant-reference-page.deposit-page--confirmation .deposit-confirmation-header {
+    min-height: 68px;
+    padding: 7px 45px 10px 0;
+  }
+
+  body.merchant-reference-page.deposit-page--confirmation .signature-operator-logo {
+    width: 120px;
+    height: 45px;
+  }
+
+  body.merchant-reference-page.deposit-page--confirmation .deposit-ussd-actions {
+    flex-direction: row;
+  }
+
+  body.merchant-reference-page.deposit-page--confirmation .deposit-action {
+    min-width: 0;
+    font-size: 15px;
+  }
+}
+@media (max-width:380px) {
+  body.merchant-reference-page.deposit-page--confirmation .signature-operator-logo { width:80px; }
+  body.merchant-reference-page.deposit-page--confirmation .deposit-language { padding:6px; font-size:11px; }
+  body.merchant-reference-page.deposit-page--confirmation .deposit-language::before { display:none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.merchant-reference-page *,
+  body.merchant-reference-page *::before,
+  body.merchant-reference-page *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

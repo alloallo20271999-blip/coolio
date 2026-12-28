@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap');
+
+:root {
+  --k-abyss: #041339;
+  --k-ocean: #07377f;
+  --k-luminous-blue: #287bd8;
+  --k-violet-deep: #430653;
+  --k-amethyst: #72009d;
+  --k-violet-electric: #a82bed;
+  --k-lavender: #dcc5ff;
+  --k-nacre: #f6e9ff;
+  --k-rose-crystal: #ffd9f5;
+  --k-white: #ffffff;
+  --k-plum: #460b35;
+  --k-plum-muted: #5c2752;
+  --k-ruby: #c9184a;
+  --k-ruby-deep: #7a092b;
+  --k-font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --k-font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --k-font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.kraken-screen {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  min-height: 780px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  font-family: var(--k-font-sans);
+  color: var(--k-plum);
+  background:
+    radial-gradient(ellipse 110% 35% at 50% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(236, 220, 255, 0.45) 45%, transparent 100%),
+    radial-gradient(ellipse 90% 50% at 15% 45%, rgba(210, 185, 255, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 90% 50% at 88% 65%, rgba(196, 165, 252, 0.52) 0%, transparent 68%),
+    linear-gradient(180deg, #ede1ff 0%, #dfd0fb 35%, #d6c2f9 72%, #cbb4f5 100%);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+.kraken-screen * {
+  box-sizing: border-box;
+}
+
+.kraken-screen--ocean-top {
+  background:
+    radial-gradient(ellipse 120% 24% at 50% 0%, rgba(255, 255, 255, 0.65) 0%, rgba(196, 214, 255, 0.4) 36%, transparent 72%),
+    linear-gradient(180deg, #c9d8ff 0%, #4b74d1 12%, #0d3a8a 24%, #1a4ca1 32%, #9db2f2 38%, #c7bbfa 45%, #d7c7fc 75%, #c5b0f7 100%);
+}
+
+.kraken-screen--pointage {
+  background:
+    radial-gradient(ellipse 120% 22% at 50% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(173, 214, 255, 0.45) 40%, transparent 75%),
+    linear-gradient(180deg, #c3ddff 0%, #1d5bb8 16%, #062564 38%, #0a3178 58%, #3c65b8 72%, #a6b0f5 86%, #d5c5fc 100%);
+}
+
+/* Shimmering caustic light rays overlay */
+.kraken-caustics {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.42) 0%, transparent 18%, rgba(255, 255, 255, 0.24) 26%, transparent 40%),
+    linear-gradient(52deg, transparent 15%, rgba(255, 224, 252, 0.28) 32%, transparent 48%, rgba(255, 255, 255, 0.28) 64%, transparent 78%);
+  animation: krakenRays 10s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+.kraken-brand-title {
+  font-family: var(--k-font-display);
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: var(--k-plum);
+  line-height: 1.05;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.kraken-brand-sub {
+  font-family: var(--k-font-sans);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  font-size: 7.5px;
+  color: var(--k-plum);
+  opacity: 0.88;
+  text-transform: uppercase;
+}
+
+.kraken-serif-heading {
+  font-family: var(--k-font-display);
+  font-weight: 700;
+  color: var(--k-plum);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+/* Iridescent Nacre Glass Surface */
+.kraken-nacre-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse 90% 50% at 22% 8%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.25) 55%, transparent 100%),
+    radial-gradient(ellipse 75% 45% at 85% 92%, rgba(255, 217, 245, 0.55) 0%, transparent 75%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 232, 255, 0.56) 48%, rgba(226, 206, 255, 0.62) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 10px 26px rgba(88, 28, 135, 0.14),
+    0 2px 6px rgba(255, 255, 255, 0.7) inset,
+    0 -3px 10px rgba(168, 43, 237, 0.14) inset,
+    0 0 18px rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.kraken-nacre-pill {
+  position: relative;
+  background:
+    radial-gradient(ellipse 85% 60% at 25% 12%, rgba(255, 255, 255, 0.92) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(238, 224, 255, 0.58) 100%);
+  border: 1.4px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 5px 14px rgba(88, 28, 135, 0.11),
+    0 1.5px 4px rgba(255, 255, 255, 0.85) inset,
+    0 -2px 6px rgba(168, 43, 237, 0.14) inset;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Deep Amethyst Interactive Button */
+.kraken-btn-interactive {
+  position: relative;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kraken-btn-interactive:active {
+  transform: scale(0.975);
+  transition-duration: 110ms;
+  filter: brightness(1.07);
+}
+
+.kraken-btn-interactive:hover .kraken-arrow-shift {
+  transform: translateX(3px);
+}
+
+.kraken-arrow-shift {
+  transition: transform 180ms ease;
+}
+
+/* Crystal Input Focus Halo */
+.kraken-input-wrap {
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.kraken-input-wrap:focus-within {
+  box-shadow:
+    0 0 0 2.5px rgba(168, 43, 237, 0.28),
+    0 6px 18px rgba(114, 0, 157, 0.16),
+    0 1.5px 4px rgba(255, 255, 255, 0.9) inset;
+  border-color: rgba(255, 255, 255, 1);
+}
+
+/* Animations */
+@keyframes krakenFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(0.9deg);
+  }
+}
+
+@keyframes krakenRadar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes krakenRays {
+  0% {
+    opacity: 0.72;
+    transform: translateX(0px);
+  }
+  100% {
+    opacity: 0.98;
+    transform: translateX(4px);
+  }
+}
+
+@keyframes krakenPearlPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.015);
+    filter: brightness(1.08);
+  }
+}
+
+@keyframes krakenBubbleRise {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-38px) translateX(5px);
+    opacity: 0;
+  }
+}
+
+.kraken-anim-drone {
+  animation: krakenFloat 6s ease-in-out infinite;
+}
+
+.kraken-anim-radar {
+  animation: krakenRadar 10s linear infinite;
+}
+
+.kraken-anim-pearl {
+  animation: krakenPearlPulse 4s ease-in-out infinite;
+}
+
+.kraken-anim-bubble {
+  animation: krakenBubbleRise 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kraken-caustics,
+  .kraken-anim-drone,
+  .kraken-anim-radar,
+  .kraken-anim-pearl,
+  .kraken-anim-bubble {
+    animation: none !important;
+  }
+  .kraken-btn-interactive,
+  .kraken-arrow-shift,
+  .kraken-input-wrap {
+    transition: none !important;
+  }
+}

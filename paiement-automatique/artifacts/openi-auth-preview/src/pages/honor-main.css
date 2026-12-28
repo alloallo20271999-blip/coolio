@@ -1,0 +1,271 @@
+/* Customer-facing HONOR pages: restrained graphite, porcelain and warm metallic accents. */
+.honor-main-page {
+  --hm-ink: #20242a;
+  --hm-muted: #727981;
+  --hm-line: #e5e6e8;
+  --hm-paper: #f2f3f5;
+  --hm-card: #fff;
+  --hm-blue: #2586c8;
+  --hm-gold: #b58b57;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 478px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  background: var(--hm-paper);
+  color: var(--hm-ink);
+  font: 400 14px/1.45 Roboto, Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+.honor-main-page *, .honor-main-page *::before, .honor-main-page *::after { box-sizing: border-box; }
+.hm-header {
+  min-height: 56px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 0 18px;
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #ececef;
+  position: sticky; top: 0; z-index: 4;
+}
+.hm-wordmark { color:var(--hm-ink); text-decoration:none; font-size:21px; font-weight:700; letter-spacing:.16em; }
+.hm-header-actions { display:flex; align-items:center; gap:10px; }
+.hm-icon-button {
+  width:38px;height:38px;display:grid;place-items:center;
+  border:0;border-radius:50%;background:transparent;color:#4f9bd5;cursor:pointer;
+}
+.hm-icon-button:hover { background:#edf5fb; }
+.hm-icon-button:focus-visible,.hm-header a:focus-visible,.hm-main-page a:focus-visible,.honor-main-page button:focus-visible { outline:2px solid #438fca;outline-offset:2px; }
+.hm-search-wrap { position:relative; }
+.hm-search-popover {
+  position:absolute;top:45px;right:-48px;width:min(370px,calc(100vw - 28px));z-index:8;
+  padding:10px;background:#fff;border:1px solid #e4e6e8;border-radius:9px;
+  box-shadow:0 12px 28px #1b252e1c;
+}
+.hm-search-field { display:flex;align-items:center;gap:8px;min-height:40px;padding:0 9px;border-radius:6px;background:#f2f3f5;color:#74808a; }
+.hm-search-field input { flex:1;min-width:0;height:38px;border:0;outline:0;background:transparent;color:#24292e;font:400 13px Roboto,Arial,sans-serif; }
+.hm-search-field button { width:28px;height:28px;display:grid;place-items:center;border:0;background:transparent;color:#7e868d; }
+.hm-search-popover ul { margin:8px 0 0;padding:0;list-style:none; }
+.hm-search-popover li { padding:8px 7px;border-top:1px solid #f0f1f2;font-size:12px; }
+.hm-search-popover li a { color:#30363c;text-decoration:none; }
+.hm-result-state { color:#81878d; }
+.hm-home-content { padding: 16px 14px 0; }
+.hm-home-hero {
+  min-height: 236px; position:relative; overflow:hidden; border-radius:14px;
+  display:flex; align-items:flex-end; background:#dfe3e7;
+}
+.hm-home-hero::before {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(19,24,30,.82),rgba(19,24,30,.3) 58%,rgba(19,24,30,.06)),
+    url('/photos/honor/honor-phones-banner.jpg') center/cover no-repeat;
+}
+.hm-hero-copy { position:relative;z-index:1;padding:22px 20px 20px;color:white;max-width:340px; }
+.hm-kicker { display:block;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:700;color:#e5c99f;margin-bottom:8px; }
+.hm-hero-copy h1 { font-size:clamp(24px,7vw,32px);line-height:1.08;letter-spacing:-.035em;margin:0 0 9px;font-weight:600; }
+.hm-hero-copy p { margin:0 0 16px;max-width:280px;color:#f0f1f2;font-size:13px; }
+.hm-cta {
+  min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:0 15px;border:0;border-radius:5px;background:#fff;color:#20242a;
+  text-decoration:none;font-size:13px;font-weight:600;transition:transform .18s ease,background-color .18s ease;
+}
+.hm-cta:hover { transform:translateY(-1px);background:#f2f3f5; }
+.hm-section-heading { display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 2px 10px; }
+.hm-section-heading h2 { margin:0;font-size:17px;font-weight:600;letter-spacing:-.02em; }
+.hm-section-heading p { margin:0;color:var(--hm-muted);font-size:11px; }
+.hm-service-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+.hm-service {
+  min-height:73px;display:flex;align-items:center;gap:12px;padding:12px;
+  color:inherit;text-decoration:none;background:#fff;border:1px solid #ececef;border-radius:9px;
+  transition:transform .18s ease,border-color .18s ease;
+}
+.hm-service:hover { transform:translateY(-1px);border-color:#c9d8e4; }
+.hm-service-icon { width:36px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none;background:#edf4f8;color:#4c8bb2; }
+.hm-service span:last-child { display:grid;gap:2px;font-weight:600;font-size:13px; }
+.hm-service small { font-size:10px;color:var(--hm-muted);font-weight:400; }
+.hm-feature-panel {
+  margin-top:18px;padding:17px;background:#fff;border:1px solid #ececef;border-radius:11px;
+  display:grid;grid-template-columns:76px minmax(0,1fr);gap:15px;align-items:center;
+}
+.hm-feature-panel img { width:76px;height:82px;object-fit:contain; }
+.hm-feature-panel h2 { font-size:15px;margin:0 0 5px;font-weight:600; }
+.hm-feature-panel p { color:var(--hm-muted);font-size:11px;margin:0 0 8px; }
+.hm-text-link { display:inline-flex;align-items:center;gap:5px;color:#2883bd;text-decoration:none;font-size:12px;font-weight:600; }
+.hm-catalog-note { margin:10px 2px 0;color:var(--hm-muted);font-size:11px; }
+.hm-account-head {
+  padding:20px 18px 18px;background:#fff;
+}
+.hm-account-identity { display:flex;align-items:center;gap:14px; }
+.hm-avatar {
+  width:58px;height:58px;display:grid;place-items:center;flex:none;border-radius:50%;
+  background:linear-gradient(145deg,#d9dde0,#f2f3f4);color:#555e67;font-size:18px;font-weight:600;
+  border:1px solid #e4e6e8;
+}
+.hm-account-copy { min-width:0;display:grid;gap:3px; }
+.hm-account-copy strong { font-size:16px;font-weight:600;overflow-wrap:anywhere; }
+.hm-account-copy span { font-size:12px;color:var(--hm-muted);overflow-wrap:anywhere; }
+.hm-status {
+  margin:14px 0 0;padding:10px 12px;border-radius:7px;background:#fff0ed;color:#a8483d;font-size:12px;
+}
+.hm-finance-grid { display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 14px 0; }
+.hm-finance-card { min-width:0;background:#fff;border:1px solid #ececef;border-radius:9px;padding:14px 12px; }
+.hm-finance-label { display:flex;align-items:center;gap:7px;color:#6d7780;font-size:11px; }
+.hm-finance-label svg { color:#6796b6; }
+.hm-finance-value { display:block;margin-top:10px;font-size:clamp(16px,4.5vw,20px);font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere; }
+.hm-finance-note { display:block;margin-top:3px;color:#92979c;font-size:10px; }
+.hm-action-list { margin:14px;display:grid;gap:8px; }
+.hm-action-link {
+  min-height:52px;display:flex;align-items:center;gap:12px;padding:0 14px;
+  background:#fff;border:1px solid #ececef;border-radius:8px;text-decoration:none;color:inherit;
+}
+.hm-action-link .hm-action-icon { color:#538fb6;display:grid;place-items:center; }
+.hm-action-link strong { flex:1;font-size:13px;font-weight:500; }
+.hm-action-link > svg:last-child { color:#9aa0a5; }
+.hm-services { margin:19px 14px 0; }
+.hm-service-list { overflow:hidden;background:#fff;border:1px solid #ececef;border-radius:9px; }
+.hm-service-row {
+  min-height:51px;display:flex;align-items:center;gap:12px;padding:0 13px;
+  border-bottom:1px solid #eff0f1;color:inherit;text-decoration:none;font-size:12px;
+}
+.hm-service-row:last-child { border-bottom:0; }
+.hm-service-row svg:first-child { color:#6d91a8; }
+.hm-service-row span { flex:1; }
+.hm-service-row svg:last-child { color:#a5a9ad; }
+.hm-gift-link { margin-top:11px;border-radius:9px;background:#f8f4ee;border:1px solid #ece3d8; }
+.hm-logout {
+  margin:18px 14px 0;width:calc(100% - 28px);min-height:46px;display:flex;align-items:center;justify-content:center;gap:9px;
+  border:1px solid #ead8d5;border-radius:8px;background:#fff;color:#a84f45;font:500 13px Roboto,Arial,sans-serif;cursor:pointer;
+}
+.hm-logout:disabled { opacity:.55;cursor:wait; }
+.hm-team-title { padding:19px 18px 17px;background:#fff; }
+.hm-team-title h1 { margin:0 0 4px;font-size:22px;font-weight:600;letter-spacing:-.025em; }
+.hm-team-title p { margin:0;color:var(--hm-muted);font-size:12px; }
+.hm-team-banner {
+  min-height:126px;margin:13px 14px 0;padding:17px;border-radius:11px;color:white;
+  background:linear-gradient(105deg,rgba(27,33,40,.92),rgba(37,44,51,.68)),url('/photos/honor/honor-phones-banner.jpg') center/cover;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hm-team-banner span { font-size:11px;color:#e7d7c4;letter-spacing:.06em;text-transform:uppercase; }
+.hm-team-banner strong { font-size:20px;line-height:1.2;margin-top:5px;font-weight:600;overflow-wrap:anywhere; }
+.hm-team-panel { margin:12px 14px 0;background:#fff;border:1px solid #ececef;border-radius:9px;padding:14px; }
+.hm-team-panel-head { display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;font-weight:600; }
+.hm-team-panel-head svg { color:#628eaa; }
+.hm-copy-row { display:flex;align-items:center;gap:8px;min-width:0; }
+.hm-copy-value { min-width:0;flex:1;color:#4e555b;font-size:12px;overflow-wrap:anywhere;word-break:break-word; }
+.hm-copy-button { flex:none;min-height:34px;display:flex;align-items:center;gap:6px;padding:0 9px;border:1px solid #dce5eb;border-radius:5px;background:#f5f9fb;color:#387da8;font:600 10px Roboto,Arial,sans-serif;cursor:pointer; }
+.hm-copy-button:hover { background:#eaf3f8; }
+.hm-copy-status { margin:10px 16px 0;display:flex;align-items:flex-start;gap:6px;font-size:11px;overflow-wrap:anywhere; }
+.hm-copy-status.is-ok { color:#22836a; }.hm-copy-status.is-error { color:#b84444; }
+.hm-team-totals { display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 14px 0; }
+.hm-total-link { min-width:0;padding:13px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #ececef;border-radius:9px;color:inherit;text-decoration:none; }
+.hm-total-link span { display:grid;gap:4px;color:#747b82;font-size:10px; }
+.hm-total-link strong { color:#20242a;font-size:16px;overflow-wrap:anywhere; }
+.hm-total-link>svg { color:#9ba1a6;flex:none; }
+.hm-level-list { display:grid;gap:8px;margin:12px 14px 0; }
+.hm-level-card {
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;
+  padding:12px;background:#fff;border:1px solid #ececef;border-radius:9px;color:inherit;text-decoration:none;
+}
+.hm-level-number { grid-column:1/-1;display:flex;align-items:center;gap:7px;color:#8b9095;font-size:10px; }
+.hm-level-number strong { color:#ad8758;font-size:14px; }
+.hm-level-stat { min-width:0;display:grid;gap:3px;font-size:9px;color:#8b9095; }
+.hm-level-stat strong { color:#30353a;font-size:13px;overflow-wrap:anywhere; }
+.hm-level-stat svg { vertical-align:-2px;color:#7996a9; }
+.hm-policy { margin:12px 14px 0;padding:13px;background:#edf2f5;border-radius:8px;display:flex;gap:10px;color:#5d6a74; }
+.hm-policy svg { flex:none;color:#6b91a8; }
+.hm-policy p { margin:0;font-size:10px;line-height:1.5; }
+.hm-notice { margin:12px 14px 0;padding:12px;background:#f8f4ee;border:1px solid #ece3d8;border-radius:8px;color:#6d655b;font-size:11px; }
+@media (min-width: 600px) {
+  .honor-main-page { margin:18px auto;min-height:calc(100dvh - 36px);border-radius:16px;box-shadow:0 10px 35px #30343a12; }
+  .hm-home-hero { min-height:270px; }
+}
+@media (max-width:360px) {
+  .hm-home-content { padding-inline:10px; }
+  .hm-service { gap:8px;padding:10px; }
+  .hm-service-icon { width:32px;height:32px; }
+  .hm-finance-grid,.hm-team-totals { gap:7px;margin-inline:10px; }
+  .hm-action-list,.hm-services,.hm-team-banner,.hm-team-panel,.hm-level-list,.hm-policy,.hm-notice { margin-left:10px;margin-right:10px; }
+  .hm-level-card { gap:8px;padding:10px 8px; }
+  .hm-copy-button { padding-inline:7px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .honor-main-page *, .honor-main-page *::before, .honor-main-page *::after { scroll-behavior:auto!important;transition:none!important; }
+}
+
+/* The member account: midnight glass, HONOR blue and a restrained copper detail. */
+.hm-my {
+  --hm-ink:#17212b; --hm-muted:#72808c; --hm-line:#dce3e8; --hm-paper:#edf1f4;
+  --hm-card:#fff; --hm-blue:#2476a5; --hm-gold:#d6ad7a;
+  font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif;
+  background:linear-gradient(160deg,#f1f4f6 0%,#e6edf1 58%,#f5f3ef 100%);
+  padding-bottom:calc(100px + env(safe-area-inset-bottom));
+}
+.hm-my .hm-header {
+  min-height:62px;padding-inline:20px;background:rgba(248,250,251,.96);
+  border-bottom-color:#dce4e9;backdrop-filter:blur(14px);
+}
+.hm-my .hm-wordmark {font-size:19px;letter-spacing:.22em;font-weight:750;color:#16232c}
+.hm-my .hm-header-caption {font-size:9px;letter-spacing:.17em;color:#87939b;font-weight:700}
+.hm-my .hm-header-actions {gap:13px}
+.hm-my .hm-icon-button {color:#205f83;background:#e7eef2;transition:background .2s ease,transform .2s ease}
+.hm-my .hm-icon-button:hover {background:#dce9ef;transform:translateY(-1px)}
+.hm-member-hero {
+  min-height:298px;position:relative;overflow:hidden;isolation:isolate;color:#fff;
+  display:flex;flex-direction:column;justify-content:space-between;padding:19px 20px 21px;
+  background:#131a21;
+}
+.hm-member-photo {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;z-index:-2}
+.hm-member-shade {position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c1118e8 0%,#111821b9 43%,#11182114 100%),linear-gradient(0deg,#10171dcc,transparent 50%)}
+.hm-member-topline {display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:.2em;font-weight:700;color:#e5edf1}
+.hm-member-mark {display:grid;place-items:center;width:29px;height:29px;border:1px solid #ffffff80;border-radius:50%;font-size:12px;letter-spacing:0}
+.hm-member-copy {position:relative;max-width:390px}
+.hm-member-eyebrow,.hm-mini-kicker {display:block;color:#d5b68e;font-size:9px;letter-spacing:.18em;font-weight:700}
+.hm-member-copy h1 {margin:7px 0 9px;font-size:clamp(26px,7vw,34px);line-height:1.05;letter-spacing:-.045em;font-weight:500}
+.hm-member-copy>p {margin:0 0 13px;font-size:12px;color:#d6dde1}
+.hm-member-copy>p strong {color:#fff;font-weight:600}
+.hm-referral {display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:345px;padding-top:10px;border-top:1px solid #ffffff35;color:#c8d2d7;font-size:10px}
+.hm-referral>span {min-width:0;overflow-wrap:anywhere}
+.hm-referral>span strong {display:block;margin-top:3px;color:#fff;font-size:12px;letter-spacing:.04em}
+.hm-referral button {flex:none;min-height:31px;display:flex;align-items:center;gap:5px;padding:0 9px;border:1px solid #ffffff70;border-radius:3px;color:#fff;background:#ffffff12;font:600 10px/1 "Avenir Next",Avenir,"Segoe UI",sans-serif;cursor:pointer}
+.hm-referral button:hover {background:#ffffff25}
+.hm-my .hm-status {margin:12px 16px 0;border:1px solid #f0c4ba;background:#fff0eb;color:#9c4135}
+.hm-my .hm-finance-grid {gap:10px;margin:14px 16px 0}
+.hm-my .hm-finance-card {border:1px solid #dce5ea;border-radius:10px;padding:15px 13px;background:linear-gradient(145deg,#fff,#f8fafb);box-shadow:0 5px 18px #263c4d0b}
+.hm-my .hm-finance-card:first-child {background:linear-gradient(145deg,#203d51,#122a3b);border-color:#203d51;color:#fff}
+.hm-my .hm-finance-card:first-child .hm-finance-label,.hm-my .hm-finance-card:first-child .hm-finance-note {color:#c6d4dc}
+.hm-my .hm-finance-card:first-child .hm-finance-label svg {color:#d5b68e}
+.hm-my .hm-finance-card:first-child .hm-finance-value {color:#fff}
+.hm-my .hm-finance-label {font-size:10px;letter-spacing:.01em}
+.hm-my .hm-finance-label svg {color:#347da4}
+.hm-my .hm-finance-value {margin-top:12px;font-size:clamp(15px,4vw,20px);font-variant-numeric:tabular-nums}
+.hm-my .hm-finance-note {font-size:10px}
+.hm-account-section-title {margin:23px 17px 0}
+.hm-account-section-title>span {font-size:9px;letter-spacing:.18em;font-weight:700;color:#8a969d}
+.hm-account-section-title h2 {margin:4px 0 0;font-size:19px;font-weight:550;letter-spacing:-.025em}
+.hm-my .hm-action-list {margin:11px 16px 0;gap:7px}
+.hm-my .hm-action-link {min-height:53px;border-radius:6px;border-color:#dce4e8;background:#fff;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.hm-my .hm-action-link:hover {transform:translateY(-1px);border-color:#aac8d8;box-shadow:0 5px 15px #21445b12}
+.hm-my .hm-action-link .hm-action-icon {color:#28769c}
+.hm-my .hm-action-link strong {font-size:12px}
+.hm-my .hm-services {margin:25px 16px 0}
+.hm-my .hm-section-heading {margin:0 2px 11px;align-items:end}
+.hm-my .hm-section-heading h2 {margin-top:3px;font-size:19px}
+.hm-my .hm-section-heading p {font-size:10px}
+.hm-my .hm-service-list {border-radius:7px;border-color:#dce4e8;box-shadow:0 5px 18px #263c4d08}
+.hm-my .hm-service-row {min-height:50px;border-color:#e8edef;font-size:11px}
+.hm-my .hm-service-row svg:first-child {color:#317b9f}
+.hm-my .hm-service-row:hover {background:#f4f8fa}
+.hm-my .hm-logout {margin:18px 16px 0;width:calc(100% - 32px);border-radius:5px;border-color:#e2c9c4;background:#fff;color:#a04d43;font-family:inherit}
+.hm-my :is(a,button):focus-visible {outline:2px solid #287fa8;outline-offset:3px}
+@media(min-width:600px) {
+  .hm-my {margin:18px auto;min-height:calc(100dvh - 36px);border-radius:16px;overflow:hidden}
+  .hm-my .hm-member-hero {min-height:340px;padding:23px 25px}
+}
+@media(max-width:360px) {
+  .hm-my .hm-header {padding-inline:14px}
+  .hm-my .hm-header-caption {font-size:8px;letter-spacing:.12em}
+  .hm-my .hm-member-hero {min-height:283px;padding:16px}
+  .hm-my .hm-finance-grid {margin-inline:10px;gap:7px}
+  .hm-my .hm-finance-card {padding:12px 9px}
+  .hm-my .hm-action-list,.hm-my .hm-services {margin-inline:10px}
+  .hm-account-section-title {margin-inline:11px}
+}

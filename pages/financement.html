@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Consultez les détails de votre solde KRAKEN.">
+  <meta name="theme-color" content="#580974">
+  <title>Détails du solde — KRAKEN</title>
+  <script src="/pages/pages.js?v=kraken-3" defer></script>
+</head>
+<body class="btl-finance-record lumen-app-body lumen-solde-page">
+  <main class="k-shell k-shell--no-nav">
+    <img class="k-corner-octopus" src="/pages/assets/kraken/octopus-corner.png" alt="" aria-hidden="true">
+
+    <header class="k-page-head">
+      <a class="k-wordmark" href="/accueil" aria-label="KRAKEN">
+        <strong>KRAKEN</strong>
+        <span>DRONES SOUS-MARINS</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <a class="k-circle-btn k-nacre-pill" href="/compte" aria-label="Retour au compte">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        </a>
+        <span style="width:1px;height:20px;background:rgba(70,11,53,0.22);" aria-hidden="true"></span>
+        <h1 class="k-serif" style="font-size:28px;margin:0;">Détails du solde</h1>
+      </div>
+    </header>
+
+    <div style="position:relative;z-index:4;padding:6px 14px 0;display:flex;flex-direction:column;gap:12px;">
+      <!-- Wavy Iridescent Balance Hero Card with Drone & Coins (matches D36CE93D) -->
+      <section class="k-nacre-card" style="position:relative;border-radius:36px 32px 38px 34px / 28px 34px 28px 32px;overflow:hidden;min-height:136px;padding:18px 16px;">
+        <img src="/pages/assets/kraken/drone-coins.png" alt="Drone KRAKEN et pièces cristallines" fetchpriority="high" decoding="async" style="position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;mask-image:linear-gradient(to right,transparent 0%,black 24%);-webkit-mask-image:linear-gradient(to right,transparent 0%,black 24%);pointer-events:none;">
+        <div style="position:relative;z-index:2;max-width:56%;">
+          <span style="font-size:13px;font-weight:700;color:#460b35;">Solde disponible</span>
+          <strong class="k-serif" data-account-balance style="display:block;font-size:27px;margin-top:4px;color:#460b35;">Chargement…</strong>
+        </div>
+      </section>
+
+      <!-- Infinity/Figure-8 Liquid-Glass Revenus / Retraits Toggle with Central 3D Pearl -->
+      <nav class="lumen-solde-tabs" aria-label="Historique des opérations" style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;">
+        <button type="button" data-activity-tab="income" aria-pressed="true" class="k-cta-pill" style="height:44px;font-size:15px;padding:0 12px;gap:8px;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 18V12M10 18V8M15 18v-5M20 18V5"/></svg>
+          <span>Revenus</span>
+        </button>
+        <button type="button" data-activity-tab="withdrawal" aria-pressed="false" class="k-nacre-pill" style="height:44px;border-radius:999px;font-family:var(--k-serif);font-size:15px;font-weight:700;color:#460b35;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span>Retraits</span>
+        </button>
+        <span class="k-pearl" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;pointer-events:none;z-index:4;" aria-hidden="true"></span>
+      </nav>
+
+      <h2 class="k-serif" style="font-size:21px;margin:2px 0 -2px;">Historique des mouvements</h2>
+
+      <section aria-label="Liste des mouvements du solde">
+        <p class="lumen-solde-loading" data-activity-loading style="text-align:center;font-size:13px;color:#5c2752;">Chargement…</p>
+        <div class="lumen-solde-list k-timeline-wrap" data-activity-list data-activity-kind="all" aria-live="polite"></div>
+        <div class="lumen-solde-empty k-nacre-card" data-activity-empty hidden style="border-radius:26px;padding:18px;text-align:center;font-size:13.5px;color:#5c2752;">Aucune opération enregistrée.</div>
+        <div style="text-align:center;margin-top:12px;">
+          <button class="lumen-solde-more k-cta-pill" type="button" data-activity-more hidden style="height:40px;font-size:14px;"><span>Plus de données</span></button>
+        </div>
+        <p class="lumen-solde-status" data-status role="status" aria-live="polite" style="text-align:center;font-size:12.5px;"></p>
+      </section>
+    </div>
+
+    <img class="k-corals-bottom" src="/pages/assets/kraken/corals-bottom.png" alt="" aria-hidden="true">
+  </main>
+</body>
+</html>

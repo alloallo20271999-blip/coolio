@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1668a8">
+  <title>Dépôt — KRAKEN</title>
+  <link rel="stylesheet" href="/pages/depot.css?v=4">
+  <script src="/pages/payment-reference.js?v=kraken-3" defer></script>
+</head>
+<body class="lumen-app-body lumen-depot-page k-dp">
+  <svg class="dp-defs" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="dp-glass" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".82"/><stop offset=".45" stop-color="#eadcff" stop-opacity=".62"/><stop offset=".72" stop-color="#dfcbfb" stop-opacity=".58"/><stop offset="1" stop-color="#ffeefc" stop-opacity=".88"/></linearGradient>
+<linearGradient id="dp-active" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e4ff"/><stop offset=".55" stop-color="#c796f4"/><stop offset="1" stop-color="#edc6ff"/></linearGradient>
+<radialGradient id="dp-amethyst" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#480a86"/><stop offset=".6" stop-color="#6414a8"/><stop offset="1" stop-color="#b044e8"/></radialGradient>
+<linearGradient id="dp-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#f0b4ee"/><stop offset=".42" stop-color="#fff"/><stop offset=".64" stop-color="#b59bff"/><stop offset=".82" stop-color="#ffe2bd"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="dp-rim-strong" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#d765ff"/><stop offset=".5" stop-color="#ffd9fb"/><stop offset=".75" stop-color="#b342f0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<radialGradient id="dp-pearl" cx=".34" cy=".28" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#f6dcff"/><stop offset=".76" stop-color="#c99bea"/><stop offset="1" stop-color="#f7cfe6"/></radialGradient>
+<filter id="dp-blur" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+<path id="dp-p-amount" d="M3 40C14 34 26 23 40 14C62 1 90 6 118 9C146 6 174 1 196 14C210 23 222 34 233 40C226 43 222 48 218 55C202 73 178 77 158 76C141 77 128 83 118 93C108 83 95 77 78 76C58 77 34 73 18 55C14 48 10 43 3 40Z"/><clipPath id="dp-c-amount"><use href="#dp-p-amount"/></clipPath>
+<g id="dp-s-amount"><use href="#dp-p-amount" fill="none" stroke="#a98ae8" stroke-width="7" opacity=".38" filter="url(#dp-blur)"/>
+<use href="#dp-p-amount" style="fill:var(--dp-fill,url(#dp-glass))"/>
+<g clip-path="url(#dp-c-amount)"><use href="#dp-p-amount" fill="none" stroke="#fff" stroke-width="9" opacity=".9" filter="url(#dp-blur)"/></g>
+<use href="#dp-p-amount" fill="none" stroke="url(#dp-rim)" stroke-width="2.6"/>
+<use href="#dp-p-amount" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8" transform="translate(118 48) scale(0.962 0.916) translate(-118 -48)"/><path d="M233 40C226 43 222 48 218 55C202 73 178 77 158 76C141 77 128 83 118 93C108 83 95 77 78 76C58 77 34 73 18 55C14 48 10 43 3 40" fill="none" stroke="#f0c3a6" stroke-width="1.8"/><ellipse cx="118" cy="81" rx="12" ry="4" fill="#8a5cc4" opacity=".28"/><circle cx="118" cy="70" r="12" fill="url(#dp-pearl)" stroke="#f3d2bb" stroke-width="1.3"/><circle cx="113.5" cy="65.5" r="3.4" fill="#fff"/></g>
+<path id="dp-p-field" d="M2 64C26 56 46 38 70 22C92 6 112 4 150 7C230 14 300 6 368 6C436 6 506 14 586 7C624 4 644 6 666 22C690 38 710 56 734 60C718 66 712 72 706 80C694 97 676 102 644 101C560 97 470 97 440 99C405 101 386 108 368 118C350 108 331 101 296 99C266 97 176 97 92 101C60 102 42 97 30 80C24 72 18 66 2 64Z"/><clipPath id="dp-c-field"><use href="#dp-p-field"/></clipPath>
+<g id="dp-s-field"><use href="#dp-p-field" fill="none" stroke="#a98ae8" stroke-width="7" opacity=".38" filter="url(#dp-blur)"/>
+<use href="#dp-p-field" style="fill:var(--dp-fill,url(#dp-glass))"/>
+<g clip-path="url(#dp-c-field)"><use href="#dp-p-field" fill="none" stroke="#fff" stroke-width="18" opacity=".9" filter="url(#dp-blur)"/></g>
+<use href="#dp-p-field" fill="none" stroke="url(#dp-rim)" stroke-width="2.6"/>
+<use href="#dp-p-field" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8" transform="translate(368 59.5) scale(0.976 0.864) translate(-368 -59.5)"/></g>
+<path id="dp-p-select" d="M4 64C22 58 20 40 40 22C56 5 84 4 130 6C280 11 450 11 600 5C660 3 690 9 706 28C716 40 720 48 730 49C714 56 708 73 674 76C520 70 220 70 90 77C40 81 18 74 4 64Z"/><clipPath id="dp-c-select"><use href="#dp-p-select"/></clipPath>
+<g id="dp-s-select"><use href="#dp-p-select" fill="none" stroke="#a98ae8" stroke-width="7" opacity=".38" filter="url(#dp-blur)"/>
+<use href="#dp-p-select" style="fill:var(--dp-fill,url(#dp-glass))"/>
+<g clip-path="url(#dp-c-select)"><use href="#dp-p-select" fill="none" stroke="#fff" stroke-width="13" opacity=".9" filter="url(#dp-blur)"/></g>
+<use href="#dp-p-select" fill="none" stroke="url(#dp-rim)" stroke-width="2.6"/>
+<use href="#dp-p-select" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8" transform="translate(366 41) scale(0.982 0.857) translate(-366 -41)"/></g>
+<path id="dp-p-confirm" d="M6 84C30 76 34 50 62 28C90 6 130 3 180 7C250 14 300 18 368 18C436 18 500 9 570 5C640 2 680 9 704 26C714 34 722 36 732 31C724 45 722 63 700 79C672 99 620 101 560 96C490 90 430 88 368 90C300 92 240 97 170 100C100 105 50 99 6 84Z"/><clipPath id="dp-c-confirm"><use href="#dp-p-confirm"/></clipPath>
+<g id="dp-s-confirm"><use href="#dp-p-confirm" fill="none" stroke="#b24cf5" stroke-width="7" opacity=".38" filter="url(#dp-blur)"/>
+<use href="#dp-p-confirm" style="fill:var(--dp-fill,url(#dp-amethyst))"/>
+<g clip-path="url(#dp-c-confirm)"><use href="#dp-p-confirm" fill="none" stroke="#e38bff" stroke-width="14" opacity=".82" filter="url(#dp-blur)"/></g>
+<use href="#dp-p-confirm" fill="none" stroke="url(#dp-rim-strong)" stroke-width="2.6"/>
+<use href="#dp-p-confirm" fill="none" stroke="#fff" stroke-width="1.2" opacity=".55" transform="translate(368 52) scale(0.981 0.879) translate(-368 -52)"/><path d="M70 30C150 6 270 30 368 27C480 24 590 4 690 24" fill="none" stroke="#fff" stroke-width="3" opacity=".55" filter="url(#dp-blur)"/></g>
+<path id="dp-p-card" d="M40 16C70 0 130 3 200 8C280 13 320 5 356 5C400 5 450 13 520 8C590 3 644 0 672 16C700 34 706 70 692 110C682 140 682 160 694 190C712 232 708 268 674 284C640 299 590 286 520 284C440 282 400 293 356 293C300 293 260 282 190 284C120 286 72 299 38 284C4 268 0 232 18 190C30 160 30 140 20 110C6 70 12 34 40 16Z"/><clipPath id="dp-c-card"><use href="#dp-p-card"/></clipPath>
+<g id="dp-s-card"><use href="#dp-p-card" fill="none" stroke="#a98ae8" stroke-width="7" opacity=".38" filter="url(#dp-blur)"/>
+<use href="#dp-p-card" style="fill:var(--dp-fill,url(#dp-glass))"/>
+<g clip-path="url(#dp-c-card)"><use href="#dp-p-card" fill="none" stroke="#fff" stroke-width="22" opacity=".9" filter="url(#dp-blur)"/></g>
+<use href="#dp-p-card" fill="none" stroke="url(#dp-rim)" stroke-width="2.6"/>
+<use href="#dp-p-card" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8" transform="translate(356 149) scale(0.969 0.953) translate(-356 -149)"/></g>
+</defs></svg>
+  <main class="dp-stage">
+    <header class="dp-top">
+      <a class="dp-logo" href="/accueil" aria-label="KRAKEN"><strong>KRAKEN</strong><span>DRONES SOUS-MARINS</span></a>
+      <a class="dp-back" href="/accueil" aria-label="Retour à l’accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6.5-6.5L5 12l6.5 6.5"/></svg></a>
+      <span class="dp-line dp-line--l" aria-hidden="true"></span>
+      <h1>Dépôt</h1>
+      <span class="dp-line dp-line--r" aria-hidden="true"></span>
+      <a class="dp-history" href="/historique-recharges" data-history-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.5A8.7 8.7 0 1 1 3.3 12M3.8 4v4.8h4.8M12 7.5V12l3.2 2.2"/></svg><span>Historique</span></a>
+      <h2 class="dp-hero">Rechargez<br>votre compte</h2>
+      <svg class="dp-wave" viewBox="0 0 172 20" aria-hidden="true"><path d="M3 13C36 1 62 3 88 11S140 20 169 6"/></svg>
+    </header>
+
+    <section class="dp-amount" aria-labelledby="amount-heading">
+      <h2 id="amount-heading" class="dp-h">Montant du dépôt</h2>
+      <label class="dp-field">
+        <svg class="dp-shape dp-shape--field" viewBox="0 0 736 119" preserveAspectRatio="none" aria-hidden="true"><use href="#dp-s-field"/></svg>
+        <svg class="dp-ico dp-wallet" viewBox="0 0 32 28" aria-hidden="true"><path d="M5 8.5 21 3.2a2 2 0 0 1 2.6 1.3L25 8.5"/><rect x="3" y="8.5" width="25" height="17" rx="3.5"/><path d="M28 13.5h-6.5a3.5 3.5 0 0 0 0 7H28"/><circle cx="22" cy="17" r=".900" fill="currentColor"/></svg>
+        <input id="amount" type="number" min="3000" step="1" inputmode="numeric" placeholder="Saisissez le montant" aria-label="Montant du dépôt" aria-describedby="recharge-status">
+        <i aria-hidden="true"></i><b>FCFA</b>
+      </label>
+    </section>
+
+    <section aria-labelledby="quick-amount-heading">
+      <div class="dp-title dp-title--quick">
+        <svg class="dp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.5h7L10.5 22l9-11.5h-7Z"/></svg>
+        <h2 id="quick-amount-heading" class="dp-h">Montants rapides</h2><span></span>
+      </div>
+      <div class="dp-grid" aria-label="Montants proposés">
+        <button type="button" class="dp-quick" data-amount-choice="3000" aria-pressed="false"><svg class="dp-shape dp-shape--amount" viewBox="0 0 236 96" preserveAspectRatio="none" aria-hidden="true"><use href="#dp-s-amount"/></svg><span>3 000</span></button>
+        <button type="button" class="dp-quick" data-amount-choice="6000" aria-pressed="false"><svg class="dp-shape dp-shape--amount" viewBox="0 0 236 96" preserveAspectRatio="none" aria-hidden="true"><use href="#dp-s-amount"/></svg><span>6 000</span></button>
+        <button type="button" class="dp-quick" data-amount-choice="12000" aria-pressed="false"><svg class="dp-shape dp-shape--amount" viewBox="0 0 236 96" preserveAspectRatio="none" aria-hidden="true"><use href="#dp-s-amount"/></svg><span>12 000</span></button>
+        <button type="button" class="dp-quick" data-amount-choice="30000" aria-pressed="false"><svg class="dp-shape dp-shape--amount" viewBox="0 0 236 96" preserveAspectRatio="none" aria-hidden="true"><use href="#dp-s-amount"/></svg><span>30 000</span></button>
+        <button type="button" class="dp-quick" data-amount-choice="50000" aria-pressed="false"><svg class="dp-shape dp-shape--amount" viewBox="0 0 236 96" preserveAspectRatio="none" aria-hidden="true"><use href="#dp-s-amount"/></svg><span>50 000</span></button>
+        <button type="button" class="dp-quick" data-amount-choice="100000" aria-pressed="false"><svg class="dp-shape dp-shape--amount" viewBox="0 0 236 96" preserveAspectRatio="none" aria-hidden="true"><use href="#dp-s-amount"/></svg><span>100 000</span></button>
+      </div>
+    </section>
+
+    <section aria-labelledby="channel-heading">
+      <div class="dp-title dp-title--mode">
+        <svg class="dp-ico" viewBox="0 0 28 22" aria-hidden="true"><rect x="2" y="2" width="24" height="18" rx="3"/><path d="M2 8h24M6.5 14.5h6"/></svg>
+        <h2 id="channel-heading" class="dp-h">Mode de paiement</h2><span></span>
+      </div>
+      <details class="lumen-channel-picker dp-picker">
+        <summary>
+          <svg class="dp-shape dp-shape--select" viewBox="0 0 732 82" preserveAspectRatio="none" aria-hidden="true"><use href="#dp-s-select"/></svg>
+          <span class="lumen-flag-bj dp-flag" data-payment-country-flag aria-hidden="true"></span>
+          <span class="lumen-country-label" data-payment-country>Chargement du pays…</span>
+          <svg class="dp-ico dp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8.5 7 7 7-7"/></svg>
+        </summary>
+        <div class="lumen-channel-list" data-payment-methods aria-live="polite"><span class="lumen-channel-opt">Chargement des moyens de paiement…</span></div>
+      </details>
+    </section>
+
+    <button class="dp-confirm" type="button" data-payment-action data-payment-kind="recharge">
+      <svg class="dp-shape dp-shape--confirm" viewBox="0 0 736 104" preserveAspectRatio="none" aria-hidden="true"><use href="#dp-s-confirm"/></svg>
+      <span>Confirmer le paiement</span>
+      <svg class="dp-arrow" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10h23m-8-7.5L25 10l-8 7.5"/></svg>
+    </button>
+    <p class="dp-status" id="recharge-status" data-payment-status role="status" aria-live="polite"></p>
+
+    <section class="dp-card" aria-label="Consignes de dépôt">
+      <svg class="dp-shape dp-shape--card" viewBox="0 0 712 298" preserveAspectRatio="none" aria-hidden="true"><use href="#dp-s-card"/></svg>
+      <ol>
+        <li><span>1</span><p>Dépôt minimum : 3 000 FCFA. Les montants inférieurs ne sont pas crédités.</p></li>
+        <li><span>2</span><p>Suivez les instructions affichées après confirmation.</p></li>
+        <li><span>3</span><p>Le solde est crédité après confirmation du paiement ou validation administrative.</p></li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

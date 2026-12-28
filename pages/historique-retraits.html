@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#580974">
+  <title>Historique des retraits — KRAKEN</title>
+  <script src="/pages/payment-display-number.js" defer></script>
+  <script src="/pages/records-reference.js?v=kraken-3" defer></script>
+</head>
+<body class="btl-history-page lumen-app-body lumen-history-page">
+  <main class="k-shell k-shell--no-nav">
+    <img class="k-corner-octopus" src="/pages/assets/kraken/octopus-corner.png" alt="" aria-hidden="true">
+
+    <header class="k-page-head">
+      <a class="k-wordmark" href="/accueil" aria-label="KRAKEN">
+        <strong>KRAKEN</strong>
+        <span>DRONES SOUS-MARINS</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <a class="k-circle-btn k-nacre-pill" href="/compte" aria-label="Retour au compte">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        </a>
+        <span style="width:1px;height:20px;background:rgba(70,11,53,0.22);" aria-hidden="true"></span>
+        <h1 class="k-serif" style="font-size:25px;margin:0;line-height:1.08;">Historique des<br>retraits</h1>
+      </div>
+    </header>
+
+    <div style="position:relative;z-index:4;padding:8px 14px 0;display:flex;flex-direction:column;gap:12px;">
+      <section class="k-nacre-card" style="border-radius:26px;overflow:hidden;height:150px;">
+        <img src="/pages/assets/kraken/drone-smartphone.png" alt="Drone KRAKEN et smartphone cristallin" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </section>
+
+      <section aria-label="Historique des retraits">
+        <div class="lumen-history-list k-timeline-wrap" data-activity-list data-activity-kind="withdrawal" aria-live="polite"></div>
+        <div class="lumen-history-empty k-nacre-card" data-activity-empty hidden style="border-radius:22px;padding:18px;text-align:center;font-size:13.5px;color:#5c2752;">
+          Aucune demande de retrait enregistrée pour le moment.
+        </div>
+        <p class="lumen-history-error" data-activity-error role="alert" hidden style="text-align:center;"></p>
+        <div style="text-align:center;margin-top:10px;">
+          <button class="lumen-history-retry k-cta-pill" type="button" data-activity-retry hidden style="height:40px;font-size:14px;">Réessayer</button>
+        </div>
+      </section>
+    </div>
+
+    <img class="k-corals-bottom" src="/pages/assets/kraken/corals-bottom.png" alt="" aria-hidden="true">
+  </main>
+</body>
+</html>

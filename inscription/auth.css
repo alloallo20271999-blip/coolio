@@ -1,0 +1,52 @@
+@import url("/connexion/auth.css");
+@import url("/connexion/login.css");
+
+/* Match login, allowing the additional signup fields to flow naturally. */
+.signup-page .auth-card { padding-bottom: 20px; }
+.signup-page .auth-card form { gap: 10px; }
+.signup-page .auth-card .primary-button { margin-top: 2px; font-size: 19px; }
+.signup-page .referral-field {
+  height: 56px;
+  min-height: 56px;
+  border: 2px solid #FFF;
+  border-radius: 23px;
+  padding: 0 17px;
+  background: #fff;
+  box-shadow: none;
+}
+.signup-page .referral-input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #101b49;
+  font-size: 16px;
+}
+.signup-page .password-toggle { touch-action: manipulation; }
+.signup-page .signup-footer { padding-bottom: 18px; }
+
+/* Override the site's dark field treatment only for this light signup card. */
+@layer form-controls {
+  html body.signup-page .auth-card :is(#signup-phone, #signup-password, #signup-confirm, #signup-referral),
+  html body.signup-page .auth-card :is(#signup-phone, #signup-password, #signup-confirm, #signup-referral):focus-visible,
+  html body.signup-page .auth-card :is(#signup-phone, #signup-password, #signup-confirm, #signup-referral):is(:autofill, :-webkit-autofill) {
+    background-color: #fff !important;
+    color: #101b49 !important;
+    -webkit-text-fill-color: #FFF !important;
+    caret-color: #101b49;
+  }
+  html body.signup-page .auth-card :is(#signup-phone, #signup-password, #signup-confirm, #signup-referral)::placeholder {
+    color: #FFF !important;
+    -webkit-text-fill-color: #65708e !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .signup-page .auth-card .primary-button { padding-right: 40px; padding-left: 10px; font-size: 17px; }
+  .signup-page .password-field { padding-left: 12px; padding-right: 6px; }
+  .signup-page .password-field .field-icon { width: 28px; flex-basis: 28px; }
+  .signup-page .password-toggle { width: 29px; flex-basis: 29px; }
+  .signup-page .password-field input::placeholder { font-size: 13px; }
+}

@@ -1,0 +1,34 @@
+/* Isolated, light and high-contrast presentation for the read-only SMS test. */
+#admin-root .smsgate-panel { color:#152743;min-width:0; }
+#admin-root .smsgate-panel[hidden] { display:none; }
+#admin-root .smsgate-panel h2 { margin:4px 0 8px;font-size:25px; }
+#admin-root .smsgate-eyebrow { color:#123d79;font-size:11px;font-weight:800;letter-spacing:.1em; }
+#admin-root .smsgate-warning { margin:18px 0;padding:15px;border:1px solid #d9bc89;border-radius:12px;background:#fff8e8;color:#594116;line-height:1.65; }
+#admin-root .smsgate-config,#admin-root .smsgate-card { padding:18px;margin:14px 0;border:1px solid #d6e0ed;border-radius:14px;background:#fff; }
+#admin-root .smsgate-config code { display:block;margin:10px 0;color:#123d79;overflow-wrap:anywhere;white-space:normal; }
+#admin-root .smsgate-stats { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0; }
+#admin-root .smsgate-stats>div { padding:14px;border:1px solid #d6e0ed;border-radius:12px;background:#f2f5fa;min-width:0; }
+#admin-root .smsgate-stats span { display:block;color:#53627a;font-size:12px;line-height:1.5; }
+#admin-root .smsgate-stats strong { display:block;margin-top:5px;font-size:25px; }
+#admin-root .smsgate-tools,#admin-root .smsgate-pagination { display:flex;flex-wrap:wrap;align-items:end;gap:12px; }
+#admin-root .smsgate-tools label { display:grid;gap:6px;flex:1;min-width:150px; }
+#admin-root .smsgate-panel :is(button,select) { min-height:44px;padding:10px 13px;border:1px solid #bacbdf;border-radius:9px;background:#fff;color:#123d79;font-size:14px; }
+#admin-root .smsgate-panel button:disabled { opacity:.55;cursor:not-allowed; }
+#admin-root .smsgate-card>header { display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between; }
+#admin-root .smsgate-card h3 { margin:0;font-size:16px;overflow-wrap:anywhere; }
+#admin-root .smsgate-badge { padding:5px 8px;border-radius:7px;background:#e7f6ed;color:#175033;font-size:12px;line-height:1.5; }
+#admin-root .smsgate-content { margin:15px 0;padding:13px;border:1px solid #d6e0ed;border-radius:9px;background:#f2f5fa;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.65; }
+#admin-root .smsgate-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px; }
+#admin-root .smsgate-field { min-width:0;overflow-wrap:anywhere; }
+#admin-root .smsgate-field span { display:block;color:#53627a;font-size:12px;margin-bottom:4px; }
+#admin-root .smsgate-field strong { font-size:13px;line-height:1.5; }
+#admin-root .smsgate-panel details { margin-top:18px;border-top:1px solid #d6e0ed;padding-top:13px; }
+#admin-root .smsgate-panel summary { color:#123d79;cursor:pointer;line-height:1.5; }
+#admin-root .smsgate-panel pre { padding:12px;border-radius:8px;background:#f2f5fa;color:#152743;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6; }
+#admin-root .smsgate-help { color:#53627a;font-size:12px;line-height:1.6; }
+@media(max-width:480px) {
+  #admin-root .smsgate-stats { grid-template-columns:1fr;gap:8px; }
+  #admin-root .smsgate-stats>div { display:flex;align-items:center;justify-content:space-between;gap:12px; }
+  #admin-root .smsgate-stats strong { margin:0; }
+  #admin-root .smsgate-card,#admin-root .smsgate-config { padding:13px; }
+}

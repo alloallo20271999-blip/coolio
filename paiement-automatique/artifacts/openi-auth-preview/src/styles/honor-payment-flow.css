@@ -1,0 +1,796 @@
+/* Direct Mobile Money flow — intentionally mirrors the compact blue payment form. */
+.athlon-payment.sp-live {
+  --sp-bg: #568be4;
+  --sp-ink: #15191f;
+  --sp-muted: #69727d;
+  --sp-green: #315b78;
+  --sp-lime: #e8f1f7;
+  --sp-edge: #d8dfe8;
+  --sp-panel: #fff;
+  min-height: 100dvh;
+  color: #17202a;
+  background: #568be4;
+  font-family: system-ui, sans-serif;
+}
+.athlon-payment.sp-live .sp-page {
+  width: min(100%, 520px);
+  min-height: 100dvh;
+  padding: 8px 16px 32px;
+}
+.athlon-payment.sp-live .sp-hero {
+  height: 54px;
+  overflow: visible;
+  border-radius: 0;
+  color: #fff;
+  background: transparent;
+}
+.athlon-payment.sp-live .sp-topline {
+  align-items: center;
+  padding: 0;
+}
+.athlon-payment.sp-live .sp-brand {
+  width: auto;
+  height: 40px;
+  padding: 0;
+  color: #fff;
+  background: transparent;
+  font-size: 20px;
+}
+.athlon-payment.sp-live .honor-inline-brand { color: inherit; letter-spacing: .08em; }
+.athlon-payment.sp-live .sp-language {
+  border-color: rgba(255,255,255,.55);
+  background: rgba(31,82,160,.28);
+}
+.athlon-payment.sp-live .sp-language button[aria-pressed="true"] { color: #315b78; background: #fff; }
+.athlon-payment.sp-live .sp-hero-copy { display: none; }
+.athlon-payment.sp-live .sp-shell {
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.athlon-payment.sp-live .sp-provider { display: block; margin: 4px 8px 20px; color: #fff; }
+.athlon-payment.sp-live .sp-provider-row { display: none; }
+.athlon-payment.sp-live .sp-amount-row {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  font-size: 14px;
+}
+.athlon-payment.sp-live .sp-amount-row strong {
+  display: block;
+  width: 100%;
+  padding: 0;
+  color: #fff;
+  background: transparent;
+  font-size: clamp(25px, 7vw, 34px);
+}
+.athlon-payment.sp-live .honor-direct-step,
+.athlon-payment.sp-live .sp-status-panel,
+.athlon-payment.sp-live .honor-submitted {
+  min-width: 0;
+  padding: 20px 17px;
+  border: 1px solid rgba(25,59,104,.1);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(27,65,122,.16);
+}
+.athlon-payment.sp-live .honor-direct-step > h2 {
+  margin: 0 0 17px;
+  color: #1c2835;
+  font-size: 17px;
+  font-weight: 700;
+}
+.athlon-payment.sp-live .sp-operator-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.athlon-payment.sp-live .sp-operator {
+  position: relative;
+  min-height: 62px;
+  padding: 10px 40px 10px 16px;
+  border: 1px solid #e1e5e9;
+  border-radius: 11px;
+  color: #244159;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(20,45,70,.12);
+  text-align: left;
+}
+.athlon-payment.sp-live .sp-provider-word { font-size: 16px; text-align: left; }
+.athlon-payment.sp-live .sp-operator-name { margin-top: 3px; color: #607080; font-size: 12px; text-align: left; }
+.athlon-payment.sp-live .sp-operator-check {
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  border-color: #b8c4ce;
+  color: #fff;
+  background: transparent;
+}
+.athlon-payment.sp-live .sp-operator[aria-pressed="true"] .sp-operator-check {
+  border-color: #65a2bc;
+  background: #65a2bc;
+}
+.athlon-payment.sp-live .honor-direct-step .sp-notice { margin: 14px 0 0; color: #536272; font-size: 13px; }
+.athlon-payment.sp-live .honor-pay-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 21px;
+  padding: 0;
+  list-style: none;
+}
+.athlon-payment.sp-live .honor-pay-steps li {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: #9aa2aa;
+  text-align: center;
+}
+.athlon-payment.sp-live .honor-pay-steps li:not(:last-child)::after {
+  position: absolute;
+  top: 16px;
+  left: calc(50% + 22px);
+  width: calc(100% - 44px);
+  height: 2px;
+  background: #d2d5d9;
+  content: "";
+}
+.athlon-payment.sp-live .honor-pay-steps li > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 2px solid #d0d4d8;
+  border-radius: 50%;
+  color: #969da4;
+  font-size: 15px;
+  font-weight: 600;
+  background: #fff;
+}
+.athlon-payment.sp-live .honor-pay-steps li.is-active,
+.athlon-payment.sp-live .honor-pay-steps li.is-done { color: #315b78; }
+.athlon-payment.sp-live .honor-pay-steps li.is-active > span,
+.athlon-payment.sp-live .honor-pay-steps li.is-done > span { border-color: #68a1ba; color: #315b78; }
+.athlon-payment.sp-live .honor-pay-steps small { max-width: 108px; font-size: 10px; line-height: 1.3; }
+.athlon-payment.sp-live .honor-selected-operator {
+  margin: 0 0 15px;
+  color: #56616c;
+  font-size: 13px;
+}
+.athlon-payment.sp-live .sp-form { display: grid; gap: 9px; }
+.athlon-payment.sp-live .sp-phone-label { margin: 0; color: #171c22; font-size: 14px; font-weight: 700; }
+.athlon-payment.sp-live .sp-phone {
+  min-height: 50px;
+  border: 1px solid #cfd4d9;
+  border-radius: 11px;
+  background: #fff;
+}
+.athlon-payment.sp-live .sp-prefix { color: #536373; }
+.athlon-payment.sp-live .sp-phone input { min-height: 48px; color: #18212a; }
+.athlon-payment.sp-live .sp-phone input::placeholder { color: #999fa5; }
+.athlon-payment.sp-live .honor-note-warning {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  color: #8d531d;
+  background: #ffe49a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.athlon-payment.sp-live .honor-step-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 7px; }
+.athlon-payment.sp-live .sp-primary {
+  min-height: 48px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: #588fe9;
+  box-shadow: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+.athlon-payment.sp-live .honor-step-actions .sp-primary { margin: 0; }
+.athlon-payment.sp-live .sp-return-link {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: #70abc6;
+  font-size: 14px;
+}
+.athlon-payment.sp-live .sp-return-link:disabled { opacity: .55; }
+.athlon-payment.sp-live .honor-confirm-list {
+  display: grid;
+  gap: 13px;
+  margin: 0 0 13px;
+}
+.athlon-payment.sp-live .honor-confirm-list div { display: grid; gap: 4px; }
+.athlon-payment.sp-live .honor-confirm-list dt { color: #62686f; font-size: 13px; }
+.athlon-payment.sp-live .honor-confirm-list dd { margin: 0; color: #16191d; font-size: 18px; overflow-wrap: anywhere; }
+.athlon-payment.sp-live .honor-confirm-list div:last-child dd { font-size: 20px; }
+.athlon-payment.sp-live .honor-cancel-before {
+  display: block;
+  margin: 15px auto 0;
+  padding: 8px 12px;
+  border: 0;
+  color: #555b61;
+  background: transparent;
+  text-decoration: underline;
+}
+.athlon-payment.sp-live .sp-status-panel { display: grid; justify-items: center; text-align: center; }
+.athlon-payment.sp-live .sp-status-panel h2 { color: #315b78; }
+.athlon-payment.sp-live .honor-submitted { display: grid; justify-items: center; margin-top: 14px; text-align: center; }
+.athlon-payment.sp-live .honor-submitted > svg { width: 30px; height: 30px; margin-bottom: 13px; color: #111; }
+.athlon-payment.sp-live .honor-submitted h2 { margin: 0; color: #315b78; font-size: 18px; }
+.athlon-payment.sp-live .honor-submitted p { color: #30465d; line-height: 1.5; }
+.athlon-payment.sp-live .honor-later-link { color: #244b70; font-size: 14px; text-decoration: underline; }
+.athlon-payment.sp-live .sp-ussd { width: 100%; border-radius: 9px; background: #f3f6f8; color: #29465c; }
+.athlon-payment.sp-live .sp-validation { color: #972e29; }
+.athlon-payment.sp-live :is(button, a, input):focus-visible { outline: 3px solid #f0b82f; outline-offset: 2px; }
+
+/* Manual deposit: HONOR identity, live channel data and configured logos only. */
+.deposit-page--operator,
+.deposit-page--confirmation {
+  background: #087a3c;
+}
+.deposit-page--operator .oep-page,
+.deposit-page--confirmation .oep-page {
+  background: #087a3c;
+  border: 0;
+  box-shadow: none;
+}
+.deposit-page--operator .oep-top,
+.deposit-page--confirmation .oep-top {
+  min-height: 82px;
+  padding: 15px 18px;
+  border-radius: 13px;
+  background: #fff !important;
+  box-shadow: none;
+}
+.deposit-page--operator .oep-top::before,
+.deposit-page--confirmation .oep-top::before { display: none; }
+.deposit-page--operator .oep-top-brand,
+.deposit-page--confirmation .oep-top-brand { display: flex; }
+.deposit-page--operator .oep-top-name,
+.deposit-page--confirmation .oep-top-name { color: #075e30; }
+.deposit-page--operator .oep-top-signature,
+.deposit-page--confirmation .oep-top-signature { color: #647067; }
+.deposit-page--operator .oep-top-pay,
+.deposit-page--confirmation .oep-top-pay {
+  position: relative;
+  z-index: 1;
+  color: #075e30;
+}
+.deposit-page--operator .oep-top-pay-copy strong,
+.deposit-page--confirmation .oep-top-pay-copy strong { color: #075e30; font-size: 20px; }
+.deposit-page--operator .oep-top-pay-copy small,
+.deposit-page--confirmation .oep-top-pay-copy small { color: #59655e; }
+.deposit-page--operator .deposit-card,
+.deposit-page--confirmation .deposit-card { border: 0; border-radius: 14px; box-shadow: none; }
+.deposit-page--operator .deposit-amount-bar {
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: #05632f;
+}
+.deposit-page--operator .deposit-amount-label { color: #ffe250; }
+.deposit-page--operator .deposit-amount-value { color: #fff; }
+.deposit-page--operator .deposit-operator-choice {
+  overflow: hidden;
+  border: 1px solid #e2e7e8;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+}
+.deposit-page--operator .deposit-operator-choice:has(.deposit-operator[aria-pressed="true"]) {
+  border-color: #08713a;
+  box-shadow: 0 0 0 2px rgba(8,113,58,.16);
+}
+.deposit-page--operator .deposit-operator { min-height: 70px; }
+.deposit-page--operator .deposit-phone-wrap {
+  border-color: #8aab99;
+  background: #f8fbf9;
+}
+.deposit-page--operator .deposit-submit {
+  min-height: 52px;
+  border-radius: 2px;
+  background: #08753b;
+  box-shadow: 0 2px 5px rgba(0,0,0,.2);
+}
+.deposit-page--confirmation .deposit-detail-card {
+  padding: 13px 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #ffd522;
+  box-shadow: none;
+}
+.deposit-page--confirmation .deposit-detail-icon { display: none; }
+.deposit-page--confirmation .deposit-detail-label { color: #713d25; }
+.deposit-page--confirmation .deposit-detail-value { color: #713d25; }
+.deposit-page--confirmation .deposit-detail-card .deposit-copy { color: #075f32; }
+.deposit-page--confirmation .deposit-ussd-card { border-radius: 13px; }
+@media (max-width: 390px) {
+  .athlon-payment.sp-live .sp-page { padding-inline: 12px; }
+  .athlon-payment.sp-live .honor-direct-step,
+  .athlon-payment.sp-live .sp-status-panel,
+  .athlon-payment.sp-live .honor-submitted { padding: 17px 13px; }
+  .athlon-payment.sp-live .honor-pay-steps small { font-size: 9px; }
+}
+
+/* Reference-exact direct screens: amount sits on blue, only flow content is carded. */
+.athlon-payment.sp-live .sp-page {
+  width: min(100%, 488px);
+  padding: 18px 16px 30px;
+}
+.athlon-payment.sp-live :is(button, input) { font-family: system-ui, sans-serif; }
+.athlon-payment.sp-live .sp-shell {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.athlon-payment.sp-live .sp-provider {
+  margin: 0 3px 22px;
+  color: #fff;
+}
+.athlon-payment.sp-live .sp-amount-topline {
+  display: flex;
+  min-height: 26px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.athlon-payment.sp-live .sp-back-amount {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+}
+.athlon-payment.sp-live .sp-back-amount svg { width: 15px; height: 15px; }
+.athlon-payment.sp-live .sp-language {
+  padding: 1px;
+  border-color: rgba(255,255,255,.34);
+  background: rgba(29,72,133,.2);
+}
+.athlon-payment.sp-live .sp-language button {
+  min-width: 31px;
+  height: 23px;
+  color: #fff;
+  font-size: 10px;
+}
+.athlon-payment.sp-live .sp-language button[aria-pressed="true"] { color: #416fb3; background: #fff; }
+.athlon-payment.sp-live .sp-amount-row {
+  display: block;
+  min-height: 0;
+  padding: 4px 0 0;
+  color: #fff;
+  font-size: 1px;
+  line-height: 1;
+  background: transparent;
+}
+.athlon-payment.sp-live .sp-amount-row strong {
+  display: block;
+  padding: 0;
+  color: #fff !important;
+  background: transparent;
+  font-size: clamp(27px, 7.5vw, 36px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.athlon-payment.sp-live .sp-amount-row strong b { color: #fff !important; font-weight: 700; }
+.athlon-payment.sp-live .honor-operator-screen {
+  padding: 0 2px;
+  color: #fff;
+}
+.athlon-payment.sp-live .honor-operator-screen h2 {
+  margin: 0 0 31px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 400;
+}
+.athlon-payment.sp-live .honor-operator-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.athlon-payment.sp-live .honor-operator-list .sp-operator {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 13px;
+  color: #29445d;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(33,63,97,.18);
+  text-align: left;
+}
+.athlon-payment.sp-live .honor-operator-fullname {
+  color: #29445d;
+  font-size: 16px;
+  font-weight: 600;
+}
+.athlon-payment.sp-live .honor-operator-list .sp-operator::after {
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid #8f969d;
+  border-right: 2px solid #8f969d;
+  content: "";
+  transform: rotate(45deg);
+}
+.athlon-payment.sp-live .honor-operator-list .sp-operator-check { display: none; }
+.athlon-payment.sp-live .honor-direct-step,
+.athlon-payment.sp-live .honor-request-card {
+  display: block;
+  padding: 20px 17px;
+  border: 0;
+  border-radius: 13px;
+  color: #191c20;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(35,65,101,.16);
+}
+.athlon-payment.sp-live .honor-request-card .honor-pay-steps,
+.athlon-payment.sp-live .honor-direct-step .honor-pay-steps { margin-bottom: 23px; }
+.athlon-payment.sp-live .honor-direct-step > h2 {
+  margin: 0 0 15px;
+  color: #171b20;
+  font-size: 17px;
+}
+.athlon-payment.sp-live .honor-direct-step .sp-form { display: grid; gap: 8px; }
+.athlon-payment.sp-live .honor-direct-step .honor-note-warning {
+  margin: 0 0 10px;
+  padding: 12px;
+  color: #9a5720;
+  background: #ffe39a;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.athlon-payment.sp-live .honor-direct-step .sp-phone-label { margin: 0; }
+.athlon-payment.sp-live .honor-direct-step .sp-phone {
+  min-height: 54px;
+  border: 1px solid #cfd4d9;
+  border-radius: 11px;
+}
+.athlon-payment.sp-live .honor-direct-step .honor-selected-operator-label {
+  margin: 10px 0 0;
+  color: #16191e;
+  font-size: 14px;
+  font-weight: 700;
+}
+.athlon-payment.sp-live .honor-direct-step .honor-selected-operator {
+  margin: 0;
+  color: #62676d;
+  font-size: 16px;
+}
+.athlon-payment.sp-live .honor-step-actions { margin-top: 13px; }
+.athlon-payment.sp-live .honor-step-actions .sp-primary,
+.athlon-payment.sp-live .honor-step-actions .sp-return-link {
+  min-height: 49px;
+  border-radius: 9px;
+}
+.athlon-payment.sp-live .honor-request-card .sp-status-copy h2,
+.athlon-payment.sp-live .honor-request-card h2 {
+  color: #315b78;
+}
+.athlon-payment.sp-live .honor-request-card .honor-confirm-list {
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #e3e6e8;
+}
+.athlon-payment.sp-live .honor-request-card .sp-primary {
+  width: 100%;
+  margin: 12px 0 0;
+}
+.athlon-payment.sp-live .honor-request-card .sp-return-link {
+  width: 100%;
+  margin-top: 10px;
+}
+.athlon-payment.sp-live .honor-request-card .honor-later-link {
+  display: block;
+  margin: 16px auto 0;
+  color: #2c4d6e;
+  text-align: center;
+}
+.athlon-payment.sp-live .honor-wait-hint {
+  margin: 13px 0;
+  color: #33475d;
+  text-align: center;
+}
+.athlon-payment.sp-live .honor-request-card .sp-notice,
+.athlon-payment.sp-live .honor-request-card p {
+  line-height: 1.5;
+}
+.athlon-payment.sp-live .honor-request-success { text-align: center; }
+.athlon-payment.sp-live .honor-request-success .sp-success-mark { margin: 3px auto 15px; }
+.athlon-payment.sp-live .honor-request-success .sp-primary { justify-content: center; }
+.athlon-payment.sp-live .honor-new-payment {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border: 1px solid rgba(255,255,255,.58);
+  border-radius: 11px;
+  color: #fff;
+  background: rgba(44,96,171,.28);
+}
+.athlon-payment.sp-live .honor-new-payment summary {
+  min-height: 28px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.athlon-payment.sp-live .honor-new-payment p { line-height: 1.5; }
+.athlon-payment.sp-live .honor-new-payment .sp-primary { width: 100%; }
+.athlon-payment.sp-live .honor-request-uncertain .sp-primary { width: 100%; }
+.athlon-payment.sp-live .sp-validation:not(:empty) {
+  padding: 11px 13px;
+  border-radius: 8px;
+  color: #8b2826;
+  background: #fff2ef;
+}
+.athlon-payment.sp-live .sp-validation button {
+  border: 0;
+  color: #294b6a;
+  background: transparent;
+  text-decoration: underline;
+}
+
+/* Manual references use one plain utility bar, then amount, then white card. */
+.deposit-page--operator,
+.deposit-page--confirmation {
+  min-height: 100dvh;
+  padding: 0;
+  color: #202823;
+  background: #087a3c !important;
+  font-family: system-ui, sans-serif;
+}
+.deposit-page--operator .oep-fit-viewport,
+.deposit-page--confirmation .oep-fit-viewport {
+  width: min(100%, 520px);
+  flex: 0 1 auto;
+}
+.deposit-page--operator .oep-fit-content,
+.deposit-page--confirmation .oep-fit-content { width: 100%; }
+.deposit-page--operator .oep-page,
+.deposit-page--confirmation .oep-page {
+  width: 100%;
+  min-height: 100dvh;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 14px 16px 30px;
+  border: 0;
+  background: #087a3c;
+  box-shadow: none;
+}
+.deposit-page--operator .honor-manual-topbar,
+.deposit-page--confirmation .honor-manual-topbar {
+  display: grid;
+  min-height: 66px;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 15px;
+  border-radius: 13px;
+  color: #173d2a;
+  background: #fff;
+}
+.honor-manual-brand { display: flex; min-width: 0; align-items: center; gap: 9px; }
+.honor-manual-brand > strong { color: #175f35; font-size: 18px; letter-spacing: .08em; }
+.honor-manual-brand > small { overflow: hidden; color: #54665a; font-size: 11px; text-overflow: ellipsis; }
+.honor-manual-brand > span:not(.operator-logo) { display: none; }
+.honor-manual-brand .operator-logo { width: 39px; height: 39px; flex: none; }
+.honor-manual-timer {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: #2c6750;
+  background: #e5f2eb;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.honor-manual-languages { display: flex; gap: 3px; padding: 3px; border-radius: 999px; background: #08743a; }
+.honor-manual-languages button {
+  min-width: 31px;
+  height: 27px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: transparent;
+  font: 600 10px system-ui, sans-serif;
+  cursor: pointer;
+}
+.honor-manual-languages button[aria-pressed="true"] { color: #075e30; background: #fff; }
+.deposit-page--operator .deposit-amount-bar,
+.deposit-page--confirmation .deposit-amount-bar {
+  min-height: 63px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: #05632f;
+}
+.deposit-page--operator .deposit-amount-label,
+.deposit-page--confirmation .deposit-amount-label { color: #ffe255; font-size: 13px; }
+.deposit-page--operator .deposit-amount-value,
+.deposit-page--confirmation .deposit-amount-value { color: #fff; font-size: 24px; }
+.deposit-page--operator .deposit-card,
+.deposit-page--confirmation .deposit-card {
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: none;
+}
+.deposit-page--operator .deposit-content,
+.deposit-page--confirmation .deposit-content { width: 100%; }
+.deposit-page--operator .deposit-body,
+.deposit-page--confirmation .deposit-body { padding: 17px; gap: 13px; }
+.deposit-page--operator .deposit-section-title {
+  margin: 0;
+  color: #202820;
+  font-size: 16px;
+  font-weight: 700;
+}
+.deposit-page--operator .deposit-operator-set { width: 100%; }
+.deposit-page--operator .deposit-operator-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.deposit-page--operator .deposit-operator-choice {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #e1e5e6;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(20,35,27,.12);
+}
+.deposit-page--operator .deposit-operator {
+  display: flex;
+  width: 100%;
+  min-height: 74px;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 15px;
+  border: 0;
+  border-radius: 12px;
+  color: #242b27;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.deposit-page--operator .deposit-operator[aria-pressed="true"] {
+  color: #fff;
+  background: #c93235;
+}
+.deposit-page--operator .operator-logo { flex: none; background-color: #fff; }
+.deposit-page--operator .deposit-operator-name {
+  flex: 1;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 700;
+}
+.deposit-page--operator .deposit-check {
+  width: 25px;
+  height: 25px;
+  border: 2px solid #d2d7d8;
+  border-radius: 50%;
+  color: transparent;
+}
+.deposit-page--operator .deposit-operator[aria-pressed="true"] .deposit-check {
+  border-color: #ffda31;
+  color: #553f02;
+  background: #ffda31;
+}
+.deposit-page--operator .deposit-phone-wrap {
+  min-height: 53px;
+  padding-inline: 10px;
+  border: 1px solid #a5b9ac;
+  border-radius: 7px;
+  background: #f3f7f4;
+}
+.deposit-page--operator .deposit-phone-label { margin: 10px 0 7px; color: #202820; font-size: 14px; font-weight: 600; }
+.deposit-page--operator .deposit-form-warning {
+  margin: 7px 0 0;
+  padding: 10px;
+  border-radius: 8px;
+  color: #7d4f3f;
+  background: #edf7f0;
+}
+.deposit-page--operator .deposit-submit {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 2px;
+  color: #fff;
+  background: #08753b;
+  box-shadow: 0 2px 5px rgba(0,0,0,.18);
+}
+.deposit-page--operator .deposit-notice { display: none; }
+.deposit-page--confirmation .deposit-confirmation-header { display: none; }
+.deposit-page--confirmation .deposit-details { gap: 11px; }
+.deposit-page--confirmation .deposit-detail-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.deposit-page--confirmation .deposit-detail-icon { display: none; }
+.deposit-page--confirmation .deposit-detail-label {
+  grid-column: 1 / -1;
+  color: #58625b;
+  font-size: 14px;
+  font-weight: 600;
+}
+.deposit-page--confirmation .deposit-detail-value {
+  min-width: 0;
+  padding: 11px 13px;
+  border-radius: 10px;
+  color: #79451d;
+  background: #ffd522;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.deposit-page--confirmation .deposit-detail-card .deposit-copy {
+  min-height: 40px;
+  padding-inline: 12px;
+  color: #075f32;
+  background: transparent;
+}
+.deposit-page--confirmation .deposit-ussd-card,
+.deposit-page--confirmation .deposit-validation,
+.deposit-page--confirmation .deposit-payer-card { border-radius: 13px; }
+.deposit-page--operator :is(button, a, input):focus-visible,
+.deposit-page--confirmation :is(button, a, input):focus-visible {
+  outline: 3px solid #f1c431;
+  outline-offset: 2px;
+}
+@media (max-width: 390px) {
+  .deposit-page--operator .oep-page,
+  .deposit-page--confirmation .oep-page { padding-inline: 12px; }
+  .deposit-page--operator .honor-manual-topbar,
+  .deposit-page--confirmation .honor-manual-topbar { gap: 7px; padding-inline: 10px; }
+  .honor-manual-timer { padding-inline: 8px; font-size: 12px; }
+}
+
+/* Explicitly neutralize legacy column buttons and the outlined amount badge. */
+.athlon-payment.sp-live .sp-amount-row strong {
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  width:auto;max-width:100%;
+}
+.athlon-payment.sp-live .honor-operator-list .sp-operator { flex-direction:row;gap:12px; }
+.athlon-payment.sp-live .honor-operator-fullname { flex:1;min-width:0;text-align:left; }
+.athlon-payment.sp-live .honor-operator-list .sp-operator::after { flex:none; }
+.athlon-payment.sp-live :is(button,input,p,span,b,strong,h2,h3,small,dt,dd,a) { font-family:Arial,Helvetica,sans-serif; }
+.athlon-payment.sp-live .sp-prefix { background:#fff;color:#62676b;font-family:Arial,Helvetica,sans-serif;font-size:16px; }
+.athlon-payment.sp-live .honor-direct-step,
+.athlon-payment.sp-live .honor-request-card { margin-top:18px; }
+.athlon-payment.sp-live .honor-pay-steps small { font-size:10px;line-height:1.25; }
+.athlon-payment.sp-live .honor-confirm-copy { color:#17191e;font-size:14px;line-height:1.5;text-align:left; }
+.athlon-payment.sp-live .honor-request-card>.sp-confirm-icon { width:32px;height:40px;margin:20px auto 16px;border:0;border-radius:0;color:#111;background:transparent; }
+.athlon-payment.sp-live .honor-request-card>.sp-confirm-icon svg { width:26px;height:34px; }
+.athlon-payment.sp-live .honor-request-disclosure { margin:15px 0;color:#536778;font-size:12px; }
+.athlon-payment.sp-live .honor-request-disclosure summary { cursor:pointer; }
+.athlon-payment.sp-live .honor-request-disclosure .honor-request-details { margin:12px 0; }
+.athlon-payment.sp-live .honor-request-card:has(.honor-wait-hint) { display:flex;flex-direction:column;min-height:465px; }
+.athlon-payment.sp-live .honor-request-card:has(.honor-wait-hint)>.sp-primary { margin-top:auto; }

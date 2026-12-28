@@ -1,0 +1,26 @@
+@layer btl-finance-fields;
+@layer btl-finance-fields{
+  html body.ep-finance #amount,
+  html body.ep-finance #amount:focus-visible,
+  html body.ep-finance #amount:is(:autofill,:-webkit-autofill){
+    min-width:0;width:100%;height:58px;padding:0;border:0!important;border-radius:0!important;
+    background:transparent!important;color:#0d1013!important;-webkit-text-fill-color:#0d1013!important;
+    font-size:28px!important;outline:0!important;box-shadow:none!important;caret-color:#0d1013;
+  }
+  html body.ep-finance #amount::placeholder{
+    color:#a1a5aa!important;-webkit-text-fill-color:#a1a5aa!important;font-size:17px!important;
+  }
+}
+body.ep-finance label:has(>input#amount){display:flex;align-items:center;gap:12px;min-height:64px;padding:0!important;border:0!important;border-bottom:1px solid #dfe2e5!important;border-radius:0!important;background:transparent!important}
+body.ep-finance label:has(>input#amount):focus-within{border-bottom-color:#68cbfb!important}
+body.ep-finance label:has(>input#amount)>span{font-size:20px!important;color:#272b30}
+.btl-channel-picker{margin:0}
+.btl-channel-picker>summary{box-sizing:border-box;min-height:56px;padding:14px 16px;display:flex;align-items:center;gap:12px;list-style:none;background:#68cbfb;color:#fff;border-radius:12px;cursor:pointer;font-size:18px;font-weight:500}
+.btl-channel-picker>summary::-webkit-details-marker{display:none}
+.btl-channel-picker>summary>svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
+.btl-channel-picker>summary>[data-payment-country]{flex:1}
+.btl-channel-selected{width:22px;height:22px;flex:none;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:14px}
+.btl-channel-picker:not([open])>.channel-list{display:none!important}
+.btl-channel-picker[open]>.channel-list{display:grid!important;margin-top:8px}
+.btl-channel-picker>summary:focus-visible{outline:3px solid #217da8;outline-offset:3px}
+body.ep-finance .payment-submit{font-size:17px!important;font-weight:500!important;border-radius:13px!important}

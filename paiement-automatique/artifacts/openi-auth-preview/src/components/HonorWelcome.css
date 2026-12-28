@@ -1,0 +1,73 @@
+.hw-notice.ov{
+  position:fixed!important;inset:0!important;z-index:2147482000!important;
+  box-sizing:border-box;display:grid;place-items:center;
+  padding:max(46px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom));
+  background:#121318ad;backdrop-filter:blur(2px);overflow:auto;
+  font-family:Roboto,Arial,sans-serif;
+}
+.hw-notice.ov .dlg{
+  position:relative;box-sizing:border-box;display:flex;flex-direction:column;
+  width:min(100%,390px);max-width:390px;max-height:min(760px,calc(100dvh - 78px));
+  padding:0;overflow:visible;background:#f2eaf5;border:1px solid #fff8;border-radius:10px;
+  box-shadow:0 22px 80px #0004;color:#202027;outline:0;
+}
+.hw-art{
+  position:relative;flex:0 0 auto;height:clamp(76px,14dvh,122px);
+  overflow:hidden;border-radius:9px 9px 0 0;
+  background:radial-gradient(ellipse at 84% 16%,#e0d4ef 0,transparent 70%),linear-gradient(140deg,#d4c9ee,#f4e4eb);
+}
+.hw-phone{position:absolute;display:block;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(2px 8px 5px #55416823)}
+.hw-phone-light{width:148px;height:170px;left:4px;top:-36px;transform:rotate(-25deg)}
+.hw-phone-dark{width:114px;height:140px;left:119px;top:34px;transform:rotate(24deg)}
+.hw-seal{
+  box-sizing:border-box;position:absolute;left:50%;top:-36px;transform:translateX(-50%);
+  display:grid;place-items:center;z-index:2;width:78px;height:78px;
+  border:2px solid #fff;border-radius:50%;background:linear-gradient(135deg,#ebe3f2,#fff5f8);
+  box-shadow:0 0 12px #fff9;font-size:16px;font-weight:600;letter-spacing:1.4px;
+}
+.hw-close{
+  position:absolute;right:7px;top:7px;z-index:3;display:grid;place-items:center;
+  width:36px;height:36px;border:1px solid #fff9;border-radius:50%;background:#ffffffa6;color:#635d6c;cursor:pointer;
+}
+.hw-copy{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:13px 19px 5px;font-size:clamp(10.5px,1.55dvh,12.5px);line-height:1.42}
+.hw-intro{margin:0 0 8px}
+.hw-promo{
+  margin:0 0 12px;padding:15px 14px;border:1px solid #f5d083;border-radius:14px;
+  background:linear-gradient(120deg,#42215f,#6a3783 64%,#8b456e);
+  color:#fff2ca;box-shadow:0 5px 16px #58306b24;
+  font-size:clamp(17px,4.7vw,21px);font-weight:800;line-height:1.3;text-align:center;
+  text-wrap:balance;overflow-wrap:break-word;
+}
+.hw-minimum{margin:0 0 10px;color:#6d6174;font-size:.93em}
+.hw-rules{margin:0;padding-left:17px}
+.hw-rules li{margin:0 0 7px;padding-left:2px}
+.hw-rules li::marker{font-weight:500}
+.hw-rules strong{font-weight:600}
+.hw-announcement{margin:10px 0 0;padding-top:8px;border-top:1px solid #dcd0e4;overflow-wrap:anywhere}
+.hw-announcement h2{font-size:inherit;margin:0 0 4px;font-weight:600}
+.hw-announcement p{margin:0;white-space:pre-line}
+.hw-footer{flex:0 0 auto;display:grid;gap:7px;padding:10px 18px 15px}
+.hw-contacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hw-contacts>.hw-contact:first-child{grid-column:1/-1}
+.hw-contact,.hw-accept{box-sizing:border-box;min-height:39px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:25px;font:500 12px Roboto,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.hw-contact{background:#9b8aca;color:white}
+.hw-contact.hw-telegram{background:#27a9d8}
+.hw-accept{min-height:42px;background:#ac99cf;color:#fff;font-size:14px}
+.hw-close:focus-visible,.hw-contact:focus-visible,.hw-accept:focus-visible{outline:3px solid #68538e;outline-offset:3px}
+.hw-contact:hover,.hw-accept:hover{filter:brightness(1.06)}
+@media(max-height:670px){
+  .hw-notice.ov{padding-top:36px;padding-bottom:10px}
+  .hw-notice.ov .dlg{max-height:calc(100dvh - 51px)}
+  .hw-art{height:65px}
+  .hw-seal{width:61px;height:61px;top:-29px;font-size:13px}
+  .hw-copy{padding:9px 15px 3px;font-size:10.5px;line-height:1.32}
+  .hw-rules li{margin-bottom:5px}
+  .hw-intro,.hw-minimum{margin-bottom:6px}
+  .hw-footer{padding:7px 14px 10px;gap:5px}
+  .hw-contact{min-height:34px}
+  .hw-accept{min-height:36px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hw-notice.ov .dlg{animation:hw-appear .18s ease-out}
+  @keyframes hw-appear{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+}

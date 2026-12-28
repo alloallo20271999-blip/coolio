@@ -1,0 +1,235 @@
+/* NARKE platform notice — shared by the standalone route and its modal. */
+:root {
+  color-scheme: dark;
+}
+
+body.notification-page {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 15%, #00465c80, transparent 65%), #00131e;
+  color: #f5fbff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.notification-card,
+dialog:has([data-notification-card]) [data-notification-card],
+.platform-notification-dialog [data-notification-card] {
+  box-sizing: border-box;
+  width: calc(100% - 38px);
+  max-width: 440px;
+  height: min(60dvh, 520px);
+  max-height: calc(100dvh - 40px);
+  margin: 0 auto;
+  padding: 20px 11px 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #48cedd88;
+  box-shadow: 0 24px 70px #0009, inset 0 1px 0 #77eaff33;
+  background: linear-gradient(145deg, #07394b, #001725 80%);
+  color: #f5fbff;
+  font-size: 13px;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+body.notification-page main.page {
+  background: transparent;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.notification-page .page-header {
+  display: none;
+}
+
+#notification-title {
+  flex: none;
+  margin: 13px 4px 14px;
+  color: #00e8f5;
+  text-align: center;
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.notification-copy {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 10px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #b8b8b8 transparent;
+}
+
+.notification-copy p {
+  margin: 7px 0;
+}
+
+.notification-copy ol {
+  list-style: decimal;
+  margin: 19px 0 0;
+  padding-left: 16px;
+}
+
+.notification-copy li {
+  padding-left: 0;
+  margin: 0 0 1px;
+}
+
+.notification-disclaimer {
+  color: #d2e7ef;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.notification-caveat {
+  color: #505050;
+  font-size: 11px;
+}
+
+.notification-actions {
+  flex: none;
+  padding-top: 5px;
+}
+
+.notification-telegram {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 15px;
+}
+
+.notification-telegram a:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.notification-telegram a {
+  box-sizing: border-box;
+  flex: 1 1 50%;
+  min-height: 40px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 8px !important;
+  border: 0;
+  border-radius: 7px;
+  background: linear-gradient(110deg, #00475a, #002536);
+  color: #fff !important;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.notification-actions [data-notification-close] {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-height: 39px;
+  padding: 9px 12px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: linear-gradient(105deg, #00e8f5, #00bcd4) !important;
+  color: #00131e !important;
+  font: inherit;
+  cursor: pointer;
+}
+
+.notification-actions a:active,
+.notification-actions button:active {
+  opacity: .84;
+}
+
+dialog:has([data-notification-card]),
+dialog.platform-notification-dialog {
+  box-sizing: border-box;
+  width: calc(100% - 38px) !important;
+  max-width: 462px !important;
+  max-height: calc(100dvh - 40px) !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: #101010;
+  box-shadow: 0 18px 64px rgb(0 0 0 / 35%) !important;
+}
+
+dialog:has([data-notification-card]) [data-notification-card],
+dialog.platform-notification-dialog [data-notification-card] {
+  width: 100%;
+  height: min(60dvh, 520px);
+  max-height: calc(100dvh - 40px);
+  margin: 0 !important;
+}
+
+dialog:has([data-notification-card])::backdrop,
+dialog.platform-notification-dialog::backdrop {
+  background: rgb(0 0 0 / 92%);
+}
+
+@media (max-height: 600px) {
+  .notification-card,
+  dialog:has([data-notification-card]) [data-notification-card],
+  .platform-notification-dialog [data-notification-card] {
+    height: calc(100dvh - 32px);
+    max-height: calc(100dvh - 32px);
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  #notification-title {
+    margin-top: 4px;
+    margin-bottom: 7px;
+    font-size: 21px;
+  }
+
+  .notification-telegram {
+    margin-bottom: 9px;
+  }
+}
+
+/* Shared E-BIKE Pro notice surface (standalone notification and homepage dialog). */
+:root { color-scheme: light; }
+body.notification-page {
+  background: #f1f4f9;
+  color: #152743;
+  font-family: "DM Sans", sans-serif;
+}
+.notification-card,
+dialog:has([data-notification-card]) [data-notification-card],
+.platform-notification-dialog [data-notification-card] {
+  border: 1px solid #dce4f1;
+  border-radius: 20px;
+  background: #fff;
+  color: #152743;
+  box-shadow: 0 24px 70px rgb(18 44 84 / 22%);
+  font-family: "DM Sans", sans-serif;
+}
+#notification-title { color: #123d79; font-family: "Outfit", sans-serif; }
+.notification-disclaimer { color: #52627b; }
+.notification-caveat { color: #52627b; }
+.notification-telegram a {
+  border: 1px solid #dce4f1;
+  border-radius: 11px;
+  background: #edf2f8;
+  color: #123d79 !important;
+  font-weight: 700;
+}
+.notification-actions [data-notification-close] {
+  border-radius: 11px !important;
+  background: #df1e2b !important;
+  color: #fff !important;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+}
+dialog:has([data-notification-card])::backdrop,
+dialog.platform-notification-dialog::backdrop { background: rgb(16 37 69 / 48%); }
+dialog:has([data-notification-card]),
+dialog.platform-notification-dialog { border-radius: 20px !important; }

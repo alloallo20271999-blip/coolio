@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap");
+
+.ebn-current { --ebn-ink:#152743; --ebn-muted:#52627b; --ebn-blue:#123d79; min-height:100dvh; display:grid; place-items:center; padding:22px; background:#dce5f2; color:var(--ebn-ink); font:14px/1.5 "DM Sans",sans-serif; }
+.ebn-current * { box-sizing:border-box; }
+.ebn-current-card { display:flex; width:min(100%,440px); max-height:calc(100dvh - 44px); flex-direction:column; overflow:hidden; border:1px solid #dce4f1; border-radius:20px; padding:20px 11px 16px; background:#fff; box-shadow:0 24px 70px #122c5438; }
+.ebn-current-card h1 { flex:none; margin:13px 4px 14px; color:var(--ebn-blue); text-align:center; font:700 23px/1.2 "Outfit",sans-serif; }
+.ebn-current-copy { min-height:0; overflow:auto; padding:0 10px 8px; }
+.ebn-current-copy p { margin:7px 0; }
+.ebn-current-copy ol { margin:19px 0 0; padding-left:20px; }
+.ebn-current-copy li { margin-bottom:5px; }
+.ebn-current-disclaimer { color:var(--ebn-muted); font-size:11px; }
+.ebn-current-actions { flex:none; padding-top:5px; }
+.ebn-current-actions>div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:15px; }
+.ebn-current-actions a { display:grid; min-height:40px; place-items:center; border-radius:11px; padding:7px; background:#edf2f8; color:var(--ebn-blue); text-align:center; text-decoration:none; font-weight:700; }
+.ebn-current-actions a:last-child:nth-child(odd) { grid-column:1/-1; }
+.ebn-current-actions button { width:100%; min-height:42px; border:0; border-radius:11px; background:#df1e2b; color:white; font:700 14px "DM Sans",sans-serif; }
+.ebn-closed { border-radius:16px; padding:24px; background:white; }

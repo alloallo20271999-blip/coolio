@@ -1,0 +1,18 @@
+/* Exact notice styles extracted from pages/merchant-reference.css, scoped to this preview. */
+.notice-preview .wave-transfer-info {
+  display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;row-gap:6px;
+  margin:14px 0 20px;padding:16px;border:1px solid #c5e7ef;border-left:3px solid #159bc3;
+  border-radius:12px;background:#effaff;color:#304f63;
+}
+.notice-preview .wave-info-icon {
+  grid-column:1;grid-row:1 / span 2;display:grid;place-items:center;
+  width:30px;height:30px;border-radius:9px;background:#dcf2fa;color:#096d8c;
+}
+.notice-preview .wave-info-icon svg { width:20px;height:20px; }
+.notice-preview .wave-transfer-info h2 {
+  grid-column:2;align-self:center;margin:0;color:#17485f;
+  font-size:14px;font-weight:700;line-height:1.45;letter-spacing:0;
+}
+.notice-preview .wave-transfer-info p {
+  grid-column:2;margin:0;color:#304f63;font-size:14px;line-height:1.65;
+}

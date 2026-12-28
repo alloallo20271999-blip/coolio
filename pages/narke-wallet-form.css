@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+:root{--ep-ink:#112840;--ep-blue:#1346a6;--ep-red:#ed1c2b;--ep-paper:#f4f2ec;--ep-muted:#607184;--ep-line:#d5d9d7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body.ep-finance.ep-wallet-form-page{min-height:100dvh}
+body.ep-wallet-form-page .page{min-height:100dvh;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+body.ep-wallet-form-page .wallet-header{width:100%;grid-template-columns:50px 1fr auto;min-height:76px;padding:10px clamp(15px,5vw,68px);background:var(--ep-paper)}
+body.ep-wallet-form-page .wallet-header .back{width:40px;height:40px;font-size:24px}
+body.ep-wallet-form-page .wallet-brand{justify-self:center;line-height:0}
+body.ep-wallet-form-page .wallet-brand img{width:145px;max-height:48px}
+body.ep-wallet-form-page .wallet-header-label{color:var(--ep-muted);font:700 9px "DM Sans",sans-serif;letter-spacing:.17em}
+body.ep-wallet-form-page .wallet-content{width:min(1220px,calc(100% - 50px));margin:30px auto}
+body.ep-wallet-form-page .wallet-stage{display:grid;grid-template-columns:minmax(310px,.9fr) minmax(460px,1.1fr);min-height:650px;background:#fff;border-top:5px solid var(--ep-ink);box-shadow:0 20px 55px #11284012}
+body.ep-wallet-form-page .wallet-scene{position:relative;display:flex;min-height:600px;align-items:flex-end;padding:clamp(28px,5vw,68px);isolation:isolate;background:var(--ep-ink);color:#fff}
+body.ep-wallet-form-page .wallet-scene::before{position:absolute;z-index:-1;inset:0;content:"";background:linear-gradient(0deg,#112840ef,#1128402c 82%)}
+body.ep-wallet-form-page .wallet-scene::after{position:absolute;z-index:-1;top:22px;left:22px;width:52px;height:5px;content:"";background:var(--ep-red)}
+body.ep-wallet-form-page .wallet-scene>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% center}
+body.ep-wallet-form-page .wallet-scene-copy{max-width:450px}
+body.ep-wallet-form-page .wallet-scene-copy .narke-kicker{margin:0 0 15px;color:#ffc1c5;font-size:9px;font-weight:700;letter-spacing:.18em}
+body.ep-wallet-form-page .wallet-scene-copy h1{margin:0;font:600 clamp(48px,6vw,74px)/.92 Outfit,sans-serif;letter-spacing:-.06em}
+body.ep-wallet-form-page .wallet-scene-copy h1 span{color:#fff}
+body.ep-wallet-form-page .wallet-scene-copy>p:last-child{max-width:340px;color:#e0e7eb;font-size:14px;line-height:1.6}
+body.ep-wallet-form-page .scene-index{position:absolute;right:24px;top:22px;color:white;font-size:9px;font-weight:700;letter-spacing:.15em}
+body.ep-wallet-form-page .wallet-form{align-self:center;width:100%;padding:clamp(25px,5vw,68px);border:0;background:#fff}
+body.ep-wallet-form-page .narke-panel-heading{display:flex;justify-content:space-between;gap:14px;margin-bottom:27px;padding-bottom:18px;border-bottom:1px solid var(--ep-line)}
+body.ep-wallet-form-page .narke-panel-heading .narke-kicker{margin:0 0 8px;color:var(--ep-red);font-size:9px;font-weight:700;letter-spacing:.16em}
+body.ep-wallet-form-page .narke-panel-heading h2{margin:0;font:600 clamp(23px,3vw,32px)/1.1 Outfit,sans-serif;letter-spacing:-.04em}
+body.ep-wallet-form-page .narke-live-mark{display:grid;place-items:center;width:38px;height:38px;flex:none;background:var(--ep-ink);color:#fff;font:600 12px Outfit}
+body.ep-wallet-form-page .wallet-fields{display:grid;gap:20px}
+body.ep-wallet-form-page .wallet-field{display:grid;min-width:0;gap:8px}
+body.ep-wallet-form-page .wallet-form .field-label{margin:0;color:#34495d;font-size:13px;font-weight:700}
+body.ep-wallet-form-page .wallet-form .field-label span{color:var(--ep-red)}
+body.ep-wallet-form-page .wallet-form :is(.input,.select){width:100%;min-width:0;min-height:56px;padding:0 14px;border:1px solid #bfc9cb;border-radius:0;background:#fff!important;color:var(--ep-ink)!important;caret-color:var(--ep-ink);font:400 16px "DM Sans",sans-serif;box-shadow:none!important;outline:0}
+body.ep-wallet-form-page .wallet-form :is(.input,.select)::placeholder{color:#657689;opacity:1}
+body.ep-wallet-form-page .wallet-form :is(.input,.select):focus{border-color:var(--ep-blue);background:#fff!important;box-shadow:inset 0 -2px var(--ep-blue)!important;outline:0!important}
+body.ep-wallet-form-page .wallet-submit{display:flex;width:100%;min-height:56px;align-items:center;justify-content:space-between;gap:15px;margin-top:25px;padding:10px 15px;border:0;border-radius:0;background:var(--ep-red);color:#fff;font:700 14px "DM Sans",sans-serif}
+body.ep-wallet-form-page .wallet-submit:disabled{opacity:.62;cursor:wait}
+body.ep-wallet-form-page .wallet-submit span{font-size:20px;font-weight:400}
+body.ep-wallet-form-page .narke-record-status{min-height:20px;margin-top:9px;font-size:13px;overflow-wrap:anywhere}
+body.ep-wallet-form-page .wallet-cancel{display:inline-block;margin-top:10px;padding:8px 0;color:var(--ep-blue);font-size:12px;font-weight:700;text-decoration:none}
+body.ep-wallet-form-page .wallet-footnote{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin:15px 2px;color:var(--ep-muted);font-size:9px;font-weight:700;letter-spacing:.14em}
+body.ep-wallet-form-page .wallet-footnote>span{color:var(--ep-red);font-size:13px}
+body.ep-wallet-form-page .wallet-footnote i{width:24px;height:1px;background:var(--ep-red)}
+@media(max-width:800px){body.ep-wallet-form-page .wallet-content{width:min(680px,calc(100% - 30px));margin:20px auto}body.ep-wallet-form-page .wallet-stage{grid-template-columns:1fr;min-height:0}body.ep-wallet-form-page .wallet-scene{min-height:270px;padding:28px}body.ep-wallet-form-page .wallet-scene-copy h1{font-size:50px}body.ep-wallet-form-page .wallet-form{padding:28px}}
+@media(max-width:420px){body.ep-wallet-form-page .wallet-header{min-height:65px;grid-template-columns:40px 1fr auto;padding-inline:12px}body.ep-wallet-form-page .wallet-brand img{width:118px}body.ep-wallet-form-page .wallet-header-label{font-size:8px;letter-spacing:.1em}body.ep-wallet-form-page .wallet-content{width:calc(100% - 20px);margin:13px auto}body.ep-wallet-form-page .wallet-scene{min-height:230px;padding:21px}body.ep-wallet-form-page .wallet-scene-copy h1{font-size:clamp(32px,9vw,38px);line-height:1;letter-spacing:-.04em}body.ep-wallet-form-page .wallet-scene-copy>p:last-child{font-size:12px}body.ep-wallet-form-page .wallet-form{padding:23px 17px}body.ep-wallet-form-page .wallet-fields{gap:16px}body.ep-wallet-form-page .wallet-form :is(.input,.select){min-height:54px;padding-inline:12px}}

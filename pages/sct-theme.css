@@ -1,0 +1,2023 @@
+/* ==========================================================================
+   SCT SCOOTER — Automotive Futuristic Design System (Live App Theme)
+   Applies across all 11 member & auth screens without touching admin or
+   Paynora checkout contracts.
+   ========================================================================== */
+
+:root {
+  --sct-abyss: #020910;
+  --sct-navy: #061523;
+  --sct-graphite: #142638;
+  --sct-steel: #29465d;
+  --sct-orange: #ff7900;
+  --sct-orange-hot: #ff5100;
+  --sct-amber: #ffb52e;
+  --sct-blue: #36bfff;
+  --sct-silver: #c7d4e0;
+  --sct-white: #f8fafc;
+  --btl-cyan: #ff7900;
+  --btl-cyan-deep: #e24900;
+  --btl-pale: #102437;
+  --btl-bg: #020910;
+  --btl-white: #0b1c2d;
+  --btl-ink: #f8fafc;
+  --btl-muted: #9eb3c5;
+  --btl-line: rgba(114, 178, 218, 0.24);
+  color-scheme: dark;
+}
+
+/* Global Dark Automotive Canvas (except Produit which keeps its light studio catalog) */
+html,
+body {
+  overflow-x: clip !important;
+  max-width: 100vw !important;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body:not(.btl-products-page):not(.paynora-checkout-page) {
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(54, 191, 255, 0.14), transparent 58%),
+    radial-gradient(ellipse 75% 40% at 50% 100%, rgba(255, 121, 0, 0.14), transparent 65%),
+    linear-gradient(180deg, #030d17 0%, #051320 46%, #020810 100%) !important;
+  color: var(--sct-white) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+body :is(button, a):focus-visible {
+  outline: 2px solid var(--sct-orange) !important;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   1. SHARED FLOATING BOTTOM NAVBAR (Dark + Light Catalog Variant)
+   ========================================================================== */
+.btl-bottom-nav,
+.team-bottom-nav {
+  position: fixed !important;
+  z-index: 50 !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  transform: translateX(-50%) !important;
+  width: min(calc(100% - 20px), 420px) !important;
+  height: 66px !important;
+  padding: 0 6px !important;
+  border-radius: 22px !important;
+  background: linear-gradient(180deg, rgba(16, 35, 53, 0.96), rgba(6, 16, 27, 0.98)) !important;
+  border: 1px solid rgba(114, 178, 218, 0.34) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(166, 226, 255, 0.36),
+    inset 0 -1px 0 rgba(255, 121, 0, 0.45),
+    0 14px 28px rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(14px);
+}
+
+.btl-bottom-nav > a,
+.team-bottom-nav > a {
+  height: 52px !important;
+  border-radius: 14px !important;
+  color: #9cb2c5 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  transition: transform 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.btl-bottom-nav > a svg,
+.team-bottom-nav > a svg {
+  width: 21px !important;
+  height: 21px !important;
+  stroke: currentColor !important;
+  fill: none !important;
+}
+.team-bottom-nav > a svg {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+
+.btl-bottom-nav > a[aria-current="page"],
+.team-bottom-nav > a[aria-current="page"] {
+  color: #fff !important;
+  background: linear-gradient(180deg, #ff9d1c 0%, #e54700 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.6),
+    0 4px 14px rgba(255, 108, 0, 0.52) !important;
+}
+
+.btl-bottom-nav > a.btl-nav-center {
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.btl-nav-center > span {
+  top: -16px !important;
+  width: 54px !important;
+  height: 54px !important;
+  background: radial-gradient(circle at 32% 24%, #244663, #071625 75%) !important;
+  border: 2.5px solid #ff8c1a !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  box-shadow:
+    0 0 18px rgba(255, 121, 0, 0.72),
+    inset 0 0 10px rgba(54, 191, 255, 0.35) !important;
+}
+
+.btl-nav-center small {
+  top: 40px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: #b7cadb !important;
+}
+
+/* Light Navbar Variant for Produit */
+body.btl-products-page .btl-bottom-nav {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(148, 172, 196, 0.45) !important;
+  box-shadow: 0 10px 26px rgba(15, 34, 56, 0.16) !important;
+}
+body.btl-products-page .btl-bottom-nav > a {
+  color: #495a6c !important;
+}
+body.btl-products-page .btl-bottom-nav > a[aria-current="page"] {
+  color: #fff !important;
+}
+body.btl-products-page .btl-nav-center small {
+  color: #495a6c !important;
+}
+
+/* ==========================================================================
+   2. ACCUEIL (/accueil) — Automotive Cockpit Home
+   ========================================================================== */
+body.btl-home .btl-home-content {
+  width: min(100%, 440px);
+  padding: 0 14px 28px;
+}
+
+body.btl-home .btl-homebar {
+  height: 58px;
+  padding: 0 4px;
+  background: transparent !important;
+}
+
+body.btl-home .btl-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 26px !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  letter-spacing: -0.04em !important;
+  color: #fff !important;
+  text-shadow: 0 0 14px rgba(54, 191, 255, 0.35);
+}
+body.btl-home .btl-wordmark::after {
+  content: "SCOOTER";
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #ff8c1a;
+  text-shadow: 0 0 10px rgba(255, 121, 0, 0.55);
+}
+
+body.btl-home .btl-header-actions > a,
+body.btl-home .btl-header-actions > button {
+  width: 38px;
+  height: 38px;
+  color: #edf7ff !important;
+  background: linear-gradient(155deg, #173149, #071321) !important;
+  border: 1px solid rgba(139, 203, 239, 0.45) !important;
+  clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.25), 0 0 12px rgba(54, 191, 255, 0.16);
+}
+body.btl-home .btl-header-actions i {
+  background: #ff7900 !important;
+  box-shadow: 0 0 8px #ff7900;
+}
+
+body.btl-home .btl-home-hero {
+  height: 224px !important;
+  border-radius: 20px !important;
+  background:
+    radial-gradient(ellipse 80% 70% at 72% 45%, rgba(255, 121, 0, 0.28), transparent 62%),
+    url("/pages/assets/sct-night-skyline.webp") center/cover !important;
+  border: 1px solid rgba(114, 178, 218, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(166, 226, 255, 0.5),
+    inset 0 -2px 0 rgba(255, 121, 0, 0.85),
+    0 14px 30px rgba(0, 0, 0, 0.6);
+}
+
+body.btl-home .btl-home-hero > img {
+  object-fit: contain !important;
+  object-position: right bottom !important;
+  padding: 10px 6px 0 80px;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.78));
+}
+
+body.btl-home .btl-home-hero:after {
+  inset: 0 !important;
+  background: linear-gradient(95deg, rgba(3, 12, 22, 0.9) 0%, rgba(3, 12, 22, 0.45) 48%, transparent 100%) !important;
+}
+
+body.btl-home .btl-home-hero-copy {
+  inset: 22px auto auto 18px !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  gap: 8px;
+}
+
+body.btl-home .btl-home-hero-copy strong {
+  font-size: 27px !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.05;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+body.btl-home .btl-home-hero-copy span {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #ff991a, #e24700);
+  color: #fff;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  box-shadow: 0 0 12px rgba(255, 121, 0, 0.65);
+}
+
+body.btl-home .btl-quick-actions {
+  height: auto !important;
+  margin-top: 14px;
+  padding: 10px;
+  gap: 8px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(22, 44, 65, 0.9), rgba(7, 19, 32, 0.95)) !important;
+  border: 1px solid rgba(114, 178, 218, 0.3);
+  box-shadow: inset 0 1px 0 rgba(166, 226, 255, 0.35), inset 0 -1px 0 rgba(255, 121, 0, 0.45);
+}
+
+body.btl-home .btl-quick-actions a {
+  padding: 10px 4px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(28, 52, 74, 0.75), rgba(9, 22, 35, 0.92));
+  border: 1px solid rgba(124, 184, 224, 0.25);
+  color: #eaf2f9 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  gap: 7px !important;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+body.btl-home .btl-quick-actions a:active {
+  transform: scale(0.95);
+}
+body.btl-home .btl-quick-actions svg {
+  width: 24px !important;
+  height: 24px !important;
+  stroke: #ff9219 !important;
+  filter: drop-shadow(0 0 6px rgba(255, 121, 0, 0.5));
+}
+
+body.btl-home .btl-ticker {
+  height: 40px !important;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(16, 36, 54, 0.92), rgba(7, 19, 31, 0.96)) !important;
+  border: 1px solid rgba(114, 178, 218, 0.3) !important;
+  color: #dbe8f3 !important;
+  font-size: 12.5px !important;
+  font-weight: 600;
+}
+body.btl-home .ticker-mark {
+  color: #ff8c1a !important;
+}
+body.btl-home .btl-ticker > b {
+  color: #ff8c1a !important;
+}
+
+body.btl-home .btl-balance-stack {
+  padding: 14px 0 0 !important;
+  gap: 12px !important;
+}
+
+body.btl-home .btl-balance-tile {
+  height: 112px !important;
+  padding: 0 20px !important;
+  align-items: flex-start !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(114, 178, 218, 0.38);
+  background:
+    linear-gradient(108deg, #091929 0%, #0e2438 54%, rgba(255, 121, 0, 0.24) 54.4%, rgba(6, 17, 29, 0.55) 100%),
+    url("/pages/assets/sct-black-maxi.webp") right 8px center / 48% auto no-repeat !important;
+  box-shadow:
+    inset 0 1px 0 rgba(166, 226, 255, 0.42),
+    inset 0 -2px 0 rgba(255, 121, 0, 0.78),
+    0 12px 24px rgba(0, 0, 0, 0.52);
+}
+
+body.btl-home .btl-income-tile {
+  background:
+    linear-gradient(108deg, #091929 0%, #10263b 54%, rgba(255, 121, 0, 0.28) 54.4%, rgba(6, 17, 29, 0.52) 100%),
+    url("/pages/assets/sct-orange-scooter.webp") right 8px center / 46% auto no-repeat !important;
+}
+
+body.btl-home .btl-balance-tile strong {
+  font-size: 28px !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  color: #ff9a1c !important;
+  text-shadow: 0 0 14px rgba(255, 121, 0, 0.42);
+}
+
+body.btl-home .btl-balance-tile > span:last-child {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #e4eef6 !important;
+}
+
+body.btl-home .btl-promo {
+  height: 112px !important;
+  margin: 14px 0 6px !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(114, 178, 218, 0.38);
+  box-shadow: inset 0 1px 0 rgba(166, 226, 255, 0.35), 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+body.btl-home .btl-promo b {
+  font-style: italic;
+  font-weight: 900;
+  color: #fff;
+}
+body.btl-home .btl-promo small {
+  color: #ffad42 !important;
+  font-weight: 600;
+}
+body.btl-home .promo-arrow {
+  color: #ff8c1a;
+}
+
+/* ==========================================================================
+   3. PRODUIT (/produits) — Light Studio Catalog + Dark Automotive Header
+   ========================================================================== */
+body.btl-products-page {
+  background: linear-gradient(180deg, #e8eef5 0%, #f1f5f9 36%, #e6edf5 100%) !important;
+  color: #0e1726 !important;
+  color-scheme: light;
+}
+
+body.btl-products-page .btl-products-content {
+  width: min(100%, 440px);
+}
+
+body.btl-products-page .btl-inner-page-head {
+  background: #061422 !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(114, 178, 218, 0.25);
+}
+body.btl-products-page .btl-inner-page-head > a {
+  color: #eef6ff !important;
+}
+body.btl-products-page .btl-inner-page-head .btl-wordmark {
+  color: #fff !important;
+}
+body.btl-products-page .btl-inner-page-head .btl-wordmark::after {
+  content: " SCOOTER";
+  font-size: 14px;
+  color: #ff8c1a;
+}
+
+body.btl-products-page .btl-catalog-summary {
+  height: 132px !important;
+  padding: 0 20px;
+  align-items: flex-start !important;
+  background:
+    linear-gradient(96deg, rgba(4, 15, 26, 0.92) 0%, rgba(7, 22, 37, 0.62) 55%, rgba(7, 22, 37, 0.25) 100%),
+    url("/pages/assets/sct-orange-rider.webp") right -8px bottom / 56% auto no-repeat,
+    url("/pages/assets/sct-night-skyline.webp") center/cover !important;
+  border-bottom: 2px solid #ff7900;
+  box-shadow: 0 8px 22px rgba(4, 15, 26, 0.28);
+}
+
+body.btl-products-page .btl-catalog-summary strong {
+  font-size: 30px !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  color: #fff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+body.btl-products-page .btl-catalog-summary span {
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ff9d21, #e84c00);
+  color: #fff !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em;
+  box-shadow: 0 4px 12px rgba(255, 110, 0, 0.45);
+}
+
+body.btl-products-page .product-card {
+  padding: 0 !important;
+  gap: 0 !important;
+  grid-template-columns: 45% 55% !important;
+  border-radius: 20px !important;
+  overflow: hidden;
+  background: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 24px rgba(17, 36, 56, 0.16) !important;
+}
+
+body.btl-products-page .vehicle-image {
+  height: 158px !important;
+  border-radius: 0 !important;
+  background: linear-gradient(135deg, #f8fbff 0%, #d4e0ec 100%) !important;
+  padding: 18px 8px 8px;
+}
+body.btl-products-page .vehicle-image img {
+  object-fit: contain !important;
+  filter: drop-shadow(0 8px 8px rgba(18, 34, 48, 0.3));
+}
+
+body.btl-products-page .product-badge {
+  display: inline-flex !important;
+  align-items: center;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  padding: 5px 12px;
+  border-radius: 0 0 14px 0;
+  background: linear-gradient(90deg, #ff9d22, #eb4b00);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  font-style: italic;
+  box-shadow: 0 4px 10px rgba(235, 75, 0, 0.4);
+}
+
+body.btl-products-page .product-info {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 14px 14px 26px !important;
+  background: linear-gradient(145deg, #182c40 0%, #091522 55%, #16293a 100%) !important;
+  color: #fff !important;
+  border-left: 0 !important;
+}
+body.btl-products-page .product-info::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  transform: skewX(-18deg);
+  background: #e9eff5;
+  border-right: 5px solid #ff7b08;
+  pointer-events: none;
+}
+
+body.btl-products-page .product-title-row {
+  padding: 0 28px 6px 0 !important;
+}
+body.btl-products-page .product-title-row h3 {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+}
+
+body.btl-products-page .product-card .favorite-button {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #fff !important;
+}
+body.btl-products-page .favorite-button[aria-pressed="true"] {
+  color: #ff7900 !important;
+}
+
+body.btl-products-page .product-footer {
+  gap: 8px !important;
+}
+body.btl-products-page .product-footer > div {
+  width: 100%;
+}
+body.btl-products-page .product-footer b {
+  display: block;
+  width: 100%;
+  padding: 5px 10px;
+  text-align: center;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #ffaa2a 0%, #ff7000 50%, #d83e00 100%);
+  border: 1px solid rgba(255, 224, 175, 0.65);
+  color: #fff !important;
+  font-size: 16px !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5), 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+body.btl-products-page .product-footer button {
+  background: linear-gradient(180deg, #ffad25, #ef4c00) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(239, 76, 0, 0.45);
+}
+
+body.btl-products-page .metrics {
+  min-height: 62px !important;
+  gap: 0 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #e8eef5 100%);
+  border-top: 1px solid #d5dfe9;
+}
+body.btl-products-page .metrics strong {
+  background: transparent !important;
+  color: #0e1726 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  padding: 9px 4px 2px !important;
+}
+body.btl-products-page .metrics span {
+  background: transparent !important;
+  color: #5b6d80 !important;
+  font-size: 10.5px !important;
+  font-weight: 600;
+  padding: 0 4px 8px !important;
+}
+
+/* Purchase Confirmation Dialog */
+dialog.purchase-dialog {
+  background: transparent !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72) !important;
+}
+dialog.purchase-dialog::backdrop {
+  background: rgba(2, 9, 16, 0.76) !important;
+  backdrop-filter: blur(6px);
+}
+dialog.purchase-dialog .purchase-content {
+  background: linear-gradient(180deg, #0d2134 0%, #061320 100%) !important;
+  color: #f8fafc !important;
+  border: 1.5px solid rgba(255, 138, 25, 0.6) !important;
+  border-radius: 22px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(166, 226, 255, 0.42),
+    0 0 24px rgba(255, 121, 0, 0.24) !important;
+}
+dialog.purchase-dialog .dialog-kicker {
+  color: #ff9a1c !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em;
+}
+dialog.purchase-dialog .purchase-content h2 {
+  color: #ffffff !important;
+  font-style: italic;
+  font-weight: 900 !important;
+}
+dialog.purchase-dialog .purchase-lead {
+  color: #c7d7e6 !important;
+  margin: 0 0 14px !important;
+}
+dialog.purchase-dialog .purchase-details {
+  background: linear-gradient(155deg, #13293e 0%, #081726 100%) !important;
+  border: 1px solid rgba(132, 206, 248, 0.36) !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  gap: 14px !important;
+}
+dialog.purchase-dialog .purchase-details img {
+  background: #f4f7fb !important;
+  object-fit: contain !important;
+  padding: 4px !important;
+  border-radius: 10px !important;
+}
+dialog.purchase-dialog .purchase-details p {
+  color: #e8f1f8 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  margin: 3px 0 !important;
+}
+dialog.purchase-dialog .purchase-details [data-detail-price] {
+  color: #ff9f24 !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+}
+dialog.purchase-dialog .purchase-disclosure {
+  color: #b7cade !important;
+  margin: 14px 0 8px !important;
+}
+dialog.purchase-dialog .purchase-error {
+  color: #ff9472 !important;
+  font-weight: 600 !important;
+}
+dialog.purchase-dialog .purchase-buttons .cancel-purchase {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #edf4fa !important;
+  border: 1px solid rgba(138, 194, 230, 0.42) !important;
+  font-weight: 700 !important;
+}
+dialog.purchase-dialog .purchase-buttons .confirm-purchase {
+  background: linear-gradient(180deg, #ffaa2b 0%, #ff6a00 48%, #dc3e00 100%) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 1px 1px rgba(255, 245, 220, 0.55), 0 4px 14px rgba(255, 110, 0, 0.48) !important;
+}
+
+/* ==========================================================================
+   4. MOI / COMPTE (/compte) — Profile Cockpit
+   ========================================================================== */
+body.btl-account-page .account-shell {
+  width: min(100%, 440px);
+  margin: 0 auto;
+  padding-bottom: 96px;
+}
+
+body.btl-account-page .account-workbench-heading {
+  position: relative;
+  height: 110px !important;
+  padding: 18px 18px 14px !important;
+  align-items: flex-start !important;
+  background:
+    linear-gradient(95deg, rgba(3, 12, 22, 0.9) 0%, rgba(3, 12, 22, 0.4) 60%, transparent 100%),
+    url("/pages/assets/sct-orange-rider.webp") right 4px bottom -4px / 44% auto no-repeat,
+    url("/pages/assets/sct-night-skyline.webp") center/cover !important;
+  border-bottom: 1px solid rgba(255, 121, 0, 0.4);
+}
+body.btl-account-page .account-workbench-heading h1 {
+  color: #fff !important;
+  font-size: 20px !important;
+  font-style: italic;
+  font-weight: 900;
+}
+body.btl-account-page .account-logout {
+  width: 38px !important;
+  height: 38px !important;
+  background: linear-gradient(150deg, #173149, #071321) !important;
+  color: #fff !important;
+  border: 1px solid rgba(139, 203, 239, 0.55) !important;
+  clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
+}
+
+body.btl-account-page .account-content {
+  padding: 14px !important;
+  gap: 14px !important;
+}
+
+body.btl-account-page .account-profile-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px !important;
+  padding: 18px !important;
+  background:
+    linear-gradient(112deg, #0b1d2e 0%, #10273c 64%, #ff7900 64.5%, #d64200 100%) !important;
+  border: 1px solid rgba(255, 148, 42, 0.65) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(166, 226, 255, 0.45),
+    0 14px 28px rgba(0, 0, 0, 0.55) !important;
+}
+body.btl-account-page .account-avatar {
+  background: #fff !important;
+  color: #061523 !important;
+  border: 3px solid #ff8a17 !important;
+  font-style: italic;
+  font-weight: 900 !important;
+  box-shadow: 0 0 14px rgba(255, 121, 0, 0.55);
+}
+body.btl-account-page .account-phone-row strong {
+  color: #fff !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+}
+body.btl-account-page .account-level-badge {
+  background: rgba(255, 181, 46, 0.16) !important;
+  border: 1px solid #ffb52e !important;
+  color: #ffd37d !important;
+  font-weight: 800 !important;
+}
+body.btl-account-page .account-profile-balance strong {
+  font-style: italic;
+  font-weight: 900;
+  color: #fff !important;
+}
+body.btl-account-page .account-profile-balance b {
+  color: #ff9a1c !important;
+  text-shadow: 0 0 12px rgba(255, 121, 0, 0.5);
+}
+body.btl-account-page .account-profile-balance > span {
+  color: #c8d7e4 !important;
+}
+
+body.btl-account-page .wallet-actions {
+  padding: 10px !important;
+  gap: 8px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(160deg, rgba(22, 44, 65, 0.9), rgba(7, 19, 32, 0.95)) !important;
+  border: 1px solid rgba(114, 178, 218, 0.3) !important;
+}
+body.btl-account-page .wallet-button {
+  border-radius: 13px !important;
+  background: linear-gradient(180deg, rgba(28, 52, 74, 0.8), rgba(9, 22, 35, 0.95)) !important;
+  border: 1px solid rgba(124, 184, 224, 0.25) !important;
+  color: #eef5fb !important;
+  font-weight: 700 !important;
+}
+body.btl-account-page .wallet-button svg {
+  stroke: #ff9219 !important;
+}
+
+body.btl-account-page .account-missions-banner {
+  border-radius: 18px !important;
+  background: linear-gradient(125deg, #0b1c2d 0%, #142c42 100%) !important;
+  border: 1px solid rgba(255, 138, 25, 0.5) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48) !important;
+}
+body.btl-account-page .account-missions-copy strong {
+  color: #fff !important;
+  font-style: italic;
+  font-weight: 900;
+}
+body.btl-account-page .account-missions-copy span {
+  color: #c9d8e5 !important;
+}
+body.btl-account-page .account-missions-cta {
+  background: linear-gradient(180deg, #ff9d1c, #e54700) !important;
+  color: #fff !important;
+  font-weight: 900 !important;
+  box-shadow: 0 0 12px rgba(255, 115, 0, 0.55);
+}
+
+body.btl-account-page .account-settings {
+  background: transparent !important;
+}
+body.btl-account-page .account-menu-list {
+  border-radius: 18px !important;
+  overflow: hidden;
+  background: linear-gradient(165deg, rgba(19, 39, 58, 0.94), rgba(7, 19, 32, 0.98)) !important;
+  border: 1px solid rgba(114, 178, 218, 0.3) !important;
+}
+body.btl-account-page .menu-row {
+  background: transparent !important;
+  color: #eef5fb !important;
+  border-bottom: 1px solid rgba(114, 178, 218, 0.16) !important;
+}
+body.btl-account-page .menu-row svg {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 7px;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #1a3249, #081523);
+  border: 1px solid rgba(255, 152, 36, 0.55);
+  stroke: #ff9a1c !important;
+  box-shadow: 0 0 8px rgba(255, 121, 0, 0.22);
+}
+body.btl-account-page .menu-row b {
+  color: #ff961b !important;
+}
+
+body.btl-account-page .gift-code-card {
+  margin-top: 14px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, rgba(46, 28, 14, 0.92), rgba(14, 24, 38, 0.96)) !important;
+  border: 1.5px solid rgba(255, 136, 20, 0.78) !important;
+  box-shadow: 0 0 18px rgba(255, 121, 0, 0.22) !important;
+}
+body.btl-account-page .gift-code-toggle {
+  color: #fff !important;
+  font-weight: 800 !important;
+}
+body.btl-account-page .gift-code-toggle svg {
+  stroke: #ff9a1c !important;
+}
+body.btl-account-page .gift-code-form input {
+  background: #081726 !important;
+  color: #fff !important;
+  border: 1px solid rgba(124, 184, 224, 0.45) !important;
+}
+body.btl-account-page .gift-code-form button {
+  background: linear-gradient(180deg, #ff9d1c, #e24700) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+}
+
+/* ==========================================================================
+   5. ÉQUIPE (/equipe) — Referral Cockpit
+   ========================================================================== */
+body.btl-team-page .team-portal {
+  width: min(100%, 440px);
+  margin: 0 auto;
+  padding: 16px 14px 104px !important;
+  background: transparent !important;
+}
+
+body.btl-team-page .team-page-heading {
+  position: relative;
+  min-height: 120px;
+  padding: 16px 16px 14px;
+  border-radius: 20px;
+  background:
+    linear-gradient(100deg, rgba(5, 16, 28, 0.92) 0%, rgba(10, 27, 43, 0.65) 58%, rgba(255, 121, 0, 0.16) 100%),
+    url("/pages/assets/sct-orange-scooter.webp") right -6px bottom / 46% auto no-repeat !important;
+  border: 1px solid rgba(114, 178, 218, 0.34);
+  box-shadow: inset 0 1px 0 rgba(166, 226, 255, 0.4), inset 0 -2px 0 rgba(255, 121, 0, 0.72);
+}
+body.btl-team-page .team-page-heading h1 {
+  color: #fff !important;
+  font-style: italic;
+  font-weight: 900 !important;
+  font-size: 24px !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+body.btl-team-page .team-page-heading p {
+  max-width: 66%;
+  color: #d6e4f0 !important;
+  font-size: 12.5px !important;
+}
+
+body.btl-team-page .btl-team-machine {
+  margin: 14px 0 !important;
+  border-radius: 18px !important;
+  overflow: hidden;
+  border: 1px solid rgba(114, 178, 218, 0.36);
+  box-shadow: inset 0 1px 0 rgba(166, 226, 255, 0.3), 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+
+body.btl-team-page .team-metrics {
+  background: linear-gradient(160deg, rgba(22, 44, 65, 0.94), rgba(7, 19, 32, 0.98)) !important;
+  border: 1px solid rgba(255, 138, 25, 0.55) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48) !important;
+}
+body.btl-team-page .team-metric span:first-child {
+  color: #ff9a1c !important;
+  font-style: italic;
+  font-weight: 900 !important;
+}
+body.btl-team-page .team-metric span:last-child {
+  color: #d3e1ee !important;
+}
+
+body.btl-team-page .team-invite,
+body.btl-team-page .team-level-board,
+body.btl-team-page .team-members-inline,
+body.btl-team-page .team-terms {
+  background: linear-gradient(165deg, rgba(19, 39, 58, 0.94), rgba(7, 19, 32, 0.98)) !important;
+  border: 1px solid rgba(114, 178, 218, 0.34) !important;
+  border-radius: 18px !important;
+  color: #eef5fb !important;
+  box-shadow: inset 0 1px 0 rgba(166, 226, 255, 0.3), inset 0 -1px 0 rgba(255, 121, 0, 0.4), 0 10px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+body.btl-team-page .team-invite-label {
+  color: #ff9a1c !important;
+  font-weight: 800;
+}
+body.btl-team-page .team-invite-value {
+  color: #f4f8fc !important;
+}
+body.btl-team-page .team-invitation-workspace {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+body.btl-team-page .team-invitation-workspace .team-status {
+  grid-column: 1 / -1;
+}
+body.btl-team-page .team-invite-row {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+body.btl-team-page .team-copy {
+  width: 100%;
+  background: linear-gradient(180deg, #ffbd4a 0%, #ff820a 100%) !important;
+  color: #0b1622 !important;
+  border: 1px solid rgba(255, 236, 195, 0.78) !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  font-size: 11px !important;
+  border-radius: 99px !important;
+  box-shadow: 0 4px 14px rgba(255, 125, 0, 0.45);
+}
+
+body.btl-team-page .team-level-panel {
+  background: linear-gradient(180deg, #132a40, #081726) !important;
+  border: 1px solid rgba(132, 200, 240, 0.35) !important;
+  color: #fff !important;
+}
+body.btl-team-page .team-level-panel strong {
+  color: #ff9a1c !important;
+}
+body.btl-team-page .team-level-tab {
+  background: #0b1c2d !important;
+  color: #c5d6e4 !important;
+  border: 1px solid rgba(114, 178, 218, 0.3) !important;
+}
+body.btl-team-page .team-level-tab[aria-selected="true"] {
+  background: linear-gradient(180deg, #ff9d1c, #e24700) !important;
+  color: #fff !important;
+  border-color: #ffbe66 !important;
+}
+body.btl-team-page .team-terms h2,
+body.btl-team-page .team-level-board h2 a {
+  color: #fff !important;
+}
+body.btl-team-page .team-terms b {
+  color: #ff9a1c !important;
+}
+body.btl-team-page .team-terms p,
+body.btl-team-page .team-disclosure {
+  color: #cfdde9 !important;
+}
+
+/* ==========================================================================
+   6. POINTAGE (/checkin) — Daily Check-in Cockpit
+   ========================================================================== */
+body.btl-checkin-page .checkin-shell {
+  width: min(100%, 440px);
+  margin: 0 auto;
+  background: transparent !important;
+}
+
+body.btl-checkin-page .checkin-header {
+  background: linear-gradient(180deg, #0b1d2e, #05111d) !important;
+  border-bottom: 2px solid #ff7900 !important;
+  color: #fff !important;
+}
+body.btl-checkin-page .checkin-header h1 {
+  font-style: italic;
+  font-weight: 900;
+  color: #fff !important;
+}
+body.btl-checkin-page .btl-head-back {
+  color: #ff9a1c !important;
+  font-weight: 800;
+}
+
+body.btl-checkin-page .checkin-hero {
+  margin: 14px 14px 0;
+  width: calc(100% - 28px) !important;
+  border-radius: 18px;
+  border: 1px solid rgba(114, 178, 218, 0.38);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.52);
+}
+
+body.btl-checkin-page .checkin-bonus {
+  margin: 14px 0 !important;
+  padding: 16px !important;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(22, 44, 65, 0.94), rgba(7, 19, 32, 0.98));
+  border: 1px solid rgba(255, 138, 25, 0.62);
+  box-shadow: 0 0 18px rgba(255, 121, 0, 0.18);
+}
+body.btl-checkin-page .checkin-bonus span {
+  color: #c8d8e6 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+body.btl-checkin-page .checkin-bonus strong {
+  color: #ff9a1c !important;
+  font-style: italic;
+  text-shadow: 0 0 14px rgba(255, 121, 0, 0.45);
+}
+
+body.btl-checkin-page .checkin-reward-card {
+  background: linear-gradient(160deg, rgba(20, 41, 61, 0.94), rgba(7, 18, 30, 0.98)) !important;
+  border: 1px solid rgba(114, 178, 218, 0.36) !important;
+  box-shadow: inset 0 1px 0 rgba(166, 226, 255, 0.35), 0 12px 26px rgba(0, 0, 0, 0.5) !important;
+}
+body.btl-checkin-page .checkin-stat strong {
+  color: #fff !important;
+  font-style: italic;
+}
+body.btl-checkin-page .checkin-stat span {
+  color: #ff9d24 !important;
+  font-weight: 700 !important;
+}
+body.btl-checkin-page .checkin-device {
+  background: radial-gradient(circle at 50% 60%, rgba(255, 121, 0, 0.2), #071523 75%) !important;
+  object-fit: contain !important;
+  padding: 6px;
+}
+
+body.btl-checkin-page .checkin-button {
+  background: linear-gradient(180deg, #ffaa2b 0%, #ff6a00 46%, #d93800 100%) !important;
+  color: #fff !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  font-size: 19px !important;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+  border-radius: 0 !important;
+  box-shadow: inset 0 2px 3px rgba(255, 245, 220, 0.55), 0 0 16px rgba(255, 102, 0, 0.6);
+}
+body.btl-checkin-page .checkin-policy {
+  color: #c5d6e4 !important;
+  text-align: center;
+}
+
+/* ==========================================================================
+   7. POPUP AVIS (dialog.btl-notice-dialog & /notifications) — Exact Reference
+   ========================================================================== */
+dialog.btl-notice-dialog {
+  width: min(calc(100vw - 24px), 400px) !important;
+  max-width: 400px !important;
+  max-height: calc(100dvh - 32px) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+dialog.btl-notice-dialog::backdrop {
+  background: rgba(2, 9, 16, 0.84) !important;
+  backdrop-filter: blur(8px);
+}
+
+.sct-avis-shell {
+  position: relative;
+  padding-top: 0 !important;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 18px rgba(255, 118, 0, 0.28));
+}
+
+/* Top-Right Octagonal Metallic Close Button */
+.sct-avis-shell .btl-avis-close.sct-avis-close {
+  position: absolute !important;
+  z-index: 20 !important;
+  top: 10px !important;
+  right: 2px !important;
+  margin: 0 !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 0 !important;
+  border: 2px solid #ff9c2a !important;
+  background: linear-gradient(155deg, #1b2f43, #07131f) !important;
+  color: #ffffff !important;
+  clip-path: polygon(28% 0, 72% 0, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0 72%, 0 28%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 14px rgba(255, 121, 0, 0.65) !important;
+}
+.sct-avis-shell .btl-avis-close.sct-avis-close svg {
+  width: 21px !important;
+  height: 21px !important;
+  stroke-width: 2.8 !important;
+}
+
+/* Outer Chamfered Metallic Bezel */
+.sct-avis-outer {
+  position: relative;
+  padding: 3px;
+  background: linear-gradient(
+    180deg,
+    #d7e5f2 0%,
+    #7f9bb3 14%,
+    #ff8814 35%,
+    #ff6200 65%,
+    #88a3ba 86%,
+    #dce8f4 100%
+  );
+  clip-path: polygon(
+    24% 0, 76% 0, 84% 3.5%, 100% 8%,
+    100% 92%, 86% 96.5%, 74% 100%,
+    26% 100%, 14% 96.5%, 0 92%,
+    0 8%, 16% 3.5%
+  );
+}
+
+/* Inner Dark Armored Core */
+.sct-avis-outer .btl-avis.sct-avis-inner {
+  position: relative;
+  border-radius: 0 !important;
+  border: 0 !important;
+  padding: 14px 12px 18px !important;
+  background:
+    radial-gradient(ellipse 90% 28% at 50% 0%, rgba(54, 191, 255, 0.16), transparent 65%),
+    radial-gradient(ellipse 85% 26% at 50% 100%, rgba(255, 115, 0, 0.22), transparent 65%),
+    linear-gradient(180deg, #0d1d2e 0%, #06121f 52%, #091827 100%) !important;
+  clip-path: polygon(
+    24% 0, 76% 0, 84% 3.5%, 100% 8%,
+    100% 92%, 86% 96.5%, 74% 100%,
+    26% 100%, 14% 96.5%, 0 92%,
+    0 8%, 16% 3.5%
+  );
+  box-shadow: none !important;
+}
+
+/* Vertical Orange Neon Side Accent Bars */
+.sct-avis-outer .btl-avis.sct-avis-inner::before,
+.sct-avis-outer .btl-avis.sct-avis-inner::after {
+  content: "";
+  position: absolute;
+  top: 14%;
+  bottom: 14%;
+  width: 3px;
+  background: linear-gradient(180deg, transparent, #ff991a 25%, #ff5e00 75%, transparent);
+  box-shadow: 0 0 10px #ff7900, 0 0 18px rgba(255, 110, 0, 0.85);
+  pointer-events: none;
+}
+.sct-avis-outer .btl-avis.sct-avis-inner::before { left: 2px; }
+.sct-avis-outer .btl-avis.sct-avis-inner::after { right: 2px; }
+
+/* Crown Brand Header */
+.sct-avis-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 8px;
+}
+.sct-avis-logo {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #ffffff 15%, #cbd8e4 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.sct-avis-swoosh {
+  position: absolute;
+  right: -14px;
+  top: 2px;
+  width: 14px;
+  height: 22px;
+  border-right: 4px solid #ff7900;
+  border-radius: 50%;
+  transform: rotate(16deg);
+}
+.sct-avis-sub {
+  margin-top: 2px;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: #e8f1f8;
+}
+
+/* Hexagonal Metallic Orange AVIS Ribbon + Laser Beam */
+.sct-avis-ribbon-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 4px 0 12px;
+}
+.sct-avis-ribbon-row::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff8814 25%, #ffd27d 50%, #ff8814 75%, transparent);
+  box-shadow: 0 0 10px rgba(255, 125, 0, 0.85);
+}
+.sct-avis-ribbon-row .btl-avis-ribbon.sct-avis-ribbon {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: auto !important;
+  min-width: 178px;
+  height: 40px !important;
+  padding: 0 26px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px;
+  font-size: 22px !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.04em;
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #ffaa2b 0%, #ff6a00 50%, #c93400 100%) !important;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%) !important;
+  box-shadow: inset 0 2px 2px rgba(255, 240, 200, 0.55), 0 0 16px rgba(255, 110, 0, 0.72) !important;
+}
+.sct-avis-ribbon-row .btl-avis-ribbon::before,
+.sct-avis-ribbon-row .btl-avis-ribbon::after {
+  display: none !important;
+}
+.sct-avis-megaphone {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+/* Chamfered Info Rows + Dedicated 3D Icon Pods */
+.sct-avis-body {
+  max-height: calc(100dvh - 190px) !important;
+  padding: 0 4px;
+}
+.sct-avis-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid !important;
+  gap: 8px !important;
+}
+.sct-avis-list li {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 6px 10px 6px 6px !important;
+  border-radius: 0 !important;
+  background: linear-gradient(100deg, rgba(14, 32, 49, 0.96) 0%, rgba(19, 44, 66, 0.92) 72%, rgba(9, 23, 36, 0.98) 100%) !important;
+  border: 1px solid rgba(114, 178, 218, 0.42) !important;
+  border-bottom-color: rgba(255, 132, 18, 0.55) !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px) !important;
+  color: #edf4fa !important;
+  font-size: 12.5px !important;
+  line-height: 1.38 !important;
+}
+.sct-avis-pod {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(155deg, #1b3650 0%, #081624 100%);
+  border: 1px solid rgba(132, 206, 248, 0.55);
+  border-bottom-color: rgba(255, 134, 0, 0.85);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 10px rgba(255, 121, 0, 0.2);
+}
+.sct-avis-pod svg {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
+}
+.sct-avis-copy {
+  flex: 1;
+  min-width: 0;
+  color: #e6eff7;
+}
+.sct-avis-copy strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+.sct-avis-copy em {
+  color: #ff9c1e;
+  font-style: italic;
+  font-weight: 800;
+  text-shadow: 0 0 8px rgba(255, 121, 0, 0.35);
+}
+
+/* Bottom Hexagonal Glowing Telegram Button */
+.sct-avis-inner .btl-avis-telegram.sct-avis-telegram {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-height: 50px !important;
+  margin-top: 12px !important;
+  padding: 8px 18px !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #ffae2e 0%, #ff6a00 48%, #d43800 100%) !important;
+  color: #ffffff !important;
+  font-style: italic !important;
+  font-weight: 800 !important;
+  font-size: 14.5px !important;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%) !important;
+  box-shadow: inset 0 2px 2px rgba(255, 245, 215, 0.6), 0 0 18px rgba(255, 110, 0, 0.68) !important;
+}
+.sct-tg-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.sct-tg-icon svg {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+.sct-tg-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 245, 225, 0.62);
+  flex: none;
+}
+.sct-tg-label {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.sct-tg-chevrons {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+}
+
+.btl-notifications-header {
+  background: #061422 !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(255, 121, 0, 0.45);
+}
+
+/* ==========================================================================
+   8. CONNEXION (/connexion) & INSCRIPTION (/inscription) — Exact Mockup Parity
+   ========================================================================== */
+html body.login-page.btl-auth {
+  background:
+    radial-gradient(ellipse 85% 40% at 50% 0%, rgba(54, 191, 255, 0.16), transparent 60%),
+    radial-gradient(ellipse 75% 35% at 50% 100%, rgba(255, 110, 0, 0.18), transparent 62%),
+    linear-gradient(180deg, #020a12 0%, #061a29 52%, #020911 100%) !important;
+  color: #f5f8fb !important;
+}
+
+html body.login-page.btl-auth .auth-page {
+  width: 100% !important;
+  max-width: 100vw !important;
+  overflow-x: clip !important;
+  background:
+    linear-gradient(130deg, transparent 0 11%, rgba(99, 176, 217, 0.14) 11.2%, transparent 12.6%),
+    linear-gradient(132deg, transparent 0 73%, rgba(65, 142, 187, 0.14) 73.2%, transparent 75%),
+    radial-gradient(ellipse at 50% 38%, rgba(19, 64, 91, 0.48), transparent 46%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 98, 0, 0.2), transparent 34%),
+    linear-gradient(180deg, #020a12 0%, #061a29 52%, #020911 100%) !important;
+  padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom)) !important;
+}
+
+html body.login-page.btl-auth .auth-back {
+  width: 38px !important;
+  height: 38px !important;
+  left: 16px !important;
+  top: max(16px, env(safe-area-inset-top)) !important;
+  background: linear-gradient(155deg, #173149, #071321) !important;
+  color: #fff !important;
+  border: 1px solid rgba(139, 203, 239, 0.55) !important;
+  clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.25), 0 0 10px rgba(54, 191, 255, 0.2);
+}
+
+html body.login-page.btl-auth .auth-card,
+html body.login-page.signup-page.btl-auth .auth-card {
+  position: relative;
+  width: 100% !important;
+  max-width: 396px !important;
+  margin: 0 auto !important;
+  padding: 0 0 10px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+html body.login-page.btl-auth .auth-card::before,
+html body.login-page.signup-page.btl-auth .auth-card::before {
+  display: none !important;
+}
+
+/* Connexion Hero Stage: Skyline + Mini Scooter + Wordmark + Orange Semicircle Ring + Black Maxi */
+.sct-auth-hero-stage {
+  position: relative;
+  height: 326px;
+  width: 100%;
+  margin: 4px 0 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.sct-auth-sky {
+  position: absolute;
+  inset: 106px 0 0;
+  background:
+    linear-gradient(180deg, transparent, rgba(5, 24, 39, 0.08) 30%, rgba(4, 18, 30, 0.92)),
+    url("/pages/assets/sct-night-skyline.webp") center bottom / cover no-repeat;
+  opacity: 0.52;
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 88%, transparent);
+}
+.sct-auth-brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12px;
+}
+.sct-mini-scooter {
+  width: 132px;
+  height: 36px;
+  margin-bottom: -4px;
+  filter: drop-shadow(0 2px 6px rgba(255, 125, 20, 0.25));
+}
+.sct-auth-ring {
+  position: absolute;
+  width: 100%;
+  height: 186px;
+  left: 0;
+  bottom: 0;
+  border: 3px solid transparent;
+  border-top-color: #ff8a13;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transform: perspective(220px) rotateX(14deg);
+  filter: drop-shadow(0 0 7px rgba(255, 115, 0, 0.9));
+}
+.sct-auth-scooter-img {
+  position: absolute;
+  z-index: 1;
+  width: min(92%, 340px);
+  height: 200px;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.78));
+}
+
+html body.login-page.btl-auth .auth-card h1 {
+  position: relative;
+  margin: 0 !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  font-size: clamp(46px, 12.5vw, 58px) !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.03em !important;
+  text-align: center !important;
+  background: linear-gradient(180deg, #fff 10%, #e1e6eb 48%, #8899a7 100%);
+  -webkit-background-clip: text;
+  color: transparent !important;
+  filter: drop-shadow(0 3px 7px #000);
+}
+html body.login-page:not(.signup-page).btl-auth .auth-card h1::after {
+  content: "";
+  position: absolute;
+  width: 44px;
+  height: 12px;
+  right: -10px;
+  top: 2px;
+  border-top: 5px solid #ff7900;
+  border-radius: 50%;
+  transform: rotate(-14deg);
+}
+
+html body.login-page.btl-auth .auth-subtitle {
+  display: block !important;
+  margin: 9px auto 0 !important;
+  width: 92%;
+  color: #d5dde4 !important;
+  font-size: 13px !important;
+  text-align: center !important;
+  line-height: 1.4 !important;
+}
+html body.login-page:not(.signup-page).btl-auth .auth-subtitle::before,
+html body.login-page:not(.signup-page).btl-auth .auth-subtitle::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 34px;
+  height: 1px;
+  margin: 0 8px;
+  background: linear-gradient(90deg, transparent, #ff7900);
+}
+html body.login-page:not(.signup-page).btl-auth .auth-subtitle::after {
+  transform: rotate(180deg);
+}
+
+/* Inscription Hero Stage: Top SCT Logo + Night Skyline + Glowing Oval Podium + Orange Scooter + Hex Title Banner */
+.sct-signup-topbrand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  font-style: italic;
+  font-weight: 900;
+}
+.sct-brand-pill {
+  font-size: 22px;
+  color: #fff;
+  border-bottom: 3px solid #ff7900;
+  line-height: 1;
+  padding-bottom: 2px;
+}
+.sct-brand-sub {
+  font-size: 15px;
+  color: #e8f1f8;
+  letter-spacing: 0.04em;
+}
+.sct-signup-stage {
+  position: relative;
+  height: 210px;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, transparent 10%, rgba(3, 13, 22, 0.12) 52%, #061522 100%),
+    url("/pages/assets/sct-night-skyline.webp") center / cover no-repeat;
+}
+.sct-signup-podium {
+  position: absolute;
+  width: 76%;
+  height: 32px;
+  bottom: 14px;
+  left: 12%;
+  border: 2px solid #ff8712;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ff7900, inset 0 0 8px rgba(255, 125, 0, 0.6);
+}
+.sct-signup-scooter-img {
+  position: absolute;
+  z-index: 1;
+  width: 86%;
+  height: 196px;
+  left: 7%;
+  bottom: 10px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.8));
+}
+.sct-signup-banner {
+  position: relative;
+  z-index: 2;
+  margin: -6px 0 14px;
+  padding: 12px 14px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(18, 43, 62, 0.97), rgba(4, 15, 26, 0.98));
+  border: 1px solid rgba(255, 132, 20, 0.9);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 14px rgba(255, 105, 0, 0.28);
+}
+html body.signup-page.btl-auth .sct-signup-banner h1 {
+  font-size: 27px !important;
+  background: none !important;
+  color: #fff !important;
+  -webkit-background-clip: border-box;
+}
+html body.signup-page.btl-auth .sct-signup-banner h1 span {
+  color: #ff870d;
+  text-shadow: 0 0 11px rgba(255, 107, 0, 0.6);
+}
+html body.signup-page.btl-auth .sct-signup-banner .auth-subtitle {
+  margin-top: 5px !important;
+  font-size: 11px !important;
+  color: #d2dae1 !important;
+}
+
+html body.login-page.btl-auth .profile-badge {
+  display: none !important;
+}
+
+html body.login-page.btl-auth .auth-card form {
+  gap: 12px !important;
+}
+
+html body.login-page.btl-auth .auth-card div.field {
+  height: 54px !important;
+  min-height: 54px !important;
+  border-radius: 0 !important;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+
+html body.login-page.btl-auth .country-flag {
+  display: inline-flex !important;
+  align-items: center;
+  margin-right: 6px;
+}
+
+html body.login-page.btl-auth .auth-card .country-trigger {
+  flex: 0 0 112px !important;
+  width: 112px !important;
+  min-width: 112px !important;
+  border-right: 1px solid rgba(154, 198, 228, 0.35) !important;
+}
+
+html body.login-page.btl-auth .country-selected {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html body.login-page.btl-auth .password-field .field-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 46px;
+  padding-left: 8px;
+}
+html body.login-page.btl-auth .password-field .field-icon svg {
+  width: 21px;
+  height: 21px;
+  stroke: #ff8c1a !important;
+  stroke-width: 2;
+}
+
+html body.login-page.btl-auth .password-toggle {
+  position: static !important;
+  flex: 0 0 46px !important;
+  width: 46px !important;
+  height: 100% !important;
+  clip: auto !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border: 0 !important;
+  background: transparent !important;
+  color: #cfe0ee !important;
+  cursor: pointer;
+}
+html body.login-page.btl-auth .password-toggle svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+
+@layer btl-auth-fields {
+  html body.login-page.btl-auth .auth-card .phone-field,
+  html body.login-page.btl-auth .auth-card .phone-field:focus-within,
+  html body.login-page.btl-auth .auth-card .password-field,
+  html body.login-page.btl-auth .auth-card .password-field:focus-within,
+  html body.login-page.btl-auth .auth-card .referral-field,
+  html body.login-page.btl-auth .auth-card .referral-field:focus-within {
+    background: linear-gradient(180deg, #0d2134 0%, #071523 100%) !important;
+    border: 1.5px solid rgba(132, 206, 248, 0.56) !important;
+    border-bottom-color: rgba(255, 134, 0, 0.92) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 14px rgba(0, 0, 0, 0.42) !important;
+  }
+  html body.login-page.btl-auth .auth-card input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),
+  html body.login-page.btl-auth .auth-card input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):focus-visible {
+    font-size: 16px !important;
+    color: #f4f8fc !important;
+    -webkit-text-fill-color: #f4f8fc !important;
+    caret-color: #ff9a1c !important;
+  }
+  html body.login-page.btl-auth .auth-card input::placeholder {
+    font-size: 14px !important;
+    color: #9cb3c7 !important;
+    -webkit-text-fill-color: #9cb3c7 !important;
+  }
+  html body.login-page.btl-auth .auth-card input:is(:autofill, :-webkit-autofill, :-webkit-autofill:hover, :-webkit-autofill:focus, :-webkit-autofill:active, :-internal-autofill-selected) {
+    background-color: #0a1b2c !important;
+    background-image: none !important;
+    -webkit-box-shadow: 0 0 0 1000px #0a1b2c inset !important;
+    box-shadow: 0 0 0 1000px #0a1b2c inset !important;
+    color: #f4f8fc !important;
+    -webkit-text-fill-color: #f4f8fc !important;
+    caret-color: #ff9a1c !important;
+  }
+}
+
+html body.login-page.btl-auth .auth-switch-link {
+  margin-top: 2px !important;
+  color: #ff9a1c !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  text-shadow: 0 0 10px rgba(255, 121, 0, 0.45);
+}
+
+html body.login-page.btl-auth .auth-card .primary-button,
+html body.login-page.btl-auth .auth-card .primary-button:hover {
+  height: 56px !important;
+  min-height: 56px !important;
+  margin-top: 4px !important;
+  background: linear-gradient(180deg, #ffaa2b 0%, #ff6a00 46%, #d93800 100%) !important;
+  color: #fff !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  font-size: 19px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+  box-shadow: inset 0 2px 3px rgba(255, 245, 220, 0.55), 0 0 18px rgba(255, 102, 0, 0.7) !important;
+}
+
+/* Inscription divider + secondary chamfered "Se connecter" button */
+.sct-signup-divider {
+  margin: 8px 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #dce4ec;
+  font-size: 11.5px;
+}
+.sct-signup-divider::before,
+.sct-signup-divider::after {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff8414);
+}
+.sct-signup-divider::after {
+  transform: rotate(180deg);
+}
+html body.signup-page.btl-auth .auth-switch-link.sct-secondary-cta {
+  align-self: center !important;
+  width: 78%;
+  min-height: 46px;
+  justify-content: center;
+  margin: 0 auto !important;
+  color: #fff !important;
+  background: linear-gradient(180deg, #10263a, #071522);
+  border: 1.5px solid #ff8c1a;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  text-shadow: none;
+}
+
+/* 3-Column Chamfered Automotive Trust Bar */
+.sct-auth-trust {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  padding: 12px 4px;
+  background: linear-gradient(180deg, #0d2134 0%, #061320 100%);
+  border: 1.5px solid rgba(132, 206, 248, 0.45);
+  border-bottom-color: rgba(255, 128, 0, 0.88);
+  clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
+}
+.sct-auth-trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  color: #edf4fa;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-align: center;
+}
+.sct-auth-trust-item + .sct-auth-trust-item {
+  border-left: 1px solid rgba(142, 179, 203, 0.32);
+}
+.sct-auth-trust-item svg {
+  width: 24px;
+  height: 24px;
+  stroke: #ff8a17;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(255, 121, 0, 0.48));
+}
+
+html body.login-page.btl-auth .country-sheet {
+  background: #071625 !important;
+  color: #f4f8fc !important;
+  border-top: 2px solid #ff7900;
+}
+html body.login-page.btl-auth .sheet-header {
+  background: #0b1e30 !important;
+  border-bottom-color: rgba(132, 206, 248, 0.25) !important;
+}
+html body.login-page.btl-auth .sheet-header h2,
+html body.login-page.btl-auth .country-option {
+  background: #071625 !important;
+  color: #f4f8fc !important;
+  border-bottom-color: rgba(132, 206, 248, 0.16) !important;
+}
+html body.login-page.btl-auth .country-option[aria-pressed="true"] {
+  background: rgba(255, 121, 0, 0.18) !important;
+}
+html body.login-page.btl-auth .country-option-code {
+  color: #ff9a1c !important;
+}
+
+/* ==========================================================================
+   9. DÉPÔT (/recharger) & RETRAIT (/retrait) — Finance Cockpit
+   ========================================================================== */
+body.ep-finance .finance-page {
+  width: min(100%, 440px);
+  margin: 0 auto;
+  min-height: 100dvh;
+  background: transparent !important;
+  padding-bottom: 36px;
+}
+
+body.ep-finance .finance-header {
+  position: relative;
+  min-height: 112px !important;
+  padding: 16px 16px 14px !important;
+  background:
+    linear-gradient(96deg, rgba(4, 15, 26, 0.94) 0%, rgba(7, 22, 37, 0.72) 58%, rgba(255, 121, 0, 0.14) 100%),
+    url("/pages/assets/sct-orange-scooter.webp") right 4px bottom -6px / 44% auto no-repeat !important;
+  border-bottom: 2px solid #ff7900 !important;
+  color: #fff !important;
+}
+
+body.ep-finance .finance-header h1 {
+  color: #fff !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  font-size: 26px !important;
+}
+
+body.ep-finance .finance-back,
+body.ep-finance .info-button {
+  background: linear-gradient(150deg, #173149, #071321) !important;
+  color: #fff !important;
+  border: 1px solid rgba(139, 203, 239, 0.52) !important;
+  border-radius: 10px !important;
+  font-weight: 700;
+}
+
+body.ep-finance .finance-content {
+  padding: 14px !important;
+  gap: 14px !important;
+}
+
+body.ep-finance .amount-section,
+body.ep-finance .channel-section,
+body.ep-finance .withdraw-account-step,
+body.ep-finance .withdraw-amount-step,
+body.ep-finance .instructions {
+  padding: 16px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(165deg, rgba(19, 39, 58, 0.94), rgba(7, 19, 32, 0.98)) !important;
+  border: 1px solid rgba(114, 178, 218, 0.36) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(166, 226, 255, 0.32),
+    inset 0 -1px 0 rgba(255, 121, 0, 0.45),
+    0 10px 24px rgba(0, 0, 0, 0.46) !important;
+  color: #f4f8fc !important;
+}
+
+body.ep-finance h2,
+body.ep-finance .instructions summary {
+  color: #fff !important;
+  font-style: italic;
+  font-weight: 800 !important;
+}
+
+body.ep-finance .amount-choice {
+  min-height: 46px !important;
+  border: 1px solid rgba(138, 207, 247, 0.65) !important;
+  background: linear-gradient(180deg, #173149, #091827) !important;
+  color: #f8fafc !important;
+  font-style: italic !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+}
+body.ep-finance .amount-choice[aria-pressed="true"],
+body.ep-finance .amount-choice.is-active {
+  border-color: #ffb24b !important;
+  background: linear-gradient(180deg, #ff991b, #e54100) !important;
+  color: #fff !important;
+  box-shadow: inset 0 2px rgba(255, 248, 219, 0.55), 0 0 12px rgba(255, 115, 0, 0.7) !important;
+}
+
+/* Override btl-finance.css dark-on-light #amount input so text is luminous white on dark */
+html body.ep-finance label:has(> input#amount) {
+  min-height: 56px !important;
+  padding: 0 12px 0 0 !important;
+  border: 1.5px solid rgba(132, 206, 248, 0.48) !important;
+  border-bottom-color: rgba(255, 134, 0, 0.85) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, #0d2134, #071523) !important;
+  overflow: hidden;
+}
+html body.ep-finance label:has(> input#amount) > span {
+  align-self: stretch;
+  min-width: 92px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #ff9b16, #dc3c00) !important;
+  color: #fff !important;
+  font-style: italic;
+  font-weight: 900 !important;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+html body.ep-finance #amount,
+html body.ep-finance #amount:focus-visible,
+html body.ep-finance #amount:is(:autofill, :-webkit-autofill) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  caret-color: #ff9a1c !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+}
+html body.ep-finance #amount::placeholder {
+  color: #9cb3c7 !important;
+  -webkit-text-fill-color: #9cb3c7 !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+body.ep-finance .btl-channel-picker > summary,
+body.ep-finance .wallet-select {
+  background: linear-gradient(180deg, #12293e, #081827) !important;
+  border: 1.5px solid rgba(132, 206, 248, 0.5) !important;
+  border-bottom-color: rgba(255, 134, 0, 0.85) !important;
+  color: #fff !important;
+  border-radius: 14px !important;
+}
+
+body.ep-finance .balance-strip {
+  border-radius: 18px !important;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(255, 123, 0, 0.22), transparent 60%),
+    linear-gradient(160deg, #172d40, #071523) !important;
+  border: 1.5px solid rgba(255, 139, 27, 0.78) !important;
+  box-shadow: inset 0 1px 0 rgba(161, 220, 255, 0.45), 0 0 16px rgba(255, 104, 0, 0.28) !important;
+}
+body.ep-finance .balance-strip strong {
+  color: #ff9a1c !important;
+  font-style: italic;
+  font-weight: 900 !important;
+}
+body.ep-finance .balance-strip span {
+  color: #d4e2ee !important;
+}
+
+body.ep-finance .net-line,
+body.ep-finance .minimum-note {
+  color: #d5e2ee !important;
+}
+
+body.ep-finance .payment-submit {
+  min-height: 56px !important;
+  background: linear-gradient(180deg, #ffaa2b 0%, #ff6a00 46%, #d93800 100%) !important;
+  color: #fff !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  font-size: 18px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%) !important;
+  box-shadow: inset 0 2px 3px rgba(255, 245, 220, 0.55), 0 0 16px rgba(255, 102, 0, 0.65) !important;
+}
+
+body.ep-finance .payment-long-link {
+  color: #ff9d24 !important;
+  font-weight: 700;
+}
+
+body.ep-finance .instructions ol {
+  color: #dce8f2 !important;
+}
+
+/* ==========================================================================
+   10. SERVICE CLIENT (/service-client) & UTILITY PAGES
+   ========================================================================== */
+body.btl-support-page .btl-utility-page,
+.btl-utility-page {
+  width: min(100%, 440px);
+  margin: 0 auto;
+  background: transparent !important;
+  color: #f4f8fc !important;
+}
+
+.btl-cyan-head {
+  background:
+    linear-gradient(96deg, rgba(4, 15, 26, 0.94) 0%, rgba(7, 22, 37, 0.78) 60%, rgba(255, 121, 0, 0.16) 100%),
+    url("/pages/assets/sct-orange-scooter.webp") right 4px bottom -6px / 40% auto no-repeat !important;
+  border-bottom: 2px solid #ff7900 !important;
+  color: #fff !important;
+}
+.btl-cyan-head h1 {
+  color: #fff !important;
+  font-style: italic;
+  font-weight: 900 !important;
+}
+.btl-cyan-head p {
+  color: #cfe0ee !important;
+}
+
+body.btl-support-page .btl-support-links,
+body.btl-support-page .btl-support-rules {
+  margin: 14px !important;
+  padding: 16px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(165deg, rgba(19, 39, 58, 0.94), rgba(7, 19, 32, 0.98)) !important;
+  border: 1px solid rgba(114, 178, 218, 0.36) !important;
+  box-shadow: inset 0 1px 0 rgba(166, 226, 255, 0.32), 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+body.btl-support-page .btl-support-links h2,
+body.btl-support-page .btl-support-rules h2 {
+  color: #ff9a1c !important;
+  font-style: italic;
+  font-weight: 900;
+}
+body.btl-support-page .btl-support-link {
+  background: linear-gradient(180deg, #132a40, #081726) !important;
+  border: 1px solid rgba(132, 206, 248, 0.35) !important;
+  border-radius: 14px !important;
+  color: #fff !important;
+}
+body.btl-support-page .btl-support-info strong {
+  color: #fff !important;
+}
+body.btl-support-page .btl-support-button {
+  background: linear-gradient(180deg, #ff9d1c, #e24700) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  border-radius: 99px !important;
+}
+body.btl-support-page .btl-support-rules p {
+  color: #d6e4f0 !important;
+}

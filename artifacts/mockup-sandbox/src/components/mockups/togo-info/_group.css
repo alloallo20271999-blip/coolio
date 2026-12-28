@@ -1,0 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+/* Extracted from pages/togo-merchant.css; the external no-USSD condition is true here. */
+body { margin:0;background:#f5f5f4; }
+.notice-preview { min-height:100dvh;padding:16px 11px;font-family:"DM Sans",Arial,sans-serif; }
+.notice-preview * { box-sizing:border-box; }
+.notice-preview .tg-code-note {
+  display:flex;align-items:flex-start;gap:10px;margin:14px 0 20px;padding:15px 13px;
+  border:1px solid #d9ae37;border-left:5px solid #b77b00;border-radius:12px;
+  background:#fff4cf;color:#183858;font-size:14px;line-height:1.65;
+}
+.notice-preview .tg-code-note svg { width:24px;height:24px;flex-shrink:0;margin-top:1px;color:#073b7b; }
+.notice-preview .tg-code-note strong { display:block;color:#073b7b;font-size:15px;font-weight:700; }
+.notice-preview .tg-code-note p { margin:5px 0 0; }

@@ -1,0 +1,128 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "-zEqYCC-vBKu1lGnkujtE"
+uri = "file://generated-artifacts/paiement-manuel-iveco.zip"
+type = "unspecified"
+title = "Code IVECO — Paiement manuel"
+description = "ZIP des deux écrans de paiement manuel avec HTML, CSS, JavaScript, images et notice d’intégration. Sans appels au paiement automatique ni secrets."
+logical_id = "ca1972f4-7394-4d42-b2c2-b36619f6ec84"
+content_hash = "sha256:e11734f37e818eb402e2fb7f378321651209dca28e3455e672adc87c1626efd4"
+size = 339774
+mtime_ms = 1792390772306
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:2b24cd28-b44f-4cff-bacf-135c732fa24d/ca1972f4-7394-4d42-b2c2-b36619f6ec84/dd42b529-6858-4aea-a968-c191d33f1b80"
+storage_version_token = "1792390780093166"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "jcxntXeOBcdysQTIOSbf0"
+uri = "file://generated-artifacts/administration-iveco-complete.zip"
+type = "unspecified"
+title = "Administration IVECO — frontend et backend"
+description = "Archive ZIP du code actuel : interface d’administration, backend Python et dépendances partagées, schéma PostgreSQL et guide d’installation. Sans secrets ni données utilisateurs. Environ 13,5 Mo."
+logical_id = "a7f5ec33-d14f-4ebc-aade-d1a91d6c2019"
+content_hash = "sha256:721b8c93adf829779fe8db1e53ea0edd7c80e1bd3cc96dae1c009a6c664dfc62"
+size = 13454515
+mtime_ms = 1792485611329
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:2b24cd28-b44f-4cff-bacf-135c732fa24d/a7f5ec33-d14f-4ebc-aade-d1a91d6c2019/0ccb25e7-ef5f-4e68-927e-89c402e3a365"
+storage_version_token = "1792485635271756"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "2AQ15vMe4_datzc_MTx7p"
+uri = "file://generated-artifacts/flux-automatique-iveco.zip"
+type = "unspecified"
+title = "Télécharger le code du flux automatique — ZIP"
+description = "Archive complète de 9 Mo, sans clés ni valeurs secrètes."
+logical_id = "09efc8eb-bec8-4c5b-8896-eda06830756b"
+content_hash = "sha256:7d0d1b589e06153615cbd8c392f335a5df8c7a608031f26c1852ec646350f792"
+size = 8981130
+mtime_ms = 1792647918941
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:2b24cd28-b44f-4cff-bacf-135c732fa24d/09efc8eb-bec8-4c5b-8896-eda06830756b/f59c86d5-04ae-487a-8dc0-a678017a96dc"
+storage_version_token = "1792648088255656"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "LVEcCZYpUY9iB8tABcKwJ"
+uri = "file://reports/security-audit-2026-11-05.md"
+type = "text"
+title = "Rapport de sécurité NARKE"
+description = "Constats classés par gravité, corrections apportées, 66 tests réussis, contrôles de production en lecture seule et risques résiduels."
+logical_id = "9e458395-971f-454a-9559-5c42ad430dd9"
+content_hash = "sha256:17fc03c31fa7f6ca5cc802558973a8ad18367b9e32c190d5adecba128dd039a3"
+size = 14575
+mtime_ms = 1793916156903
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:2b24cd28-b44f-4cff-bacf-135c732fa24d/9e458395-971f-454a-9559-5c42ad430dd9/911793ff-aaef-47a0-8d43-337541fa2653"
+storage_version_token = "1793916187200776"
+content_type = "text/markdown"
+
+[[outputs]]
+id = "HO9dze9pRiQ_Dwo36Fg8F"
+uri = "file://generated-artifacts/narke-administration-complete.zip"
+type = "unspecified"
+title = "Administration NARKE — ZIP complet"
+description = "Administration actuelle, interface, API, modules partagés et instructions. Sans clés secrètes ni données utilisateurs. Archive vérifiée, environ 28 Mo."
+logical_id = "6d1793fa-3eec-4d3d-be56-60d293b08a9b"
+content_hash = "sha256:824f386c89644e1150dccb26b3fb3046012c847674d48a1b66babca02ebea558"
+size = 27890151
+mtime_ms = 1794543389361
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:2b24cd28-b44f-4cff-bacf-135c732fa24d/6d1793fa-3eec-4d3d-be56-60d293b08a9b/d17be428-f616-4159-8957-44760f1cbcb9"
+storage_version_token = "1794543396454358"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "9bz75ZG2LkzcFTnsSFs9U"
+uri = "file://screenshots/depot.jpg"
+type = "image"
+title = "Page Dépôt (données fictives)"
+description = "Capture 384×768 après reconstruction, montant 6 000 sélectionné"
+logical_id = "853086d8-ee56-4a9e-824d-9201a75e5f47"
+content_hash = "sha256:d0f14c269e210d1d26e495a1687db24326d958a2acb7dd887f7bab7fe28efb27"
+size = 71207
+mtime_ms = 1797919378404
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:efe8aa23-5ad1-4b6b-8720-89c3ed746d19/853086d8-ee56-4a9e-824d-9201a75e5f47/ff6761b8-12a4-484e-957c-79d88c29199f"
+storage_version_token = "1797919391934790"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "WCbgxHPvV-GcbYPYNcJSi"
+uri = "file://screenshots/missions.jpg"
+type = "image"
+title = "Missions & Privilèges (données fictives)"
+description = "Capture 390×844 après reconstruction"
+logical_id = "cc417264-e076-450a-a5cf-acb75a86c8f4"
+content_hash = "sha256:4878cf1f4142ea312c3e58539c1cf48a663b52e4f51bf04e6b0aba5021d0b7f6"
+size = 66871
+mtime_ms = 1797920621325
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:efe8aa23-5ad1-4b6b-8720-89c3ed746d19/cc417264-e076-450a-a5cf-acb75a86c8f4/332c37d9-ca9e-4fd7-af3a-a24f165aadb8"
+storage_version_token = "1797920626526498"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "LyXPyaz-pu3fiAqLAsY4N"
+uri = "file://screenshots/wave-paiement.jpg"
+type = "image"
+title = "Paiement Wave (données fictives)"
+description = "Capture 384×768 après reconstruction"
+logical_id = "53fd365c-c0e0-4227-8961-5792c5b18c86"
+content_hash = "sha256:34620fef3a93ab214c36c898850a45c42c2612b53ed4f266dcd3b35c916e6651"
+size = 67957
+mtime_ms = 1797958707909
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:efe8aa23-5ad1-4b6b-8720-89c3ed746d19/53fd365c-c0e0-4227-8961-5792c5b18c86/e804e29d-c774-49a1-af5e-58734d3f21e3"
+storage_version_token = "1797958714158904"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "gPw5NjOceYYd6G1kAf9fI"
+uri = "file://screenshots/wave-transfert.jpg"
+type = "image"
+title = "Transfert Wave (données fictives)"
+description = "Capture 384×768 après reconstruction"
+logical_id = "149383a3-c919-4d73-85ee-6c4e762fb941"
+content_hash = "sha256:520cfca3d9d7c380e428e2b49065d9037934d1b20be530c1b5fe32f2165a17e2"
+size = 75221
+mtime_ms = 1797958706821
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:efe8aa23-5ad1-4b6b-8720-89c3ed746d19/149383a3-c919-4d73-85ee-6c4e762fb941/7d240d1b-a2f7-4615-bd23-6c69756ec480"
+storage_version_token = "1797958714657108"
+content_type = "image/jpeg"
